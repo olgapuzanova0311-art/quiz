@@ -128,6 +128,7 @@ header.scrolled{background:rgba(244,241,234,.86);backdrop-filter:blur(14px);-web
 .marq-in span::after{content:"✦";margin-left:40px}
 @keyframes mq{to{transform:translateX(-50%)}}
 /* program folders */
+.res-day{margin-top:16px;padding:14px 16px;background:rgba(255,255,255,.75);border:1.5px dashed var(--ink);border-radius:14px}.res-day b{display:block;font:800 13px var(--body);letter-spacing:.02em;text-transform:uppercase}.res-day p{font-weight:600;font-size:15px;margin:2px 0 10px}.res-day p:last-child{margin-bottom:0}
 .folders{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:46px}
 .folders>*{min-width:0}
 .fold{position:relative;padding-top:34px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
@@ -239,6 +240,13 @@ header.scrolled{background:rgba(244,241,234,.86);backdrop-filter:blur(14px);-web
 .duo-side ul{list-style:none;display:grid;gap:12px;margin:20px 0}
 .duo-side li{display:flex;gap:12px;align-items:flex-start;font-weight:500}
 .duo-side li b{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--paper);border:1.5px solid var(--ink);font-size:17px}
+.lvl{display:flex;gap:12px;align-items:center;border:2px solid #E5E5E5;border-radius:16px;padding:12px 14px;margin-bottom:14px;text-decoration:none;color:inherit;background:#FFFBEA}
+.lvl.locked{background:#F7F7F7}
+.lvl .ic{font-size:30px}
+.lvl b{font-weight:900;font-size:16px}
+.lvl small{display:block;color:#888;font-weight:600;font-size:13px}
+.lbar{height:10px;border-radius:9px;background:#E5E5E5;overflow:hidden;margin:6px 0 4px;min-width:160px}
+.lbar i{display:block;height:100%;background:var(--gold);border-radius:9px}
 /* scanner compare */
 .cmp{position:relative;margin-top:40px;height:440px;border-radius:26px;overflow:hidden;border:1.5px solid var(--ink);user-select:none;touch-action:pan-y;cursor:ew-resize;box-shadow:8px 8px 0 var(--ink)}
 .layer{position:absolute;inset:0;padding:36px clamp(20px,4vw,48px);display:flex;flex-direction:column;gap:16px}
@@ -257,6 +265,9 @@ header.scrolled{background:rgba(244,241,234,.86);backdrop-filter:blur(14px);-web
 .scan i{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:var(--orange);display:grid;place-items:center;color:#fff;font-style:normal;font-weight:900;border:3px solid #fff}
 @media(max-width:700px){.cmp{height:560px}}
 /* codes */
+.ctabs{display:flex;gap:8px;margin-top:22px;flex-wrap:wrap}.ctabs button{min-height:44px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);background:#fff;font:700 15px var(--body);cursor:pointer}.ctabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.cc .tag{position:absolute;top:18px;right:18px;font:700 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.cc a.go{margin-top:auto;align-self:flex-start;min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--ink);background:#fff;font:700 14px var(--body);display:inline-flex;align-items:center;text-decoration:none}.cc a.go:hover{background:var(--ink);color:#fff}
 .codes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
 .codes>*{min-width:0}
 @media(max-width:960px){.codes{grid-template-columns:1fr 1fr}}
@@ -302,6 +313,8 @@ header.scrolled{background:rgba(244,241,234,.86);backdrop-filter:blur(14px);-web
 .who-box p{font-size:17px;font-weight:500}
 @media(max-width:760px){.who-box{grid-template-columns:minmax(0,1fr)}}
 /* about */
+#about{padding:56px 0}
+.final{padding:56px 0 64px}
 .about{display:grid;grid-template-columns:.75fr 1.25fr;gap:56px;align-items:center}
 .about>*{min-width:0}
 .polaroid{background:#fff;padding:14px 14px 60px;border:1.5px solid var(--ink);box-shadow:8px 8px 0 var(--ink);transform:rotate(-3deg);position:relative;max-width:420px}
@@ -316,16 +329,43 @@ header.scrolled{background:rgba(244,241,234,.86);backdrop-filter:blur(14px);-web
 .fact span{color:var(--mute);font-size:15px}
 @media(max-width:900px){.about{grid-template-columns:minmax(0,1fr)}.polaroid{margin:0 auto}}
 @media(max-width:560px){.facts{grid-template-columns:minmax(0,1fr)}}
+/* cases */
+.cases-sec{overflow:hidden}
+.ticker{overflow:hidden;padding:10px 0;mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent);-webkit-mask:linear-gradient(90deg,transparent,#000 6%,#000 94%,transparent)}
+.tk{display:flex;gap:16px;width:max-content;animation:mq 60s linear infinite}
+.ticker.rev .tk{animation-direction:reverse;animation-duration:70s}
+.ticker:hover .tk{animation-play-state:paused}
+.case{width:280px;flex:none;background:var(--cc);border:1.5px solid var(--ink);border-radius:20px;padding:20px 22px;box-shadow:4px 4px 0 var(--ink)}
+.case b{display:block;font:400 30px/1.05 var(--disp);letter-spacing:-.01em}
+.case p{font-weight:600;font-size:15px;margin:8px 0 12px;line-height:1.35}
+.case span{font:700 13px var(--mono)}
+.cases-note{color:var(--mute);font-size:13px;margin-top:18px}
 /* gifts */
-.gifts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.gift-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:center;margin-top:30px}.gift-wrap>*{min-width:0}
+@media(max-width:900px){.gift-wrap{grid-template-columns:minmax(0,1fr)}}
+.gbox{background:none;border:0;cursor:pointer;position:relative;display:block;width:100%;max-width:380px;margin:0 auto}
+.gbox svg{width:100%;overflow:visible}
+.gbox .lid{transform-origin:40px 148px;transition:transform .7s cubic-bezier(.3,1.5,.5,1)}
+.gbox .spark{opacity:0;transform:scale(.4);transform-origin:150px 120px;transition:all .6s .2s}
+.gbox:not(.open) svg{animation:wig 2.4s ease-in-out infinite;transform-origin:150px 278px}
+@keyframes wig{0%,70%,100%{transform:rotate(0)}75%{transform:rotate(-4deg)}80%{transform:rotate(4deg)}85%{transform:rotate(-3deg)}90%{transform:rotate(2deg)}}
+.gbox.open .lid{transform:translate(-10px,-70px) rotate(-22deg)}
+.gbox.open .spark{opacity:1;transform:scale(1)}
+.gbox-hint{display:block;text-align:center;font:700 26px var(--hand);color:var(--orange);margin-top:4px}
+.gbox.open .gbox-hint{visibility:hidden}
+.gifts .gift{opacity:0;transform:translateY(40px) scale(.92);transition:opacity .5s,transform .6s cubic-bezier(.3,1.4,.5,1)}
+.gifts.show .gift{opacity:1;transform:none}
+.gifts.show .gift:nth-child(2){transition-delay:.15s}.gifts.show .gift:nth-child(3){transition-delay:.3s}
+.gifts{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 .gifts>*{min-width:0}
 .gift{background:#fff;border:1.5px solid var(--ink);border-radius:22px;padding:26px;position:relative}
 .gift .ic{font-size:40px}
 .gift h3{font-weight:800;font-size:19px;margin:10px 0 6px}
 .gift p{color:var(--mute);font-size:15px}
-@media(max-width:900px){.gifts{grid-template-columns:minmax(0,1fr)}}
+.gift{display:grid;grid-template-columns:auto 1fr;column-gap:16px;align-items:start}.gift .ic{grid-row:span 2}.gift h3{margin:4px 0 4px}
 /* faq */
-.faq{display:grid;gap:12px;margin-top:36px;max-width:860px}
+#faq .wrap{text-align:center}#faq .qa{text-align:left}
+.faq{display:grid;gap:12px;margin:36px auto 0;max-width:860px}
 .qa{background:#fff;border:1.5px solid var(--line);border-radius:18px}
 .qa summary{list-style:none;cursor:pointer;padding:20px 24px;font-weight:700;font-size:17px;display:flex;justify-content:space-between;gap:20px;min-height:44px}
 .qa summary::-webkit-details-marker{display:none}
@@ -336,18 +376,24 @@ header.scrolled{background:rgba(244,241,234,.86);backdrop-filter:blur(14px);-web
 .paper-out.static .rc{transform:none;animation:none}
 @media(max-width:960px){.final-grid{grid-template-columns:minmax(0,1fr)}}
 .final h2{font-size:clamp(38px,5.6vw,76px)}
-footer{border-top:1.5px solid var(--ink);padding:36px 0 110px;color:var(--mute);font-size:14px}
+footer{border-top:1.5px solid var(--ink);padding:32px 0 40px;color:var(--mute);font-size:14px}
 .foot{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between}
 .foot a{color:var(--mute)}
 .mob-cta{position:fixed;left:14px;right:14px;bottom:14px;z-index:60;display:none}
 .mob-cta .btn{width:100%}
-@media(max-width:760px){.mob-cta{display:block}.mob-cta.hide{display:none}section{padding:72px 0}}
+@media(max-width:760px){footer{padding-bottom:110px}.mob-cta{display:block}.mob-cta.hide{display:none}section{padding:72px 0}}
 .modal{position:fixed;inset:0;z-index:100;background:rgba(20,19,18,.5);display:none;align-items:center;justify-content:center;padding:20px}
 .modal.show{display:flex}
 .modal .box{max-width:760px;max-height:85vh;overflow:auto;padding:32px;background:var(--card);border-radius:22px;border:1.5px solid var(--ink)}
 .modal h3{font-size:22px;margin-bottom:14px}
 .modal p{color:#4A4640;font-size:15px;margin-bottom:10px}
 .x{float:right;background:none;border:0;font-size:30px;cursor:pointer;min-width:44px;min-height:44px;line-height:1}
+.tgw{position:fixed;right:18px;bottom:18px;z-index:65;display:flex;align-items:center;gap:10px;text-decoration:none}
+.tgw-i{width:58px;height:58px;border-radius:50%;background:#2AABEE;display:grid;place-items:center;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);animation:tgp 2.6s ease-in-out infinite}
+@keyframes tgp{0%,80%,100%{transform:none}85%{transform:rotate(-12deg)}90%{transform:rotate(10deg)}}
+.tgw-l{background:#fff;border:1.5px solid var(--ink);border-radius:999px;padding:8px 14px;font:700 14px var(--body);box-shadow:3px 3px 0 var(--ink);opacity:0;transform:translateX(10px);transition:all .25s;white-space:nowrap}
+.tgw:hover .tgw-l{opacity:1;transform:none}
+@media(max-width:760px){.tgw{bottom:84px;right:14px}.tgw-i{width:52px;height:52px}.tgw-l{display:none}}
 .toast{position:fixed;left:50%;bottom:30px;opacity:0;transform:translateX(-50%) translateY(200%);background:var(--ink);color:#fff;font-weight:700;padding:14px 22px;border-radius:999px;z-index:120;transition:transform .35s}
 .toast.show{transform:translateX(-50%) translateY(0);opacity:1}
 @media(max-width:760px){.toast{bottom:96px}}
@@ -361,7 +407,7 @@ footer{border-top:1.5px solid var(--ink);padding:36px 0 110px;color:var(--mute);
     <nav>
       <a href="#program">Программа</a>
       <a href="#trainer">Тренажёр</a>
-      <a href="#codes">Коды</a>
+      <a href="#codes">Команды</a>
       <a href="#about">Кто ведёт</a>
       <a href="#reg" class="btn or">Получить пропуск</a>
     </nav>
@@ -422,9 +468,9 @@ footer{border-top:1.5px solid var(--ink);padding:36px 0 110px;color:var(--mute);
     <span class="kicker reveal">программа · каждый день в 18:00 мск</span>
     <h2 class="reveal">3 вечера. <em>3 уровня</em> прокачки</h2>
     <div class="folders">
-      <article class="fold reveal" style="--c:var(--butter)"><div class="paper-peek"></div><div class="tab">ВТ · ДЕНЬ 1</div><div class="body"><div class="num">15<small>.12</small></div><h3>Коды, которые заставляют ИИ слушаться</h3><ul><li>Формула нейрокода из 5 частей</li><li>Как сделать, чтобы ИИ сначала задавал вопросы</li><li>Прокачаем ваши запросы прямо в эфире</li><li>Примеры для менеджеров, экспертов, селлеров</li></ul></div></article>
-      <article class="fold reveal" style="--c:var(--lilac)"><div class="paper-peek"></div><div class="tab">СР · ДЕНЬ 2</div><div class="body"><div class="num">16<small>.12</small></div><h3>Ролик и мультик, которые хочется досмотреть</h3><ul><li>Мультик для ребёнка или блога за вечер</li><li>Ролик для соцсетей и карточки товара</li><li>Фото без «пластика» и шести пальцев</li><li>Нейросети, которые работают в России</li></ul></div></article>
-      <article class="fold reveal" style="--c:var(--mint)"><div class="paper-peek"></div><div class="tab">ЧТ · ДЕНЬ 3</div><div class="body"><div class="num">17<small>.12</small></div><h3>Делай за час то, на что у коллег уходит день</h3><ul><li>Таблицы, отчёты и аналитика за минуты</li><li>Простые программы и сайты без программиста</li><li>Как ИИ-навык превращается в доход и рост</li><li>Подарки и спецусловия для участников эфира</li></ul></div></article>
+      <article class="fold reveal" style="--c:var(--butter)"><div class="paper-peek"></div><div class="tab">ВТ · ДЕНЬ 1</div><div class="body"><div class="num">15<small>.12</small></div><h3>Коды, которые заставляют ИИ слушаться</h3><ul><li>Формула нейрокода из 5 частей</li><li>Как сделать, чтобы ИИ сначала задавал вопросы</li><li>Прокачаем ваши запросы прямо в эфире</li><li>Примеры для менеджеров, экспертов, селлеров</li></ul><div class="res-day"><b>🎯 Результат вечера</b><p>Пишешь запросы, на которые ИИ с первого раза отвечает по делу</p><b>🎁 Заберёшь</b><p>Формулу нейрокода и 10 готовых запросов под свою задачу</p></div></div></article>
+      <article class="fold reveal" style="--c:var(--lilac)"><div class="paper-peek"></div><div class="tab">СР · ДЕНЬ 2</div><div class="body"><div class="num">16<small>.12</small></div><h3>Ролик и мультик, которые хочется досмотреть</h3><ul><li>Мультик для ребёнка или блога за вечер</li><li>Ролик для соцсетей и карточки товара</li><li>Фото без «пластика» и шести пальцев</li><li>Нейросети, которые работают в России</li></ul><div class="res-day"><b>🎯 Результат вечера</b><p>Делаешь ролик, мультик и живые фото без камеры, монтажёра и дизайнера</p><b>🎁 Заберёшь</b><p>Свой первый ИИ-ролик и пошаговый промпт для мультика</p></div></div></article>
+      <article class="fold reveal" style="--c:var(--mint)"><div class="paper-peek"></div><div class="tab">ЧТ · ДЕНЬ 3</div><div class="body"><div class="num">17<small>.12</small></div><h3>Делай за час то, на что у коллег уходит день</h3><ul><li>Таблицы, отчёты и аналитика за минуты</li><li>Простые программы и сайты без программиста</li><li>Как ИИ-навык превращается в доход и рост</li><li>Подарки и спецусловия для участников эфира</li></ul><div class="res-day"><b>🎯 Результат вечера</b><p>Отдаёшь ИИ таблицы, отчёты и рутину, освобождаешь часы каждый день</p><b>🎁 Заберёшь</b><p>Список задач, которые можно отдать ИИ уже завтра, и помощника под себя</p></div></div></article>
     </div>
     <div class="prog-cta reveal"><a href="#reg" class="btn or">Получить пропуск бесплатно →</a><span>15, 16 и 17 декабря в 18:00</span></div>
   </div>
@@ -435,12 +481,35 @@ footer{border-top:1.5px solid var(--ink);padding:36px 0 110px;color:var(--mute);
   <div class="wrap">
     <span class="kicker reveal">🎁 всех, кто получит пропуск, ждёт</span>
     <h2 class="reveal">Набор подарков <em>сразу после регистрации</em></h2>
-    <div class="gifts">
-      <div class="gift reveal"><div class="ic">🔓</div><h3>«Полная библиотека нейрокодов»</h3><p>Все 12 кодов открываются сразу. Копируй и пользуйся с сегодняшнего дня.</p></div>
-      <div class="gift reveal"><div class="ic">🎯</div><h3>«Все уроки тренажёра»</h3><p>Уроки 3 и 4 с финальным боссом и бесконечные сердечки.</p></div>
-      <div class="gift reveal"><div class="ic">🎬</div><h3>«Промпт для ИИ-мультика»</h3><p>Формат ИИ-мультиков, который сейчас в трендах. Пришлём в Telegram.</p></div>
+    <div class="gift-wrap">
+      <button class="gbox reveal" id="gbox" aria-label="Открыть подарок">
+        <svg viewBox="0 0 300 300" aria-hidden="true">
+          <ellipse cx="150" cy="282" rx="110" ry="12" fill="rgba(20,19,18,.12)"/>
+          <g class="spark"><path d="M60 70l6 14 14 6-14 6-6 14-6-14-14-6 14-6z" fill="#FFE07A" stroke="#141312" stroke-width="3"/><path d="M240 50l5 11 11 5-11 5-5 11-5-11-11-5 11-5z" fill="#B9A6FF" stroke="#141312" stroke-width="3"/><circle cx="250" cy="120" r="7" fill="#FF5A1F" stroke="#141312" stroke-width="3"/><circle cx="52" cy="140" r="5" fill="#BDF0D2" stroke="#141312" stroke-width="3"/></g>
+          <g class="body"><rect x="48" y="140" width="204" height="138" rx="14" fill="#FF5A1F" stroke="#141312" stroke-width="5"/><rect x="132" y="140" width="36" height="138" fill="#FFE07A" stroke="#141312" stroke-width="5"/><path d="M60 160h20M60 176h12" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".5"/></g>
+          <g class="lid"><rect x="36" y="104" width="228" height="44" rx="12" fill="#FF7A45" stroke="#141312" stroke-width="5"/><rect x="128" y="104" width="44" height="44" fill="#FFE07A" stroke="#141312" stroke-width="5"/><path d="M150 104c-14-40-62-50-62-22 0 18 34 22 62 22zM150 104c14-40 62-50 62-22 0 18-34 22-62 22z" fill="#FFE07A" stroke="#141312" stroke-width="5" stroke-linejoin="round"/><circle cx="150" cy="102" r="10" fill="#FFE07A" stroke="#141312" stroke-width="5"/></g>
+        </svg>
+        <span class="gbox-hint">нажми, чтобы открыть</span>
+      </button>
+      <div class="gifts">
+        <div class="gift"><div class="ic">🧰</div><h3>«Секретные ИИ-команды и сайты»</h3><p>Функции нейросетей, о которых мало кто знает, и сайты вроде маркетплейса навыков для ИИ.</p></div>
+        <div class="gift"><div class="ic">🎯</div><h3>«Все уроки тренажёра и уровни»</h3><p>Финальный босс, бесконечные сердечки и свой уровень, который растёт с каждым уроком.</p></div>
+        <div class="gift"><div class="ic">🎬</div><h3>«Промпт для ИИ-мультика»</h3><p>Пошаговый промпт для мультика, который сейчас в трендах. Пришлём в Telegram.</p></div>
+      </div>
     </div>
+    <div class="prog-cta reveal"><a href="#reg" class="btn or">Забрать подарки →</a></div>
   </div>
+</section>
+
+<!-- CASES -->
+<section id="cases" class="cases-sec">
+  <div class="wrap">
+    <span class="kicker reveal">результаты учеников</span>
+    <h2 class="reveal">Что бывает, когда <em>пользуешься ИИ правильно</em></h2>
+  </div>
+  <div class="ticker"><div class="tk"><div class="case" style="--cc:var(--butter)"><b>200 000 ₽</b><p>за месяц на нейрофотосессиях для селлеров</p><span>Валерия В.</span></div><div class="case" style="--cc:var(--lilac)"><b>110 000 ₽</b><p>за первые 10 дней на ведении кабинетов с ИИ</p><span>Светлана З.</span></div><div class="case" style="--cc:var(--mint)"><b>300 000+ ₽</b><p>сэкономил, собрал нейрокоманду и ИИ-юриста</p><span>Кирилл М.</span></div><div class="case" style="--cc:var(--pink)"><b>500 000 ₽</b><p>распродала неликвид с помощью ИИ</p><span>Ксения Ж.</span></div><div class="case" style="--cc:var(--sky)"><b>+786 117 ₽</b><p>за 10 дней после внедрения ИИ в кабинет</p><span>Наталья Б.</span></div><div class="case" style="--cc:var(--butter)"><b>0 дизайнеров</b><p>заменили их ИИ на обороте 50 млн ₽ в месяц</p><span>Инна</span></div><div class="case" style="--cc:var(--lilac)"><b>1,2 млн ₽</b><p>с нуля на карточке, сделанной ИИ</p><span>Виктория</span></div><div class="case" style="--cc:var(--mint)"><b>CTR ×3</b><p>и продажи ×3, бот отвечает на отзывы</p><span>Анна Г.</span></div><div class="case" style="--cc:var(--pink)"><b>+300%</b><p>заказов за счёт ИИ-фото и рекламы</p><span>Олеся</span></div><div class="case" style="--cc:var(--butter)"><b>200 000 ₽</b><p>за месяц на нейрофотосессиях для селлеров</p><span>Валерия В.</span></div><div class="case" style="--cc:var(--lilac)"><b>110 000 ₽</b><p>за первые 10 дней на ведении кабинетов с ИИ</p><span>Светлана З.</span></div><div class="case" style="--cc:var(--mint)"><b>300 000+ ₽</b><p>сэкономил, собрал нейрокоманду и ИИ-юриста</p><span>Кирилл М.</span></div><div class="case" style="--cc:var(--pink)"><b>500 000 ₽</b><p>распродала неликвид с помощью ИИ</p><span>Ксения Ж.</span></div><div class="case" style="--cc:var(--sky)"><b>+786 117 ₽</b><p>за 10 дней после внедрения ИИ в кабинет</p><span>Наталья Б.</span></div><div class="case" style="--cc:var(--butter)"><b>0 дизайнеров</b><p>заменили их ИИ на обороте 50 млн ₽ в месяц</p><span>Инна</span></div><div class="case" style="--cc:var(--lilac)"><b>1,2 млн ₽</b><p>с нуля на карточке, сделанной ИИ</p><span>Виктория</span></div><div class="case" style="--cc:var(--mint)"><b>CTR ×3</b><p>и продажи ×3, бот отвечает на отзывы</p><span>Анна Г.</span></div><div class="case" style="--cc:var(--pink)"><b>+300%</b><p>заказов за счёт ИИ-фото и рекламы</p><span>Олеся</span></div></div></div>
+  <div class="ticker rev"><div class="tk"><div class="case" style="--cc:var(--mint)"><b>450 000 ₽</b><p>экономии в год: агент, РНП и видео</p><span>Евгения Ш.</span></div><div class="case" style="--cc:var(--pink)"><b>+300 000 ₽</b><p>продаж на WB за время курса</p><span>Алексей Р.</span></div><div class="case" style="--cc:var(--sky)"><b>54 000 ₽</b><p>на инфографике, сделанной с ИИ</p><span>Ирина К.</span></div><div class="case" style="--cc:var(--butter)"><b>40 000 ₽</b><p>за дашборд на заказ, первые деньги на ИИ</p><span>Анна Т.</span></div><div class="case" style="--cc:var(--lilac)"><b>прибыль ×3</b><p>и заказы на новые карточки в первый день</p><span>Марат</span></div><div class="case" style="--cc:var(--mint)"><b>прибыль ×2</b><p>и продажи ×3 в несезон</p><span>Гера и Игорь</span></div><div class="case" style="--cc:var(--pink)"><b>150 000 ₽</b><p>на WB с товаром, который выбрал ИИ</p><span>Ольга К.</span></div><div class="case" style="--cc:var(--sky)"><b>+72%</b><p>заказов при ДРР 1,7%</p><span>Людмила В.</span></div><div class="case" style="--cc:var(--butter)"><b>5 клиентов</b><p>и 15 000 ₽ за первые 5 дней курса</p><span>Валерия К.</span></div><div class="case" style="--cc:var(--mint)"><b>450 000 ₽</b><p>экономии в год: агент, РНП и видео</p><span>Евгения Ш.</span></div><div class="case" style="--cc:var(--pink)"><b>+300 000 ₽</b><p>продаж на WB за время курса</p><span>Алексей Р.</span></div><div class="case" style="--cc:var(--sky)"><b>54 000 ₽</b><p>на инфографике, сделанной с ИИ</p><span>Ирина К.</span></div><div class="case" style="--cc:var(--butter)"><b>40 000 ₽</b><p>за дашборд на заказ, первые деньги на ИИ</p><span>Анна Т.</span></div><div class="case" style="--cc:var(--lilac)"><b>прибыль ×3</b><p>и заказы на новые карточки в первый день</p><span>Марат</span></div><div class="case" style="--cc:var(--mint)"><b>прибыль ×2</b><p>и продажи ×3 в несезон</p><span>Гера и Игорь</span></div><div class="case" style="--cc:var(--pink)"><b>150 000 ₽</b><p>на WB с товаром, который выбрал ИИ</p><span>Ольга К.</span></div><div class="case" style="--cc:var(--sky)"><b>+72%</b><p>заказов при ДРР 1,7%</p><span>Людмила В.</span></div><div class="case" style="--cc:var(--butter)"><b>5 клиентов</b><p>и 15 000 ₽ за первые 5 дней курса</p><span>Валерия К.</span></div></div></div>
+  <div class="wrap"><p class="cases-note">Результаты учеников курса по нейросетям Ольги Пузановой. У каждого свои вводные, результат зависит от того, сколько внедряешь.</p></div>
 </section>
 
 <!-- 3. TRAINER -->
@@ -453,10 +522,11 @@ footer{border-top:1.5px solid var(--ink);padding:36px 0 110px;color:var(--mute);
         <h3>Короткие уроки, сердечки и ударный режим</h3>
         <p class="lead">Проходи урок, получай опыт, держи серию дней. Ошибся, тренажёр вернёт задание в конце урока, пока не запомнишь.</p>
         <ul>
-          <li><b>🎯</b><span>4 урока: роль, контекст, борьба с враньём и финальный босс</span></li>
+          <li><b>📅</b><span>Урок дня: каждый день новые вопросы про ИИ-команды, сайты и запросы</span></li>
+          <li><b>🎯</b><span>4 базовых урока: роль, контекст, борьба с враньём и финальный босс</span></li>
           <li><b>🔥</b><span>Серия дней: заходи каждый день и не теряй огонёк</span></li>
           <li><b>✍️</b><span>Режим «Проверь свой запрос»: вставь свой и получи прокачанную версию</span></li>
-          <li><b>🔓</b><span>Уроки 3 и 4 открываются после регистрации</span></li>
+          <li><b>🏆</b><span>После регистрации: свой уровень от «Новичка» до «Мастера нейрокодов», уроки 3 и 4 и бесконечные сердечки</span></li>
         </ul>
       </div>
       <div class="duo reveal" id="duo">
@@ -503,9 +573,10 @@ footer{border-top:1.5px solid var(--ink);padding:36px 0 110px;color:var(--mute);
 <!-- 5. CODES -->
 <section id="codes">
   <div class="wrap">
-    <span class="kicker reveal">библиотека нейрокодов</span>
-    <h2 class="reveal">Читкоды для нейросетей. <em>Копируй и вставляй</em></h2>
-    <p class="lead reveal">Работают в ChatGPT, Claude, DeepSeek, GigaChat и Алисе. Три кода открыты сразу, остальные открываются с пропуском. А каждый день в 18:00 появляется новый код дня.</p>
+    <span class="kicker reveal">секретная библиотека</span>
+    <h2 class="reveal">ИИ-команды и сайты, <em>о которых молчат</em></h2>
+    <p class="lead reveal">Скрытые функции нейросетей и сайты, где лежат готовые навыки, агенты и инструменты. Три находки открыты сразу, остальные открываются с пропуском. А каждый день в 18:00 появляется новая находка дня.</p>
+    <div class="ctabs reveal" id="ctabs"><button data-k="all" aria-pressed="true">Всё</button><button data-k="cmd" aria-pressed="false">Команды</button><button data-k="site" aria-pressed="false">Сайты</button></div>
     <div class="daily reveal" id="daily"></div>
     <div class="codes" id="codeGrid"></div>
   </div>
@@ -592,6 +663,7 @@ footer{border-top:1.5px solid var(--ink);padding:36px 0 110px;color:var(--mute);
 </footer>
 
 <div class="mob-cta hide" id="mob"><a href="#reg" class="btn or">Получить пропуск бесплатно →</a></div>
+<a class="tgw" href="https://t.me/puzanovateam" target="_blank" rel="noopener" aria-label="Написать менеджеру в Telegram"><span class="tgw-l">Вопрос? Напиши менеджеру</span><span class="tgw-i"><svg viewBox="0 0 24 24" width="26" height="26" aria-hidden="true"><path d="M21.5 3.5 2.8 10.7c-1 .4-1 1.6 0 1.9l4.6 1.5 1.8 5.5c.3.8 1.3 1 1.9.4l2.6-2.5 4.7 3.5c.7.5 1.7.1 1.9-.8l3-14.6c.2-1-.8-1.8-1.8-1.6Z" fill="#fff"/><path d="m8.2 14 9.3-6.6-7.4 7.9-.4 3.4z" fill="#C9E6FF"/></svg></span></a>
 <div class="toast" id="toast">Скопировано ✨</div>
 
 <div class="modal" id="m-policy" role="dialog" aria-modal="true" aria-label="Политика конфиденциальности"><div class="box"><button class="x" data-close aria-label="Закрыть">×</button><h3>Политика конфиденциальности</h3>
@@ -666,6 +738,32 @@ function upgrade(p,res){const t=p.trim().replace(/\s+/g,' ');const has=k=>res.fi
 
 /* ===== DUO TRAINER ===== */
 const MASCOT=(mood='ok')=>`<svg class="mascot bob" viewBox="0 0 100 100" aria-hidden="true"><line x1="50" y1="8" x2="50" y2="20" stroke="#141312" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="8" r="6" fill="#FF5A1F"/>${[30,45,60].map(y=>`<rect x="8" y="${y}" width="10" height="6" rx="3" fill="#141312"/><rect x="82" y="${y}" width="10" height="6" rx="3" fill="#141312"/>`).join('')}<rect x="16" y="20" width="68" height="66" rx="22" fill="#B9A6FF" stroke="#141312" stroke-width="4"/><rect x="26" y="30" width="48" height="30" rx="14" fill="#fff"/><circle cx="40" cy="45" r="${mood==='sad'?5:7}" fill="#141312"/><circle cx="60" cy="45" r="${mood==='sad'?5:7}" fill="#141312"/><circle cx="42.5" cy="42" r="2.4" fill="#fff"/><circle cx="62.5" cy="42" r="2.4" fill="#fff"/>${mood==='sad'?'<path d="M40 76q10-8 20 0" stroke="#141312" stroke-width="4" fill="none" stroke-linecap="round"/>':'<path d="M38 70q12 10 24 0" stroke="#141312" stroke-width="4" fill="none" stroke-linecap="round"/>'}<circle cx="28" cy="68" r="4" fill="#FFB8D9"/><circle cx="72" cy="68" r="4" fill="#FFB8D9"/></svg>`;
+const BANK=[
+ {q:'Какой режим нейросети сам изучит десятки сайтов и соберёт отчёт?',opts:['Глубокое исследование','Временный чат','Голосовой режим'],a:0,why:'Deep Research есть в ChatGPT, Claude, Perplexity и Gemini.'},
+ {q:'Где один раз рассказать ИИ о бизнесе, чтобы не повторять в каждом чате?',opts:['В новом чате каждый раз','В «Проекте» или своих инструкциях','В поиске Google'],a:1,why:'Проекты и свои инструкции хранят контекст для всех чатов.'},
+ {q:'ИИ уверенно выдумал цифры. Что добавить в запрос?',opts:['«Будь внимательнее»','«Используй только мои данные, если нет, так и пиши»','Ещё восклицательный знак'],a:1,why:'Прямой запрет выдумывать и разрешение сказать «нет данных».'},
+ {q:'Что такое маркетплейс навыков для ИИ?',opts:['Магазин видеокарт','Каталог готовых навыков, которые подключаются к ИИ','Биржа фрилансеров'],a:1,why:'Например, skillsmp.com: навык превращает Claude в специалиста под задачу.'},
+ {q:'Нужно сделать презентацию за пару минут. Какой сервис подойдёт?',opts:['gamma.app','suno.com','perplexity.ai'],a:0,why:'Gamma собирает готовую презентацию из темы или текста.'},
+ {q:'Как получить от ИИ выбор, а не одну попытку?',opts:['Попросить 5 разных вариантов','Написать запрос капсом','Повторить запрос 5 раз'],a:0,why:'Сразу проси несколько вариантов с разным настроением.'},
+ {q:'Какой сервис отвечает только по загруженным тобой файлам?',opts:['NotebookLM','Suno','Krea'],a:0,why:'NotebookLM работает строго с твоими источниками и даёт ссылки на страницы.'},
+ {q:'Текст получился «нейросетевым». Что попросить?',opts:['Добавить эмодзи','Разную длину предложений и без штампов','Сделать длиннее'],a:1,why:'Живой ритм и отсутствие штампов убирают «нейросетевость».'},
+ {q:'Какая команда заставит ИИ проверить свой ответ?',opts:['«Оцени ответ от 1 до 10 и исправь слабое место»','«Ты уверен?»','«Спасибо»'],a:0,why:'Это код /КРИТИК: ИИ становится придирчивым редактором самого себя.'},
+ {q:'Зачем включать режим рассуждений?',opts:['Чтобы ответ был быстрее','Для расчётов и сложных решений','Чтобы ИИ шутил'],a:1,why:'Модель думает дольше и меньше ошибается в сложных задачах.'},
+ {q:'Как показать ИИ таблицу конкурента, если её нельзя скопировать?',opts:['Описать словами','Прислать скриншот','Никак'],a:1,why:'Нейросети читают картинки и скрины не хуже текста.'},
+ {q:'Ты хочешь спросить что-то разовое и не засорять память ИИ. Что включить?',opts:['Временный чат','Проект','Холст'],a:0,why:'Временный чат не сохраняется и не влияет на память.'},
+ {q:'Какой сервис превращает абзац текста в схему или инфографику?',opts:['napkin.ai','gamma.app','smithery.ai'],a:0,why:'Napkin делает схемы и диаграммы из обычного текста.'},
+ {q:'С чего лучше начать сложную задачу в ИИ?',opts:['Попросить ИИ задать мне уточняющие вопросы','Сразу требовать результат','Написать «сделай идеально»'],a:0,why:'Код /СПРОСИ: ИИ сначала собирает вводные и перестаёт фантазировать.'},
+ {q:'Где найти нейросеть под конкретную задачу, например «ответить на отзывы»?',opts:['theresanaiforthat.com','В магазине приложений наугад','Нигде'],a:0,why:'Каталог ИИ-сервисов, разложенных по задачам.'},
+ {q:'Что даёт роль в начале запроса?',opts:['Ничего','Задаёт уровень и угол ответа','Делает ответ короче'],a:1,why:'«Ты опытный маркетолог» сразу поднимает качество ответа.'},
+ {q:'Как ИИ получить доступ к твоим таблицам и CRM?',opts:['Через коннекторы (MCP)','Через скриншоты','Никак'],a:0,why:'Каталоги вроде smithery.ai собирают такие коннекторы.'},
+ {q:'Какая фраза в запросе лишняя?',opts:['«для мам 30-40»','«до 600 знаков»','«сделай очень-очень хорошо»'],a:2,why:'Оценочные слова ИИ не понимает, ему нужны вводные и рамки.'},
+ {q:'Ты загрузил выгрузку продаж. Какой вопрос даст пользу?',opts:['«Что тут?»','«Какие товары тянут прибыль вниз и почему?»','«Красиво?»'],a:1,why:'Конкретный вопрос даёт конкретный разбор цифр.'},
+ {q:'Что сделать, если ответ ИИ не нравится?',opts:['Закрыть и забыть','Сказать, что именно не так, и дать пример','Повторить тот же запрос'],a:1,why:'Конкретная обратная связь и образец исправляют ответ лучше повтора.'}
+];
+const dayKey=()=>today();
+function dailyEx(){const d=Math.floor((Date.now()+3*36e5)/DAY);const ex=[];for(let k=0;k<4;k++){const b=BANK[(d*7+k*5)%BANK.length];ex.push({type:'choose',...b})}const seen=new Set();return ex.filter(e=>!seen.has(e.q)&&seen.add(e.q))}
+const LEVELS=[[0,'Новичок','🌱'],[60,'Уверенный','⚡'],[150,'Продвинутый','🚀'],[280,'Нейрохакер','🧠'],[450,'Мастер нейрокодов','👑']];
+function lvl(xp){let i=0;LEVELS.forEach((l,k)=>{if(xp>=l[0])i=k});const nx=LEVELS[i+1];return {i,name:LEVELS[i][1],ic:LEVELS[i][2],next:nx?nx[0]:null,from:LEVELS[i][0]}}
 const LESSONS=[
  {t:'Роль',ic:'🎭',sub:'дай ИИ профессию',ex:[
   {type:'choose',q:'Какой запрос даст пост, который дочитают?',say:'Начнём с простого 👇',opts:['Напиши пост про скидки','Ты опытный копирайтер для мам 30-40. Напиши пост о скидке 30% на пуховики до пятницы, живым языком, до 600 знаков','Напиши очень хороший пост про скидки, пожалуйста'],a:1,why:'Роль, аудитория, задача и формат. «Пожалуйста» и «очень хороший» ничего не меняют.'},
@@ -687,6 +785,7 @@ const LESSONS=[
   {type:'free',q:'Теперь сам: напиши нейрокод для своей задачи',why:'Нужно набрать хотя бы 57 баллов из 100.'}
  ]}
 ];
+LESSONS.push({t:'Урок дня',ic:'📅',sub:'новые вопросы каждый день',daily:true,get ex(){return dailyEx()}});
 let S={xp:LS.get('xp',0),done:LS.get('done',[]),hearts:LS.get('hearts',5),hday:LS.get('hday',today()),streak:LS.get('streak',0),last:LS.get('last',null)};
 if(S.hday!==today()){S.hearts=5;S.hday=today()}
 function save(){['xp','done','hearts','hday','streak','last'].forEach(k=>LS.set(k,S[k]));stats()}
@@ -698,13 +797,13 @@ function render(){sheet.className='sheet';if(mode==='map')return tab==='lessons'
 function tabsHtml(){return `<div class="tabs"><button data-t="lessons" class="${tab==='lessons'?'on':''}">Уроки</button><button data-t="free" class="${tab==='free'?'on':''}">Проверь запрос</button></div>`}
 function bindTabs(){$$('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;render()})}
 function renderMap(){setBar(S.done.length/LESSONS.length*100);$('#duoX').style.visibility='hidden';
- const cur=LESSONS.findIndex((l,i)=>!S.done.includes(i));const offs=innerWidth<600?[0,-40,30,-30]:[0,-70,40,-40];
- body.innerHTML=tabsHtml()+`<div class="unit"><b>Раздел 1</b><span>Говори с ИИ на его языке</span></div><div class="path">${LESSONS.map((l,i)=>{const locked=l.lock&&!reg;const cls=S.done.includes(i)?'done':locked?'lock':'';const flip=offs[i]>0;return `<button class="node ${cls} ${flip?'flip':''}" data-i="${i}" style="transform:translateX(${offs[i]}px)" aria-label="Урок ${i+1}: ${l.t}">${i===cur&&!locked?'<span class="start-bub">СТАРТ</span>':''}${locked?'🔒':S.done.includes(i)?'⭐':l.ic}<span class="lbl">${l.t}<small>${locked?'после регистрации':l.sub}</small></span></button>`}).join('')}</div><div class="say" style="margin-top:8px">${MASCOT()}<div class="bubble">${S.done.length===LESSONS.length?'Ты прошёл всё! Возвращайся завтра за кодом дня 🔥':cur>=2&&!reg?'Уроки 3 и 4 ждут тебя после регистрации 🔓':'Жми на урок и поехали!'}</div></div>`;
- bindTabs();foot.innerHTML=`<button class="dbtn w" id="goNext">${S.done.length===LESSONS.length?'Пройти урок ещё раз':'Начать урок'}</button>`;
- $('#goNext').onclick=()=>{const i=cur<0?0:cur;if(LESSONS[i].lock&&!reg){$('#reg').scrollIntoView({behavior:'smooth'});toast('Получи пропуск, чтобы открыть урок');return}start(i)};
+ const isDone=i=>LESSONS[i].daily?LS.get('dailyDone','')===dayKey():S.done.includes(i);const cur=LESSONS.findIndex((l,i)=>!isDone(i)&&!(l.lock&&!reg));const offs=innerWidth<600?[0,-40,30,-30,10]:[0,-70,40,-40,30];const L0=lvl(S.xp);const lvHtml=reg?`<div class="lvl"><span class="ic">${L0.ic}</span><div><b>Уровень ${L0.i+1}: ${L0.name}</b><div class="lbar"><i style="width:${L0.next?Math.round((S.xp-L0.from)/(L0.next-L0.from)*100):100}%"></i></div><small>${L0.next?`ещё ${L0.next-S.xp} XP до уровня «${LEVELS[L0.i+1][1]}»`:'максимальный уровень 👑'}</small></div></div>`:`<a href="#reg" class="lvl locked"><span class="ic">🔒</span><div><b>Свой уровень и рейтинг</b><small>появятся после регистрации</small></div></a>`;
+ body.innerHTML=tabsHtml()+lvHtml+`<div class="unit"><b>Раздел 1 · урок дня обновляется каждый день</b><span>Говори с ИИ на его языке</span></div><div class="path">${LESSONS.map((l,i)=>{const locked=l.lock&&!reg;const cls=isDone(i)?'done':locked?'lock':'';const flip=offs[i]>0;return `<button class="node ${cls} ${flip?'flip':''}" data-i="${i}" style="transform:translateX(${offs[i]}px)" aria-label="Урок ${i+1}: ${l.t}">${i===cur&&!locked?'<span class="start-bub">СТАРТ</span>':''}${locked?'🔒':isDone(i)?'⭐':l.ic}<span class="lbl">${l.t}<small>${locked?'после регистрации':l.sub}</small></span></button>`}).join('')}</div><div class="say" style="margin-top:8px">${MASCOT()}<div class="bubble">${cur<0?'На сегодня всё! Завтра будет новый урок дня 🔥':!reg&&S.done.length>=2?'Уроки 3 и 4 и свой уровень ждут после регистрации 🔓':'Жми на урок и поехали!'}</div></div>`;
+ bindTabs();foot.innerHTML=`<button class="dbtn w" id="goNext">${cur<0?'Повторить урок дня':'Начать урок'}</button>`;
+ $('#goNext').onclick=()=>{const i=cur<0?LESSONS.length-1:cur;if(LESSONS[i].lock&&!reg){$('#reg').scrollIntoView({behavior:'smooth'});toast('Получи пропуск, чтобы открыть урок');return}start(i)};
  $$('.node').forEach(n=>n.onclick=()=>{const i=+n.dataset.i;if(LESSONS[i].lock&&!reg){$('#reg').scrollIntoView({behavior:'smooth'});toast('Урок откроется после регистрации');return}start(i)})}
-function start(i){if(!reg&&S.hearts<=0)return noHearts();L={i,queue:LESSONS[i].ex.map((_,k)=>k),pos:0,total:LESSONS[i].ex.length,right:0,mist:0,sel:null};mode='lesson';$('#duoX').style.visibility='visible';step()}
-function step(){sheet.className='sheet';const ex=LESSONS[L.i].ex[L.queue[L.pos]];L.sel=ex.type==='multi'?[]:ex.type==='bank'?[]:null;setBar(L.right/L.total*100);
+function start(i){if(!reg&&S.hearts<=0)return noHearts();const EX=LESSONS[i].ex;L={i,EX,queue:EX.map((_,k)=>k),pos:0,total:EX.length,right:0,mist:0,sel:null};mode='lesson';$('#duoX').style.visibility='visible';step()}
+function step(){sheet.className='sheet';const ex=L.EX[L.queue[L.pos]];L.sel=ex.type==='multi'?[]:ex.type==='bank'?[]:null;setBar(L.right/L.total*100);
  let h=ex.say?`<div class="say">${MASCOT()}<div class="bubble">${ex.say}</div></div>`:'';
  h+=`<div class="q">${ex.q}</div>`;
  if(ex.type==='choose')h+=`<div class="opts">${ex.opts.map((o,k)=>`<button class="opt" data-k="${k}"><span class="k">${k+1}</span><span>${o}</span></button>`).join('')}</div>`;
@@ -728,10 +827,10 @@ function result(ok,ex,msg,skip){body.style.pointerEvents='none';if(ok){L.right++
  const praise=['Отлично!','Супер!','Так держать!','В точку!','Вау, красиво!'];
  sheet.className='sheet '+(ok?'ok':'bad')+' on';sheet.innerHTML=`<h4>${ok?'✅ '+praise[Math.random()*praise.length|0]+' +10 XP':'❌ Почти!'}</h4><p>${ok?msg:(ex.type==='choose'?'Правильный ответ: '+ex.opts[ex.a]+'. ':ex.a&&ex.type!=='free'?'Правильно: '+ex.a.join(', ')+'. ':'')+msg}</p><button class="dbtn" id="cont">Продолжить</button>`;
  foot.innerHTML='';$('#cont').focus({preventScroll:true});$('#cont').onclick=()=>{sheet.className='sheet';body.style.pointerEvents='';L.pos++;if(!reg&&S.hearts<=0)return noHearts();if(L.pos>=L.queue.length)return finish();step()}}
-function finish(){sheet.className='sheet';const first=!S.done.includes(L.i);if(first)S.done.push(L.i);
+function finish(){sheet.className='sheet';const before=lvl(S.xp-L.right*10).i;if(LESSONS[L.i].daily)LS.set('dailyDone',dayKey());else if(!S.done.includes(L.i))S.done.push(L.i);
  const y=new Date(Date.now()+3*36e5-DAY).toISOString().slice(0,10);if(S.last!==today()){S.streak=S.last===y?S.streak+1:1;S.last=today()}save();setBar(100);
  const acc=Math.round(L.total/(L.total+L.mist)*100);
- body.innerHTML=`<div class="res">${MASCOT()}<h3>Урок пройден!</h3><div class="boxes"><div class="bx" style="--c:#FFB020"><b>Опыт</b><span>⚡ ${L.right*10}</span></div><div class="bx" style="--c:#2FBF71"><b>Точность</b><span>🎯 ${acc}%</span></div><div class="bx" style="--c:#FF9600"><b>Серия</b><span>🔥 ${S.streak}</span></div></div>${L.i===1&&!reg?'<p style="font-weight:600;color:#777">Уроки 3 и 4 откроются, как только получишь пропуск на интенсив 👆</p>':''}</div>`;
+ const LV=lvl(S.xp);const up=reg&&LV.i>before;body.innerHTML=`<div class="res">${MASCOT()}<h3>${up?'Новый уровень: '+LV.ic+' '+LV.name+'!':'Урок пройден!'}</h3><div class="boxes"><div class="bx" style="--c:#FFB020"><b>Опыт</b><span>⚡ ${L.right*10}</span></div><div class="bx" style="--c:#2FBF71"><b>Точность</b><span>🎯 ${acc}%</span></div><div class="bx" style="--c:#FF9600"><b>Серия</b><span>🔥 ${S.streak}</span></div></div>${L.i===1&&!reg?'<p style="font-weight:600;color:#777">Уроки 3 и 4 откроются, как только получишь пропуск на интенсив 👆</p>':''}</div>`;
  foot.innerHTML=L.i===1&&!reg?`<button class="dbtn blue w" id="toReg">Получить пропуск</button>`:`<button class="dbtn w" id="toMap">Продолжить</button>`;
  confetti();const b=$('#toMap')||$('#toReg');b.onclick=()=>{if(b.id==='toReg')$('#reg').scrollIntoView({behavior:'smooth'});mode='map';render()}}
 function noHearts(){sheet.className='sheet';mode='lesson';setBar(0);body.innerHTML=`<div class="res">${MASCOT('sad')}<h3 style="color:var(--red);text-shadow:0 2px 0 var(--redd)">Сердечки закончились</h3><p style="font-weight:600;color:#777">Они восстановятся завтра. Или получи пропуск на интенсив, и сердечки станут бесконечными.</p></div>`;foot.innerHTML=`<button class="dbtn ghost" id="toMap2">Назад</button><button class="dbtn blue" id="toReg2">Получить пропуск</button>`;$('#toMap2').onclick=()=>{mode='map';render()};$('#toReg2').onclick=()=>$('#reg').scrollIntoView({behavior:'smooth'})}
@@ -760,49 +859,54 @@ stats();render();
 
 /* ===== CODES ===== */
 const CODES=[
- {cmd:'/РОЛЬ',what:'Дай ИИ профессию',how:'Ты опытный [профессия] с 10-летним стажем. Ты пишешь для [кого] и знаешь, что для них важно.',open:1},
- {cmd:'/СПРОСИ',what:'Пусть ИИ сначала задаст вопросы',how:'Прежде чем отвечать, задай мне 5 уточняющих вопросов по одному. Начинай работу только после моих ответов.',open:1},
- {cmd:'/КРИТИК',what:'Пусть разнесёт собственный ответ',how:'Оцени свой ответ по шкале от 1 до 10 как придирчивый эксперт. Назови 3 слабых места и перепиши с исправлениями.',open:1},
- {cmd:'/КОНТЕКСТ',what:'Расскажи ИИ о себе один раз',how:'Запомни контекст: я [кто], мой продукт [что], мои клиенты [кто они], их главная боль [какая]. Учитывай это во всех ответах.'},
- {cmd:'/ФОРМАТ',what:'Закажи вид ответа',how:'Ответ дай в виде таблицы: колонки [А], [Б], [В]. Не больше 10 строк. Без вступлений и выводов.'},
- {cmd:'/ПРИМЕР',what:'Научи стилю за 10 секунд',how:'Вот 2 текста, которые мне нравятся: [текст 1], [текст 2]. Определи стиль, ритм и приёмы. Пиши так же.'},
- {cmd:'/ШАГИ',what:'Заставь ИИ думать по шагам',how:'Реши задачу по шагам. Сначала распиши план, потом выполни каждый шаг, в конце проверь итог на ошибки.'},
- {cmd:'/НЕ_ВЫДУМЫВАЙ',what:'Убери враньё из цифр',how:'Используй только данные, которые я дал. Если чего-то не хватает, так и напиши «нет данных». Не придумывай цифры и источники.'},
- {cmd:'/ВАРИАНТЫ',what:'Получи сразу 5 вариантов',how:'Дай 5 разных вариантов: от самого смелого до самого спокойного. Подпиши, для какой ситуации подходит каждый.'},
- {cmd:'/ЧЕЛОВЕК',what:'Убери из текста «нейросетевость»',how:'Перепиши текст так, будто его написал живой человек: разная длина предложений, без штампов, без «в современном мире» и восклицаний подряд.'},
- {cmd:'/ДЛЯ_РЕБЁНКА',what:'Разберись в любой сложной теме',how:'Объясни [тему] так, будто мне 12 лет. Потом так, будто я специалист. Потом дай 3 вопроса, чтобы проверить, понял ли я.'},
- {cmd:'/РАСКАДРОВКА',what:'Сценарий для ролика или мультика',how:'Сделай раскадровку ролика на 30 секунд: 6 кадров, для каждого описание картинки, текст за кадром и промпт для генерации изображения.'}
+ {k:'cmd',cmd:'Глубокое исследование',what:'ИИ сам изучает десятки сайтов и собирает отчёт',how:'Есть в ChatGPT, Claude, Perplexity и Gemini. Включи режим «Deep Research» и дай задачу: «Изучи конкурентов в моей нише и собери таблицу цен». Через 5-15 минут получишь отчёт со ссылками.',open:1},
+ {k:'site',cmd:'skillsmp.com',what:'Маркетплейс навыков для Claude',how:'Тысячи готовых навыков: презентации, договоры, анализ таблиц, сайты. Скачиваешь навык, загружаешь в Claude, и он делает эту работу как специалист.',url:'https://skillsmp.com',open:1},
+ {k:'cmd',cmd:'Проекты',what:'Расскажи о себе один раз, и ИИ помнит',how:'В ChatGPT и Claude создай «Проект», загрузи туда описание бизнеса, прайс и примеры текстов. Все чаты внутри проекта сразу знают контекст, повторять не нужно.',open:1},
+ {k:'cmd',cmd:'Свои инструкции',what:'Настрой характер ИИ под себя',how:'ChatGPT: Настройки → Персонализация. Claude: Настройки → Профиль. Напиши, кто ты и как тебе отвечать: «коротко, без воды, на ты». Работает во всех новых чатах.'},
+ {k:'site',cmd:'notebooklm.google',what:'ИИ, который отвечает только по твоим файлам',how:'Загружаешь книги, лекции, договоры и PDF. NotebookLM отвечает только по ним со ссылками на страницы и делает аудио-подкаст по твоим материалам.',url:'https://notebooklm.google.com'},
+ {k:'cmd',cmd:'Артефакты в Claude',what:'Мини-приложение по одному запросу',how:'Попроси Claude: «Сделай калькулятор юнит-экономики для WB». Он соберёт рабочее приложение прямо в чате, которым можно пользоваться и делиться ссылкой.'},
+ {k:'site',cmd:'gamma.app',what:'Презентация за 2 минуты',how:'Пишешь тему или вставляешь текст, Gamma собирает готовую презентацию с дизайном. Можно выгрузить в PowerPoint или PDF и поправить руками.',url:'https://gamma.app'},
+ {k:'cmd',cmd:'Режим рассуждений',what:'Когда нужен ответ с головой',how:'В ChatGPT, Claude и DeepSeek включи «думать дольше» или «рассуждение». Для расчётов, стратегий и сложных решений ответы становятся заметно точнее.'},
+ {k:'site',cmd:'theresanaiforthat.com',what:'Каталог ИИ-сервисов под любую задачу',how:'Десятки тысяч нейросетей, разложенных по задачам: «сделать логотип», «ответить на отзывы», «сократить видео». Ищешь задачу и выбираешь сервис.',url:'https://theresanaiforthat.com'},
+ {k:'site',cmd:'skills.sh',what:'Рейтинг навыков для ИИ-агентов',how:'Каталог навыков, отсортированный по реальным установкам. Удобно смотреть, чем пользуются другие, и брать проверенное.',url:'https://skills.sh'},
+ {k:'cmd',cmd:'Временный чат',what:'Спроси, не засоряя память ИИ',how:'В ChatGPT нажми «Временный чат». Разговор не попадёт в историю и не повлияет на то, что ИИ про тебя помнит. Удобно для разовых и личных вопросов.'},
+ {k:'site',cmd:'napkin.ai',what:'Схемы и инфографика из текста',how:'Вставляешь абзац текста, Napkin превращает его в схему, диаграмму или инфографику. Идеально для постов, презентаций и карточек.',url:'https://www.napkin.ai'}
 ];
 const DAILY=[
- {cmd:'/ХУК',what:'Первая фраза, от которой не пролистывают',how:'Напиши 10 первых фраз для поста про [тема]. Каждая должна вызывать любопытство или узнавание за 3 секунды.'},
- {cmd:'/ОТВЕТ_КЛИЕНТУ',what:'Вежливо и твёрдо',how:'Клиент пишет: [сообщение]. Ответь вежливо, без оправданий, сохрани отношения и предложи решение.'},
- {cmd:'/ТАБЛИЦА',what:'Порядок из хаоса',how:'Вот мои заметки: [текст]. Разложи их в таблицу: задача, срок, ответственный, статус.'},
- {cmd:'/СРАВНИ',what:'Помоги выбрать',how:'Сравни [вариант А] и [вариант Б] по 6 критериям в таблице. В конце дай рекомендацию и объясни почему.'},
- {cmd:'/ПЛАН',what:'Неделя без хаоса',how:'Вот мои задачи на неделю: [список]. Распредели их по дням с учётом важности и моих 4 часов в день.'},
- {cmd:'/ОПИСАНИЕ',what:'Карточка или услуга, которая продаёт',how:'Напиши описание для [товар или услуга]: выгоды вместо характеристик, ответы на 3 главных сомнения покупателя.'},
- {cmd:'/РИЛС',what:'Сценарий ролика за минуту',how:'Сценарий рилс на 25 секунд про [тема]: хук до 3 секунд, 3 коротких мысли, призыв написать слово в комментариях.'},
- {cmd:'/ПИСЬМО',what:'Письмо, на которое отвечают',how:'Напиши письмо [кому] с просьбой [что]. Коротко, по делу, с понятным следующим шагом и сроком.'},
- {cmd:'/ИДЕИ',what:'30 идей за 10 секунд',how:'Дай 30 идей контента для [ниша] на декабрь. Раздели на: польза, личное, продающее, развлекательное.'},
- {cmd:'/ФОТО',what:'Фото без пластика',how:'Промпт для фото: [что], естественный свет, плёночная фактура, живые несовершенства кожи, без глянца, снято на телефон.'},
- {cmd:'/ОТЧЁТ',what:'Отчёт руководителю за 5 минут',how:'Вот что я сделал за неделю: [список]. Оформи отчёт: результаты в цифрах, что мешало, план на следующую неделю.'},
- {cmd:'/ТРЕНЕР',what:'Подготовка к переговорам',how:'Сыграй роль [клиент, начальник, поставщик]. Я буду вести переговоры о [тема]. Возражай как в жизни, а в конце покажи мои ошибки.'},
- {cmd:'/СЕКРЕТ',what:'Бонус-код перед стартом',how:'Код откроем на первом эфире 15 декабря в 18:00. Приходи 🙂'}
+ {cmd:'Голосовой режим',what:'Обсуди задачу голосом на прогулке',how:'В приложении ChatGPT или Claude нажми на значок голоса и проговори задачу вслух. ИИ задаст вопросы и соберёт план, пока ты идёшь в магазин.'},
+ {cmd:'perplexity.ai',what:'Поиск с ответами и ссылками',how:'Задаёшь вопрос, Perplexity ищет по свежим источникам и отвечает со ссылками. Хорошо для цен, новостей и проверки фактов.'},
+ {cmd:'Фото в чат',what:'Покажи ИИ скрин вместо описания',how:'Сфотографируй таблицу, ошибку, карточку конкурента или меню и спроси: «Что здесь не так?» ИИ читает картинки не хуже текста.'},
+ {cmd:'Память',what:'Скажи «запомни»',how:'Напиши в ChatGPT: «Запомни, что я продаю детскую одежду на WB и пишу на ты». Он учтёт это во всех следующих разговорах.'},
+ {cmd:'Свои GPT',what:'Ассистент под одну задачу',how:'В ChatGPT собери своего GPT: «Отвечает на отзывы в стиле моего бренда». Дальше просто вставляешь отзыв и получаешь готовый ответ.'},
+ {cmd:'recraft.ai',what:'Логотипы и иконки в одном стиле',how:'Генерирует векторную графику, иконки и иллюстрации в едином стиле. Удобно для карточек, сайтов и презентаций.'},
+ {cmd:'Холст в ChatGPT',what:'Правь текст как в документе',how:'Попроси «открой в холсте». Текст откроется отдельно, можно выделить абзац и попросить переписать только его.'},
+ {cmd:'krea.ai',what:'Картинка меняется, пока ты рисуешь',how:'Набрасываешь фигуры, и ИИ в реальном времени превращает их в картинку. Хорошо для идей обложек и фото товаров.'},
+ {cmd:'Сравнение моделей',what:'Один вопрос, три ИИ',how:'Задай одинаковый запрос в ChatGPT, Claude и DeepSeek и возьми лучший ответ. Через неделю поймёшь, кто сильнее в твоих задачах.'},
+ {cmd:'suno.com',what:'Песня по описанию',how:'Описываешь настроение и тему, Suno пишет песню со словами и голосом. Подойдёт для роликов, поздравлений и джинглов.'},
+ {cmd:'Анализ таблиц',what:'Загрузи Excel и спроси',how:'Загрузи выгрузку продаж в ChatGPT или Claude и спроси: «Какие товары тянут прибыль вниз?» ИИ посчитает и построит график.'},
+ {cmd:'smithery.ai',what:'Подключи ИИ к своим сервисам',how:'Каталог коннекторов (MCP), которые дают ИИ доступ к таблицам, CRM и почте. С ними ИИ не только советует, а делает действия.'},
+ {cmd:'Секрет эфира',what:'Главную находку покажу 15 декабря',how:'Её откроем на первом эфире в 18:00 по Москве. Приходи 🙂'}
 ];
-function renderCodes(){$('#codeGrid').innerHTML=CODES.map((c,i)=>{const open=c.open||reg;return `<div class="cc ${open?'':'locked'}"><div class="cmd">${c.cmd}</div><div class="what">${c.what}</div><div class="how">${c.how}</div>${open?`<button class="cp" data-i="${i}">Скопировать</button>`:''}<div class="lock"><span>🔒</span><p>Откроется с пропуском</p><a href="#reg" class="btn or" style="min-height:44px;font-size:14px;padding:0 16px">Открыть все коды</a></div></div>`}).join('');
- $$('#codeGrid .cp').forEach(b=>b.onclick=()=>{const c=CODES[b.dataset.i];copy(c.cmd+'\n'+c.how)})}
+let ckind='all';
+function renderCodes(){$('#codeGrid').innerHTML=CODES.map((c,i)=>{if(ckind!=='all'&&c.k!==ckind)return '';const open=c.open||reg;return `<div class="cc ${open?'':'locked'}"><span class="tag">${c.k==='cmd'?'команда':'сайт'}</span><div class="cmd">${c.cmd}</div><div class="what">${c.what}</div><div class="how">${c.how}</div>${open?(c.url?`<a class="go" href="${c.url}" target="_blank" rel="noopener">Открыть сайт ↗</a>`:`<button class="cp" data-i="${i}">Скопировать</button>`):''}<div class="lock"><span>🔒</span><p>Откроется с пропуском</p><a href="#reg" class="btn or" style="min-height:44px;font-size:14px;padding:0 16px">Открыть всё</a></div></div>`}).join('');
+ $$('#codeGrid .cp').forEach(b=>b.onclick=()=>{const c=CODES[b.dataset.i];copy(c.cmd+': '+c.how)})}
+$$('#ctabs button').forEach(b=>b.onclick=()=>{ckind=b.dataset.k;$$('#ctabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));renderCodes()});
 renderCodes();
 const D0=Date.parse('2026-12-02T18:00:00+03:00');
 function renderDaily(){const idx=Math.floor((Date.now()-D0)/DAY);const seen=LS.get('seen',[]);
  if(idx>=0&&idx<DAILY.length&&!seen.includes(idx)){seen.push(idx);LS.set('seen',seen)}
  let cur,nextTxt,nextAt;
- if(idx<0){cur={cmd:'/СТАРТ',what:'Первый код дня откроется 2 декабря в 18:00',how:'А пока пройди урок в тренажёре и забери 3 открытых кода ниже.'};nextAt=D0;nextTxt='первый код через'}
- else if(idx<DAILY.length){cur=DAILY[idx];nextAt=D0+(idx+1)*DAY;nextTxt=idx===DAILY.length-1?'до старта интенсива':'новый код через'}
- else{cur={cmd:'/ЭФИР',what:'Коды дня собраны. Теперь главное в эфире',how:'Интенсив 15-17 декабря в 18:00 МСК. Ссылку пришлём в Telegram и на почту.'};nextAt=null}
+ if(idx<0){cur={cmd:'Скоро',what:'Первая находка дня откроется 2 декабря в 18:00',how:'А пока пройди урок в тренажёре и забери 3 открытые находки ниже.'};nextAt=D0;nextTxt='первая находка через'}
+ else if(idx<DAILY.length){cur=DAILY[idx];nextAt=D0+(idx+1)*DAY;nextTxt=idx===DAILY.length-1?'до старта интенсива':'новая находка через'}
+ else{cur={cmd:'Эфир',what:'Все находки собраны. Теперь главное в эфире',how:'Интенсив 15-17 декабря в 18:00 МСК. Ссылку пришлём в Telegram и на почту.'};nextAt=null}
  const ms=nextAt?Math.max(0,nextAt-Date.now()):0;const hh=String(ms/36e5|0).padStart(2,'0'),mm=String((ms%36e5)/6e4|0).padStart(2,'0');
  const got=seen.filter(k=>k<DAILY.length).length;
- $('#daily').innerHTML=`<div><span class="kicker">⚡ код дня${idx>=0&&idx<DAILY.length?' · '+(idx+2)+' декабря':''}</span><h3>${cur.what}</h3><div class="cmd">${cur.cmd}</div><div class="how">${cur.how}</div>${idx>=0&&idx<DAILY.length?'<button class="cp2" id="cpDaily">Скопировать код дня</button>':''}<div class="streak">${DAILY.map((_,k)=>`<i class="${seen.includes(k)?'on':''} ${k===idx?'today':''}" title="${k+2} декабря">${k+2}</i>`).join('')}</div><p style="font:600 14px var(--mono);margin-top:10px">Заходи каждый день в 18:00 и собери все ${DAILY.length}. Собрано: ${got}</p></div>${nextAt?`<div class="next">${nextTxt}<b>${hh}:${mm}</b></div>`:''}`;
- const b=$('#cpDaily');if(b)b.onclick=()=>copy(cur.cmd+'\n'+cur.how)}
+ $('#daily').innerHTML=`<div><span class="kicker">⚡ находка дня${idx>=0&&idx<DAILY.length?' · '+(idx+2)+' декабря':''}</span><h3>${cur.what}</h3><div class="cmd">${cur.cmd}</div><div class="how">${cur.how}</div><div class="streak">${DAILY.map((_,k)=>`<i class="${seen.includes(k)?'on':''} ${k===idx?'today':''}" title="${k+2} декабря">${k+2}</i>`).join('')}</div><p style="font:600 14px var(--mono);margin-top:10px">Заходи каждый день в 18:00 и собери все ${DAILY.length}. Собрано: ${got}</p></div>${nextAt?`<div class="next">${nextTxt}<b>${hh}:${mm}</b></div>`:''}`}
 renderDaily();setInterval(renderDaily,30000);
+
+/* ===== GIFT BOX ===== */
+(()=>{const g=$('#gbox'),list=$('.gifts');const open=()=>{g.classList.add('open');list.classList.add('show')};g.onclick=()=>{if(g.classList.contains('open')){g.classList.remove('open');list.classList.remove('show');setTimeout(open,350)}else open()};
+ new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){setTimeout(open,900);o.disconnect()}}),{threshold:.5}).observe(g)})();
 
 /* ===== WHO ===== */
 const WHO={'Менеджер':['Отчёты, таблицы и письма съедают полдня. Просишь ИИ помочь и потом всё переделываешь сам.','Отчёт за 5 минут, таблицы и письма по нейрокодам. Освобождаешь часы на то, что правда важно.'],
