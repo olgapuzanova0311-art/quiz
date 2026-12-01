@@ -118,6 +118,7 @@ header.scrolled{background:rgba(244,241,234,.86);backdrop-filter:blur(14px);-web
 .agree{display:flex;gap:10px;align-items:flex-start;font:500 12.5px/1.45 var(--body);color:var(--mute);margin-top:14px;cursor:pointer}
 .agree input{width:20px;height:20px;flex:none;accent-color:var(--orange);margin-top:1px}
 .agree a{color:var(--ink)}
+.vipbtn{width:100%;margin-top:10px;background:linear-gradient(120deg,#FFE07A,#FFC94A);color:var(--ink);border:1.5px solid var(--ink);box-shadow:0 5px 0 var(--ink)}
 .why-free{font:500 12.5px var(--body);color:var(--mute);text-align:center;margin-top:8px}
 .err{color:var(--redd);font:600 14px var(--body);min-height:20px;margin-top:8px}
 .rc .btn{width:100%;margin-top:10px}
@@ -366,6 +367,19 @@ header.scrolled{background:rgba(244,241,234,.86);backdrop-filter:blur(14px);-web
 .vip-card li{display:flex;gap:12px;font-weight:600;font-size:16px;align-items:flex-start}
 .vip-card li b{flex:none;width:34px;height:34px;border-radius:10px;background:#fff;border:1.5px solid var(--ink);display:grid;place-items:center}
 .vip-note{text-align:center;font-size:13px;margin-top:10px;font-weight:600}
+.tariffs{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:36px;max-width:960px}.tariffs>*{min-width:0}
+@media(max-width:800px){.tariffs{grid-template-columns:minmax(0,1fr)}}
+.tar{background:#fff;border:1.5px solid var(--ink);border-radius:26px;padding:28px;box-shadow:6px 6px 0 var(--ink);display:flex;flex-direction:column;position:relative}
+.tar-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px;gap:10px}
+.tar-h b{font:700 18px var(--tag);letter-spacing:.06em}
+.tar-p{font:400 34px var(--disp)}.tar-p small{font:600 13px var(--body);margin-left:4px}
+.tar ul{list-style:none;display:grid;gap:10px;margin-bottom:22px;flex:1}
+.tar li{padding-left:30px;position:relative;font-weight:600;font-size:15.5px}
+.tar li::before{position:absolute;left:0;top:0;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-size:13px;font-weight:900}
+.tar li.y::before{content:"✓";background:var(--mint);border:1.5px solid var(--ink)}
+.tar li.n{color:#AAA39A;text-decoration:line-through}
+.tar li.n::before{content:"✕";background:#F1EEE7;color:#AAA39A;border:1.5px solid #DDD7CB}
+.tar-hit{position:absolute;top:-14px;right:22px;background:var(--ink);color:var(--butter);font:700 11px var(--tag);letter-spacing:.08em;padding:7px 12px;border-radius:999px;text-transform:uppercase;z-index:2}
 /* gifts */
 .gift-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:center;margin-top:30px}.gift-wrap>*{min-width:0}
 @media(max-width:900px){.gift-wrap{grid-template-columns:minmax(0,1fr);gap:20px}.gbox{max-width:220px!important;margin-top:56px!important}}
@@ -477,7 +491,8 @@ footer{border-top:1.5px solid var(--ink);padding:32px 0 40px;color:var(--mute);f
             <label class="agree"><input type="checkbox" class="f-agree"><span>Даю <a href="#" data-modal="consent">согласие на обработку персональных данных</a> и принимаю <a href="#" data-modal="policy">политику конфиденциальности</a></span></label>
             <label class="agree" style="margin-top:6px"><input type="checkbox" class="f-ads"><span>Хочу получать полезные материалы и предложения (по желанию)</span></label>
             <div class="err" role="alert"></div>
-            <button class="btn or send" type="submit">Забронировать место бесплатно</button>
+            <button class="btn or send" type="submit" data-mode="free">Забронировать место бесплатно</button>
+            <button class="btn vipbtn send" type="submit" data-mode="vip">⭐ Зайти на VIP за 490 ₽</button>
             <p class="why-free">В конце расскажу про обучение. Покупать необязательно</p>
           </div>
           <div class="done">
@@ -536,22 +551,38 @@ footer{border-top:1.5px solid var(--ink);padding:32px 0 40px;color:var(--mute);f
 
 <!-- VIP -->
 <section id="vip">
-  <div class="wrap vip-grid">
-    <div>
-      <span class="kicker reveal">vip-тариф</span>
-      <h2 class="reveal">Не успеешь на эфир? <em>Забери записи</em></h2>
-      <p class="lead reveal">Эфиры бесплатные, но смотреть их можно только вживую. С VIP-тарифом пересматриваешь когда удобно и получаешь бонусы, которых не будет в бесплатной части.</p>
-    </div>
-    <div class="vip-card reveal">
-      <div class="vip-top"><span class="vip-badge">VIP</span><span class="vip-price"><b>490 ₽</b> один раз</span></div>
-      <ul>
-        <li><b>📹</b><span>Записи всех 3 эфиров, доступ на 6 месяцев</span></li>
-        <li><b>⭐</b><span>VIP-день с Ольгой</span></li>
-        <li><b>🤖</b><span>Шаблоны готовых ИИ-агентов, бери и пользуйся</span></li>
-        <li><b>💼</b><span>Площадки, где искать работу и заказы с ИИ</span></li>
-      </ul>
-      <a class="btn or" href="https://olgapuzanova.getcourse.ru/sales/shop/offer?id=8982777" target="_blank" rel="noopener" style="width:100%">Забрать VIP за 490 ₽ →</a>
-      <p class="vip-note">После оплаты сразу попадёшь в закрытый VIP-канал</p>
+  <div class="wrap">
+    <span class="kicker reveal">тарифы</span>
+    <h2 class="reveal">Выбери, <em>как участвовать</em></h2>
+    <div class="tariffs">
+      <div class="tar reveal">
+        <div class="tar-h"><b>Бесплатно</b><span class="tar-p">0 ₽</span></div>
+        <ul>
+          <li class="y">3 эфира 15, 16 и 17 декабря в 18:00</li>
+          <li class="y">Шпаргалка: 12 готовых запросов</li>
+          <li class="y">Библиотека ИИ-фишек и тренажёр</li>
+          <li class="n">Записи эфиров</li>
+          <li class="n">VIP-день с Ольгой</li>
+          <li class="n">Шаблоны готовых ИИ-агентов</li>
+          <li class="n">Площадки для поиска работы с ИИ</li>
+        </ul>
+        <a href="#reg" class="btn light" style="width:100%">Забронировать место бесплатно</a>
+      </div>
+      <div class="tar vip-card reveal">
+        <span class="tar-hit">выбирают чаще</span>
+        <div class="tar-h"><b>VIP</b><span class="tar-p">490 ₽ <small>один раз</small></span></div>
+        <ul>
+          <li class="y">3 эфира 15, 16 и 17 декабря в 18:00</li>
+          <li class="y">Шпаргалка: 12 готовых запросов</li>
+          <li class="y">Библиотека ИИ-фишек и тренажёр</li>
+          <li class="y"><b>Записи всех эфиров на 6 месяцев</b></li>
+          <li class="y"><b>VIP-день с Ольгой</b></li>
+          <li class="y"><b>Шаблоны готовых ИИ-агентов</b></li>
+          <li class="y"><b>Площадки для поиска работы с ИИ</b></li>
+        </ul>
+        <a class="btn or" href="https://olgapuzanova.getcourse.ru/sales/shop/offer?id=8982777" target="_blank" rel="noopener" style="width:100%">Оплатить VIP 490 ₽ →</a>
+        <p class="vip-note">После оплаты сразу попадёшь в закрытый VIP-канал</p>
+      </div>
     </div>
   </div>
 </section>
@@ -691,7 +722,8 @@ footer{border-top:1.5px solid var(--ink);padding:32px 0 40px;color:var(--mute);f
             <label class="agree"><input type="checkbox" class="f-agree"><span>Даю <a href="#" data-modal="consent">согласие на обработку персональных данных</a> и принимаю <a href="#" data-modal="policy">политику конфиденциальности</a></span></label>
             <label class="agree" style="margin-top:6px"><input type="checkbox" class="f-ads"><span>Хочу получать полезные материалы и предложения (по желанию)</span></label>
             <div class="err" role="alert"></div>
-            <button class="btn or send" type="submit">Забронировать место бесплатно</button>
+            <button class="btn or send" type="submit" data-mode="free">Забронировать место бесплатно</button>
+            <button class="btn vipbtn send" type="submit" data-mode="vip">⭐ Зайти на VIP за 490 ₽</button>
             <p class="why-free">В конце расскажу про обучение. Покупать необязательно</p>
           </div>
           <div class="done">
@@ -991,8 +1023,8 @@ const pend=LS.get('pending',null);if(pend)sendLead(pend);
 const FORMS=$$('.lead-form');
 function showDone(msgName){FORMS.forEach(f=>{f.querySelector('.fields').style.display='none';f.querySelector('.done').classList.add('on');f.querySelector('.stamp').classList.add('on')})}
 FORMS.forEach(f=>{
- const q=s=>f.querySelector(s),send=q('.send'),agree=q('.f-agree');
- send.disabled=true;send.style.opacity=.5;agree.onchange=()=>{send.disabled=!agree.checked;send.style.opacity=agree.checked?1:.5};
+ const q=s=>f.querySelector(s),sends=[...f.querySelectorAll('.send')],send=sends[0],agree=q('.f-agree');let tmode='free';sends.forEach(b=>b.addEventListener('click',()=>{tmode=b.dataset.mode}));
+ const setDis=()=>sends.forEach(b=>{b.disabled=!agree.checked;b.style.opacity=agree.checked?1:.5});setDis();agree.onchange=setDis;
  q('input[type=tel]').addEventListener('input',e=>{let v=e.target.value;if(/^\+(?!7)/.test(v))return;let d=v.replace(/\D/g,'');if(d.startsWith('8'))d='7'+d.slice(1);if(d&&!d.startsWith('7'))d='7'+d;d=d.slice(0,11);let o='+7';if(d.length>1)o+=' '+d.slice(1,4);if(d.length>4)o+=' '+d.slice(4,7);if(d.length>7)o+='-'+d.slice(7,9);if(d.length>9)o+='-'+d.slice(9,11);e.target.value=d?o:''});
  f.onsubmit=async e=>{e.preventDefault();const err=q('.err');err.textContent='';
   const name=q('[name=name]').value.trim(),phone=q('[name=phone]').value.trim(),mail=q('[name=email]').value.trim();
@@ -1000,11 +1032,11 @@ FORMS.forEach(f=>{
   if(phone.replace(/\D/g,'').length<10){err.textContent='Проверь номер телефона';q('[name=phone]').focus();return}
   if(!/^\S+@\S+\.\S{2,}$/.test(mail)){err.textContent='Проверь почту, туда пришлём ссылку на эфир';q('[name=email]').focus();return}
   if(!agree.checked){err.textContent='Отметь согласие на обработку данных, иначе не сможем прислать ссылку';return}
-  send.disabled=true;send.textContent='Печатаем пропуск…';
-  const data={name,phone,email:mail,ads_consent:q('.f-ads').checked?'да':'нет',ticket:$('.ticketNo').textContent,form:f.id||'final',source:location.search||'direct',_subject:'НЕЙРОКОДЫ: новая регистрация',_template:'table',_captcha:'false'};
+  sends.forEach(b=>b.disabled=true);(tmode==='vip'?sends[1]:send).textContent=tmode==='vip'?'Переходим к оплате…':'Печатаем пропуск…';
+  const data={name,phone,email:mail,ads_consent:q('.f-ads').checked?'да':'нет',ticket:$('.ticketNo').textContent,form:f.id||'final',tariff:tmode==='vip'?'VIP 490':'free',source:location.search||'direct',_subject:'НЕЙРОКОДЫ: новая регистрация',_template:'table',_captcha:'false'};
   await sendLead(data);
   reg=true;LS.set('reg',true);renderCodes();stats();if(mode==='map')render();onScroll();
-  cheatBtn();showDone(name);toast('Готово! Переходим в канал интенсива…');setTimeout(()=>{location.href='https://t.me/+3SXwY0KL4w1mNTAy'},2500);
+  cheatBtn();showDone(name);if(tmode==='vip'){toast('Место за тобой! Переходим к оплате VIP…');setTimeout(()=>{location.href='https://olgapuzanova.getcourse.ru/sales/shop/offer?id=8982777'},1200)}else{toast('Готово! Переходим в канал интенсива…');setTimeout(()=>{location.href='https://t.me/+3SXwY0KL4w1mNTAy'},2500)}
  };
 });
 })();
