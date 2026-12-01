@@ -157,6 +157,18 @@ header.scrolled{background:rgba(244,241,234,.86);backdrop-filter:blur(14px);-web
 @media(max-width:900px){.folders{grid-template-columns:minmax(0,1fr)}}
 .prog-cta{margin-top:40px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
 .prog-cta span{font:700 26px var(--hand);color:var(--orange);transform:rotate(-3deg)}
+.forwho{padding-top:24px}
+.fw-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:48px;align-items:center;margin-top:28px}
+.fw-meme{position:relative;background:#fff;border:2px solid var(--ink);border-radius:18px;padding:12px;box-shadow:8px 8px 0 var(--ink);transform:rotate(-2deg);max-width:460px;justify-self:center}
+.fw-meme img{display:block;width:100%;height:auto;border-radius:10px}
+.fw-meme:before{content:"";position:absolute;top:-14px;left:50%;width:110px;height:28px;margin-left:-55px;background:var(--butter);opacity:.9;transform:rotate(3deg);border:1.5px solid rgba(0,0,0,.15)}
+.fw-meme figcaption{font:700 22px var(--hand);color:var(--orange);text-align:center;margin-top:8px}
+.fw-list{list-style:none;padding:0;margin:0;display:grid;gap:12px}
+.fw-list li{display:flex;gap:14px;align-items:flex-start;background:#fff;border:1.5px solid var(--ink);border-radius:14px;padding:14px 18px;font-size:17px;font-weight:600;box-shadow:3px 3px 0 var(--ink)}
+.fw-list li:before{content:"✓";flex:none;width:28px;height:28px;border-radius:50%;background:var(--orange);color:#fff;display:grid;place-items:center;font-weight:800;font-size:15px}
+.fw-end{margin-top:22px;font-size:18px;font-weight:700}
+.fw-end em{font-style:normal;color:var(--orange)}
+@media(max-width:860px){.fw-grid{grid-template-columns:minmax(0,1fr);gap:32px}.fw-meme{max-width:360px}.fw-list li{font-size:16px;padding:12px 14px}}
 /* DUO TRAINER */
 .duo-sec{background:#fff;border-block:1.5px solid var(--ink)}
 .duo-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:start;margin-top:40px}
@@ -532,6 +544,27 @@ footer{border-top:1.5px solid var(--ink);padding:32px 0 40px;color:var(--mute);f
 </section>
 
 <!-- 8. GIFTS -->
+<section id="forwho" class="forwho">
+  <div class="wrap">
+    <span class="kicker reveal">узнаёшь себя?</span>
+    <h2 class="reveal">Для тебя этот интенсив, <em>если…</em></h2>
+    <div class="fw-grid">
+      <figure class="fw-meme reveal"><img src="meme.jpg" width="485" height="479" alt="Мем: ИИ уверенно говорит, что гриб съедобный, а потом извиняется за путаницу" loading="lazy"><figcaption>примерно так это и выглядит 🍄</figcaption></figure>
+      <div>
+        <ul class="fw-list reveal">
+          <li>ИИ выдаёт какую-то фигню и шаблонные тексты</li>
+          <li>Он уверенно отвечает неправильно, и всё приходится перепроверять</li>
+          <li>С ИИ ты тратишь на задачи больше времени, чем без него</li>
+          <li>Не получается сделать такие результаты, как показывают в рилсах и на вебинарах</li>
+          <li>Кажется, что все уже разобрались в ИИ, а ты отстаёшь</li>
+          <li>Не понимаешь, какая от него польза, и кажется, что это просто трата времени</li>
+        </ul>
+        <p class="fw-end reveal">За три вечера разберёмся, как сделать так, чтобы ИИ <em>реально помогал</em> и больше не путал грибы 🙂</p>
+        <div class="prog-cta reveal" style="margin-top:22px"><a href="#reg" class="btn or">Забронировать место бесплатно →</a></div>
+      </div>
+    </div>
+  </div>
+</section>
 <section id="gifts">
   <div class="wrap">
     <span class="kicker reveal">🎁 всех, кто получит пропуск, ждёт</span>
