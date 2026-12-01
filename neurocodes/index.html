@@ -6,457 +6,560 @@
 <title>НЕЙРОКОДЫ · бесплатный интенсив 15-17 декабря</title>
 <meta name="description" content="3 вечера, после которых ИИ перестанет выдавать фигню. Бесплатный онлайн-интенсив Ольги Пузановой 15-17 декабря в 18:00 МСК.">
 <meta property="og:title" content="НЕЙРОКОДЫ: 3 вечера, после которых ИИ перестанет выдавать фигню">
-<meta property="og:description" content="Бесплатный онлайн-интенсив 15-17 декабря, 18:00 МСК. Тренажёр запросов и библиотека нейрокодов уже внутри.">
-<meta name="theme-color" content="#06060A">
+<meta property="og:description" content="Бесплатный онлайн-интенсив 15-17 декабря, 18:00 МСК. Внутри тренажёр запросов и библиотека нейрокодов.">
+<meta name="theme-color" content="#F4F1EA">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700;900&family=Manrope:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Onest:wght@400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@1,500;1,600;1,700&family=JetBrains+Mono:wght@400;500;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --bg:#06060A;--bg2:#0C0C14;--ink:#F3F3F7;--mute:#9A9AAE;--line:rgba(255,255,255,.09);
-  --lime:#C8FF3E;--violet:#8B6CFF;--cyan:#3EF0FF;--pink:#FF4FD8;
-  --glass:rgba(255,255,255,.045);--r:22px;
-  --disp:'Unbounded',system-ui,sans-serif;--body:'Manrope',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
+  --paper:#F4F1EA;--paper2:#ECE7DC;--card:#FFFDF8;--ink:#141312;--mute:#6E6A62;--line:#DCD6C8;
+  --orange:#FF5A1F;--lilac:#B9A6FF;--butter:#FFE07A;--pink:#FFB8D9;--mint:#BDF0D2;--sky:#A9D8FF;
+  --g:#58CC02;--gd:#46A302;--red:#FF4B4B;--redd:#D93A3A;--blue:#1CB0F6;--blued:#1899D6;--gold:#FFC800;--goldd:#E5A500;
+  --disp:'Dela Gothic One',system-ui,sans-serif;--serif:'Cormorant Garamond',Georgia,serif;--body:'Onest',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--hand:'Caveat',cursive;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
-.hero-grid>*,.trainer>*,.reg>*,.about>*,.who-box>*,.day>*,.daily>*{min-width:0}
-body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0;z-index:0;pointer-events:none;background-image:radial-gradient(rgba(20,19,18,.09) 1px,transparent 1.2px);background-size:22px 22px;mask:linear-gradient(#000,transparent 85%);-webkit-mask:linear-gradient(#000,transparent 85%)}
 a{color:inherit}
 img{max-width:100%;display:block}
-::selection{background:var(--lime);color:#000}
-#matrix{position:fixed;inset:0;z-index:0;opacity:.22;pointer-events:none}
-.glow{position:fixed;z-index:0;border-radius:50%;filter:blur(110px);pointer-events:none;opacity:.55}
-.g1{width:520px;height:520px;background:var(--violet);top:-160px;left:-140px;animation:float 18s ease-in-out infinite}
-.g2{width:440px;height:440px;background:#1BD7A8;bottom:-140px;right:-120px;opacity:.28;animation:float 22s ease-in-out infinite reverse}
-@keyframes float{50%{transform:translate(60px,40px) scale(1.12)}}
-.noise{position:fixed;inset:0;z-index:1;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
-main,header,footer{position:relative;z-index:2}
-.wrap{width:min(1180px,100% - 40px);margin:0 auto}
-section{padding:110px 0}
-.eyebrow{font-family:var(--mono);font-size:13px;letter-spacing:.14em;text-transform:uppercase;color:var(--lime);display:inline-flex;gap:10px;align-items:center}
-.eyebrow::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--lime);box-shadow:0 0 14px var(--lime)}
-h1,h2,h3{font-family:var(--disp);letter-spacing:-.02em;line-height:1.05}
-h2{font-size:clamp(32px,5vw,58px);margin:18px 0 18px}
-h3{font-size:22px}
-.lead{font-size:clamp(17px,1.6vw,20px);color:var(--mute);max-width:640px}
-.grad{background:linear-gradient(92deg,var(--lime),var(--cyan) 55%,var(--violet));-webkit-background-clip:text;background-clip:text;color:transparent}
-.card{background:var(--glass);border:1px solid var(--line);border-radius:var(--r);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px)}
-.btn{--b:var(--lime);display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:18px 30px;border-radius:999px;border:0;background:var(--b);color:#05050A;font:800 16px/1 var(--body);text-decoration:none;cursor:pointer;position:relative;overflow:hidden;transition:transform .25s,box-shadow .25s;box-shadow:0 0 0 rgba(200,255,62,0)}
-.btn:hover{transform:translateY(-2px);box-shadow:0 14px 40px rgba(200,255,62,.35)}
-.btn::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.65) 50%,transparent 70%);transform:translateX(-120%);animation:shine 3.6s ease-in-out infinite}
-@keyframes shine{60%,100%{transform:translateX(120%)}}
-.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
-.btn.ghost::after{display:none}
-.btn.ghost:hover{border-color:var(--lime);box-shadow:none}
-.reveal{opacity:0;transform:translateY(36px);transition:opacity .9s cubic-bezier(.2,.7,.2,1),transform .9s cubic-bezier(.2,.7,.2,1)}
+::selection{background:var(--orange);color:#fff}
+main,header,footer{position:relative;z-index:1}
+.wrap{width:min(1200px,100% - 40px);margin:0 auto}
+section{padding:96px 0}
+.kicker{font:500 13px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+h2{font-family:var(--disp);font-weight:400;font-size:clamp(34px,5.4vw,68px);line-height:.98;letter-spacing:-.01em;margin:14px 0 18px;text-transform:uppercase}
+h2 em,.it{font-family:var(--serif);font-style:italic;font-weight:600;text-transform:none;letter-spacing:0}
+.lead{font-size:clamp(17px,1.5vw,19px);color:var(--mute);max-width:620px}
+.hand{font-family:var(--hand);font-weight:700}
+.reveal{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
 .reveal.in{opacity:1;transform:none}
-/* NAV */
-header{position:sticky;top:0;z-index:50;transition:background .3s,border-color .3s;border-bottom:1px solid transparent}
-header.scrolled{background:rgba(6,6,10,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-color:var(--line)}
-.nav{display:flex;align-items:center;justify-content:space-between;height:72px}
-.logo{font-family:var(--disp);font-weight:900;font-size:18px;letter-spacing:.04em;text-decoration:none;display:flex;align-items:center;gap:10px}
-.logo i{font-style:normal;font-family:var(--mono);font-size:12px;color:#05050A;background:var(--lime);padding:4px 7px;border-radius:6px}
-.nav nav{display:flex;gap:28px;align-items:center}
-.nav nav a{text-decoration:none;color:var(--mute);font-weight:600;font-size:15px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 28px;border-radius:16px;border:0;background:var(--ink);color:#fff;font:800 16px/1 var(--body);text-decoration:none;cursor:pointer;box-shadow:0 5px 0 #000;transition:transform .12s,box-shadow .12s}
+.btn:active{transform:translateY(5px);box-shadow:0 0 0 #000}
+.btn.or{background:var(--orange);box-shadow:0 5px 0 #C9400F}
+.btn.or:active{box-shadow:0 0 0 #C9400F}
+.btn.light{background:#fff;color:var(--ink);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+/* header */
+header{position:sticky;top:0;z-index:50;transition:background .3s,box-shadow .3s}
+header.scrolled{background:rgba(244,241,234,.86);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.nav{display:flex;align-items:center;justify-content:space-between;height:70px}
+.logo{font:400 18px var(--disp);text-decoration:none;display:flex;align-items:center;gap:10px}
+.logo i{font:700 12px var(--mono);font-style:normal;background:var(--orange);color:#fff;padding:4px 8px;border-radius:999px}
+.nav nav{display:flex;gap:26px;align-items:center}
+.nav nav a{text-decoration:none;font-weight:600;font-size:15px;color:var(--mute)}
 .nav nav a:hover{color:var(--ink)}
-.nav .btn{padding:12px 20px;font-size:14px}
-@media(max-width:860px){.nav nav a{display:none}}
+.nav .btn{min-height:44px;padding:0 18px;font-size:14px;box-shadow:0 3px 0 #000}
+@media(max-width:900px){.nav nav a:not(.btn){display:none}}
 /* HERO */
-.hero{padding:60px 0 90px;min-height:calc(100svh - 72px);display:flex;align-items:center}
-.hero-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
-.pill{display:inline-flex;flex-wrap:wrap;gap:8px 14px;align-items:center;padding:10px 16px;border-radius:999px;border:1px solid var(--line);background:var(--glass);font-size:14px;font-weight:600;color:var(--ink)}
-.pill b{color:var(--lime)}
-.dot{width:8px;height:8px;border-radius:50%;background:#2CFF8F;box-shadow:0 0 10px #2CFF8F;animation:pulse 1.6s infinite}
-@keyframes pulse{50%{opacity:.35}}
-.hero h1{font-size:clamp(52px,9.2vw,118px);font-weight:900;margin:26px 0 18px;line-height:.95}
-.hero h1 .scr{display:inline-block;min-width:1ch}
-.hero .lead{font-size:clamp(19px,2vw,24px);color:#D9D9E3;max-width:560px}
-.hero .lead em{font-style:normal;color:var(--lime)}
-.cta-row{display:flex;flex-wrap:wrap;gap:14px;margin:34px 0 30px}
-.cd{display:flex;gap:10px}
-.cd div{min-width:74px;padding:12px 10px;border-radius:16px;border:1px solid var(--line);background:var(--glass);text-align:center}
-.cd b{display:block;font:700 28px/1 var(--mono);color:var(--ink)}
-.cd span{font-size:12px;color:var(--mute);text-transform:uppercase;letter-spacing:.08em}
-.cd-label{font-size:13px;color:var(--mute);margin-bottom:10px;font-family:var(--mono)}
-/* terminal */
-.term{border-radius:24px;overflow:hidden;border:1px solid var(--line);background:linear-gradient(180deg,rgba(20,20,32,.9),rgba(10,10,16,.92));box-shadow:0 40px 120px rgba(139,108,255,.25),0 0 0 1px rgba(200,255,62,.06) inset;transform:perspective(1200px) rotateY(-8deg) rotateX(4deg);transition:transform .6s}
-.term:hover{transform:perspective(1200px) rotateY(0) rotateX(0)}
-.term-top{display:flex;align-items:center;gap:8px;padding:14px 18px;border-bottom:1px solid var(--line);font:12px var(--mono);color:var(--mute)}
-.term-top i{width:11px;height:11px;border-radius:50%;background:#FF5F57}
-.term-top i:nth-child(2){background:#FEBC2E}.term-top i:nth-child(3){background:#28C840;margin-right:10px}
-.term-body{padding:22px;font:14px/1.65 var(--mono);min-height:400px}
-.tl{margin-bottom:14px;white-space:pre-wrap}
-.tl .u{color:var(--cyan)}
-.tl .ai{color:#B9B9C8}
-.tl .bad{color:#FF7A9A}
-.tl .ok{color:var(--lime)}
-.tl .code{color:#05050A;background:var(--lime);padding:1px 6px;border-radius:5px;font-weight:700}
-.caret{display:inline-block;width:9px;height:17px;background:var(--lime);vertical-align:-3px;animation:blink 1s steps(2) infinite}
-@keyframes blink{50%{opacity:0}}
-@media(max-width:600px){.cd{gap:6px}.cd div{flex:1;min-width:0;padding:10px 4px}.cd b{font-size:22px}.cd span{font-size:10px}.term-body{font-size:12.5px;padding:16px;min-height:360px}.hero h1{font-size:clamp(44px,15vw,80px)}}
-@media(max-width:960px){.hero-grid{grid-template-columns:minmax(0,1fr)}.term{transform:none}.hero{min-height:auto}}
-/* marquee */
-.marq{border-block:1px solid var(--line);background:rgba(200,255,62,.04);overflow:hidden;padding:18px 0}
-.marq-in{display:flex;gap:46px;width:max-content;animation:mq 38s linear infinite;font:600 15px var(--mono);color:var(--mute)}
-.marq-in span b{color:var(--lime)}
-@keyframes mq{to{transform:translateX(-50%)}}
-/* pains */
-.pains{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
-.pain{padding:26px;position:relative;overflow:hidden;transition:transform .35s,border-color .35s}
-.pain:hover{transform:translateY(-6px);border-color:rgba(255,122,154,.5)}
-.pain .q{font:600 14px var(--mono);color:var(--cyan);margin-bottom:12px}
-.pain .a{font-size:15px;color:#C8C8D4;padding:12px 14px;border-radius:14px;background:rgba(255,255,255,.04);border:1px dashed rgba(255,122,154,.35)}
-.pain .tag{position:absolute;top:18px;right:18px;font:700 11px var(--mono);color:#FF7A9A;letter-spacing:.08em}
-.pain p.end{margin-top:14px;font-weight:700}
-@media(max-width:1000px){.pains{grid-template-columns:1fr 1fr}}
-@media(max-width:600px){.pains{grid-template-columns:1fr}}
-.verdict{margin-top:34px;padding:26px 30px;font-size:clamp(18px,2vw,22px);font-weight:700;display:flex;gap:18px;align-items:center}
-.verdict span{font-size:34px}
-/* trainer */
-.trainer{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;margin-top:44px}
-@media(max-width:960px){.trainer{grid-template-columns:1fr}}
-.tr-in{padding:28px}
-.tr-in label{font:600 13px var(--mono);color:var(--mute);letter-spacing:.06em;text-transform:uppercase}
-textarea,input,select{width:100%;background:rgba(0,0,0,.35);border:1px solid var(--line);border-radius:16px;color:var(--ink);font:500 16px/1.5 var(--body);padding:16px 18px;outline:none;transition:border-color .2s,box-shadow .2s}
-textarea{min-height:150px;resize:vertical;margin:12px 0 16px}
-textarea:focus,input:focus,select:focus{border-color:var(--lime);box-shadow:0 0 0 4px rgba(200,255,62,.12)}
-.ex-row{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:18px}
-.chip{border:1px solid var(--line);background:transparent;color:var(--mute);border-radius:999px;padding:8px 14px;font:600 13px var(--body);cursor:pointer;transition:all .2s}
-.chip:hover,.chip.on{color:#05050A;background:var(--lime);border-color:var(--lime)}
-.tr-out{padding:28px;display:flex;flex-direction:column;gap:18px}
-.score{display:flex;align-items:center;gap:20px}
-.ring{width:118px;height:118px;flex:none;position:relative}
-.ring svg{transform:rotate(-90deg)}
-.ring b{position:absolute;inset:0;display:grid;place-items:center;font:700 32px var(--mono)}
-.lvl{font-family:var(--disp);font-size:20px}
-.lvl small{display:block;font-family:var(--body);font-size:14px;color:var(--mute);font-weight:500;margin-top:6px}
-.checks{display:grid;gap:8px}
-.ck{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:#C9C9D6}
-.ck i{flex:none;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:800;background:rgba(255,122,154,.15);color:#FF7A9A}
-.ck.ok i{background:rgba(200,255,62,.16);color:var(--lime)}
-.ck.ok{color:var(--ink)}
-.upg{overflow-wrap:anywhere;border-radius:16px;background:rgba(0,0,0,.4);border:1px solid rgba(200,255,62,.3);padding:16px 18px;font:13.5px/1.6 var(--mono);white-space:pre-wrap;color:#E8FFD0;max-height:260px;overflow:auto}
-.copy{align-self:flex-start;padding:12px 18px;font-size:14px}
-.empty{color:var(--mute);font-size:15px}
-.stat{font:600 13px var(--mono);color:var(--mute)}
-.stat b{color:var(--lime)}
-/* codes */
-.codes{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:44px}
-@media(max-width:960px){.codes{grid-template-columns:1fr 1fr}}
-@media(max-width:620px){.codes{grid-template-columns:1fr}}
-.code-card{padding:24px;position:relative;overflow:hidden;min-height:210px;display:flex;flex-direction:column;gap:12px;transition:transform .35s,border-color .35s}
-.code-card:hover{transform:translateY(-5px);border-color:rgba(200,255,62,.4)}
-.code-card .cmd{font:700 18px var(--mono);color:var(--lime)}
-.code-card .what{font-weight:700;font-size:17px}
-.code-card .how{overflow-wrap:anywhere;font:13.5px/1.6 var(--mono);color:#BFC0CF;background:rgba(0,0,0,.35);border-radius:12px;padding:12px;white-space:pre-wrap}
-.code-card .cp{margin-top:auto;align-self:flex-start;background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 14px;font:600 13px var(--body);cursor:pointer}
-.code-card .cp:hover{border-color:var(--lime);color:var(--lime)}
-.locked .how,.locked .what{filter:blur(7px);user-select:none}
-.lock{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:12px;background:rgba(6,6,10,.45);text-align:center;padding:20px}
-.locked .lock{display:flex}
-.lock span{font-size:30px}
-.lock p{font-weight:700;font-size:15px}
-.lock small{color:var(--mute);font-size:13px}
-.daily{margin-top:22px;padding:30px;display:grid;grid-template-columns:1fr auto;gap:24px;align-items:center;background:linear-gradient(120deg,rgba(139,108,255,.18),rgba(62,240,255,.08));border-color:rgba(139,108,255,.35)}
-@media(max-width:760px){.daily{grid-template-columns:1fr}}
-.daily h3{font-size:24px;margin:8px 0}
-.daily .cmd{font:700 22px var(--mono);color:var(--lime)}
-.daily .how{font:14px/1.6 var(--mono);color:#E0E0EA;margin-top:10px;white-space:pre-wrap}
-.streak{display:flex;gap:6px;margin-top:14px;flex-wrap:wrap}
-.streak i{width:26px;height:26px;border-radius:8px;border:1px solid var(--line);display:grid;place-items:center;font:600 11px var(--mono);color:var(--mute);font-style:normal}
-.streak i.on{background:var(--lime);color:#05050A;border-color:var(--lime)}
-.streak i.today{border-color:var(--violet);color:var(--ink)}
-.next{font:600 14px var(--mono);color:var(--mute);text-align:right}
-.next b{display:block;font-size:30px;color:var(--ink);margin-top:6px}
-/* program */
-.days{display:grid;gap:18px;margin-top:44px}
-.day{display:grid;grid-template-columns:200px 1fr 1fr;gap:30px;padding:34px;align-items:start;position:relative;overflow:hidden}
-.day::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:linear-gradient(var(--lime),var(--violet))}
-.day .d{font:700 14px var(--mono);color:var(--lime)}
-.day .d b{display:block;font-family:var(--disp);font-size:44px;color:var(--ink);margin-top:6px}
-.day h3{font-size:clamp(22px,2.4vw,30px);margin-bottom:12px}
-.day p{color:var(--mute)}
-.day ul{list-style:none;display:grid;gap:10px}
-.day li{padding-left:26px;position:relative;color:#D6D6E0}
-.day li::before{content:"→";position:absolute;left:0;color:var(--lime);font-family:var(--mono)}
-@media(max-width:900px){.day{grid-template-columns:1fr;gap:16px}}
-/* who */
-.who-tabs{display:flex;flex-wrap:wrap;gap:10px;margin:34px 0 22px}
-.who-tabs .chip{font-size:15px;padding:11px 18px}
-.who-box{display:grid;grid-template-columns:1fr 1fr;gap:18px}
-.who-box .card{padding:26px}
-.who-box .lab{font:700 12px var(--mono);letter-spacing:.1em;text-transform:uppercase;margin-bottom:10px}
-.who-box .before .lab{color:#FF7A9A}.who-box .after .lab{color:var(--lime)}
-.who-box .after{border-color:rgba(200,255,62,.3)}
-@media(max-width:760px){.who-box{grid-template-columns:1fr}}
-/* about */
-.about{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:center}
-.ava{aspect-ratio:4/5;border-radius:28px;position:relative;overflow:hidden;border:1px solid var(--line);background:radial-gradient(120% 80% at 30% 20%,rgba(139,108,255,.55),transparent 60%),radial-gradient(90% 70% at 80% 90%,rgba(200,255,62,.35),transparent 60%),#0E0E18;display:flex;align-items:flex-end;padding:28px}
-.ava img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.ava .nm{position:relative;font-family:var(--disp);font-size:30px;line-height:1.1}
-.ava .nm small{display:block;font:600 14px var(--body);color:#D4D4E0;margin-top:10px}
-.facts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:28px}
-.fact{padding:22px}
-.fact b{display:block;font:800 clamp(28px,3vw,40px)/1 var(--disp);margin-bottom:8px}
-.fact span{color:var(--mute);font-size:15px}
-.fact{min-width:0}.fact b{overflow-wrap:anywhere}
-@media(max-width:600px){.score{flex-direction:column;align-items:flex-start}.tr-in,.tr-out,.form{padding:22px}.facts{grid-template-columns:1fr}.toast{bottom:96px}.stat,.eyebrow,.lock small{font-size:14px}.cd span{font-size:11px}}
-.chip,.cp,.nav .btn{min-height:44px}.x{min-width:44px;min-height:44px}
-@media(max-width:900px){.about{grid-template-columns:1fr}.ava{aspect-ratio:16/11}}
-/* gifts */
-.gifts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:40px}
-.gift{padding:26px;display:flex;flex-direction:column;gap:10px}
-.gift .ic{font-size:34px}
-.gift h3{font-size:19px;font-family:var(--body);font-weight:800}
-.gift p{color:var(--mute);font-size:15px}
-@media(max-width:900px){.gifts{grid-template-columns:1fr}}
-/* form */
-.reg{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center}
-@media(max-width:900px){.reg{grid-template-columns:1fr}}
-.form{padding:34px;display:grid;gap:14px;border-color:rgba(200,255,62,.28);box-shadow:0 30px 100px rgba(200,255,62,.08)}
-.form .row{display:grid;gap:6px}
-.form label{font:600 13px var(--mono);color:var(--mute)}
-.agree{display:flex;gap:12px;align-items:flex-start;font-size:13.5px;color:var(--mute);cursor:pointer}
-.agree input{width:20px;height:20px;flex:none;margin-top:2px;accent-color:var(--lime);padding:0}
+.hero{padding:30px 0 70px}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}
+.hero-grid>*{min-width:0}
+.stk{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#fff;border:1.5px solid var(--ink);font-weight:700;font-size:14px;box-shadow:3px 3px 0 var(--ink)}
+.stk .dot{width:8px;height:8px;border-radius:50%;background:var(--g);animation:pulse 1.4s infinite}
+@keyframes pulse{50%{opacity:.3}}
+.h1{font-family:var(--disp);font-weight:400;text-transform:uppercase;line-height:.86;font-size:clamp(64px,11.5vw,168px);letter-spacing:-.02em;margin:26px 0 8px;position:relative}
+.h1 span{display:block}
+.h1 .l2{color:var(--orange);-webkit-text-stroke:0}
+.h1 .ch{display:inline-block;transform:translateY(110%);opacity:0;animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
+@keyframes up{to{transform:none;opacity:1}}
+.sub{font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(26px,3vw,40px);line-height:1.1;max-width:620px}
+.sub mark{background:linear-gradient(transparent 58%,var(--butter) 0);color:inherit;padding:0 4px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0}
+.chip-d{padding:12px 16px;border-radius:14px;background:#fff;border:1.5px solid var(--line);font-weight:700;font-size:15px}
+.chip-d b{font-family:var(--mono);font-weight:700}
+.cd{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.cd .lbl{font:500 13px var(--mono);color:var(--mute);margin-right:6px}
+.cd div{background:var(--ink);color:#fff;border-radius:12px;padding:8px 10px;min-width:62px;text-align:center}
+.cd b{display:block;font:700 24px/1 var(--mono)}
+.cd small{font-size:11px;opacity:.7;text-transform:uppercase;letter-spacing:.06em}
+.floats{position:relative;height:0}
+.fl{position:absolute;font:700 14px var(--mono);padding:8px 12px;border-radius:10px;border:1.5px solid var(--ink);background:#fff;box-shadow:3px 3px 0 var(--ink);animation:bob 5s ease-in-out infinite;white-space:nowrap}
+@keyframes bob{50%{transform:translateY(-10px) rotate(var(--r,0deg))}}
+.note{position:absolute;font:700 26px/1 var(--hand);color:var(--orange);transform:rotate(-6deg);white-space:nowrap}
+@media(max-width:960px){.hero-grid{grid-template-columns:minmax(0,1fr);gap:30px}.floats{display:none}}
+/* receipt */
+.printer{position:relative;padding-top:18px}
+.slot{height:22px;border-radius:12px;background:linear-gradient(#2A2826,#141312);position:relative;z-index:3;box-shadow:0 8px 20px rgba(0,0,0,.25)}
+.slot::after{content:"";position:absolute;left:24px;right:24px;top:9px;height:4px;border-radius:4px;background:#000}
+.paper-out{overflow:hidden;margin:-10px 18px 0;padding-bottom:30px;filter:drop-shadow(0 18px 24px rgba(0,0,0,.12))}
+.rc{background:var(--card);padding:30px 26px 40px;font-family:var(--mono);font-size:14px;position:relative;transform:translateY(-102%);animation:print 1.7s .35s cubic-bezier(.3,.7,.3,1) forwards;
+ -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%;padding-bottom:46px}
+@keyframes print{to{transform:none}}
+.rc .c{text-align:center}
+.rc .t{font-weight:700;font-size:16px;letter-spacing:.14em}
+.rc .dash{border-top:2px dashed #CFC8B8;margin:14px 0}
+.rc .row{display:flex;justify-content:space-between;gap:14px;padding:4px 0}
+.rc .row span:first-child{color:#3A3733}
+.rc .tot{font-weight:700;font-size:18px}
+.rc .tot s{color:var(--mute);font-weight:400;font-size:14px;margin-right:8px}
+.rc .fld{display:grid;gap:4px;margin:12px 0 0}
+.rc label{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
+.rc input[type=text],.rc input[type=tel],.rc input[type=email]{width:100%;font:500 17px var(--body);color:var(--ink);background:transparent;border:0;border-bottom:2px solid var(--ink);padding:8px 2px;outline:none;border-radius:0}
+.rc input:focus{border-color:var(--orange);background:rgba(255,90,31,.05)}
+.agree{display:flex;gap:10px;align-items:flex-start;font:500 12.5px/1.45 var(--body);color:var(--mute);margin-top:14px;cursor:pointer}
+.agree input{width:20px;height:20px;flex:none;accent-color:var(--orange);margin-top:1px}
 .agree a{color:var(--ink)}
-.err{color:#FF7A9A;font-size:14px;min-height:20px}
-.done{display:none;text-align:center;padding:20px 0;gap:16px;flex-direction:column;align-items:center}
-.done.show{display:flex}
-.done .big{font-size:56px}
-.done h3{font-size:26px}
-.done p{color:var(--mute)}
-.seats{font:600 14px var(--mono);color:var(--mute);margin-top:18px}
-.seats b{color:var(--lime)}
-.bar{height:8px;border-radius:8px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:8px}
-.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--lime),var(--cyan));width:0;transition:width 1.6s cubic-bezier(.2,.7,.2,1)}
+.err{color:var(--redd);font:600 14px var(--body);min-height:20px;margin-top:8px}
+.rc .btn{width:100%;margin-top:10px}
+.bar{display:flex;align-items:flex-end;justify-content:center;gap:2px;height:54px;margin:18px 0 6px}
+.bar i{display:block;background:var(--ink);height:100%}
+.rc .thx{text-align:center;font-weight:700;letter-spacing:.3em}
+.stamp{position:absolute;right:18px;top:120px;border:4px solid var(--orange);color:var(--orange);font:700 20px/1.1 var(--mono);padding:10px 14px;border-radius:10px;transform:rotate(-14deg) scale(2.4);opacity:0;text-align:center;letter-spacing:.06em;pointer-events:none;background:rgba(255,253,248,.7)}
+.stamp.on{animation:stamp .5s cubic-bezier(.3,1.6,.5,1) forwards}
+@keyframes stamp{to{transform:rotate(-14deg) scale(1);opacity:1}}
+.done{display:none;text-align:center}
+.done.on{display:block}
+.done p{font-family:var(--body);font-size:15px;color:#3A3733;margin:10px 0 14px}
+.tag-note{position:absolute;left:-46px;top:150px;font:700 30px/1 var(--hand);color:var(--orange);transform:rotate(-10deg)}
+@media(max-width:1100px){.tag-note{display:none}}
+/* marquee */
+.marq{border-block:1.5px solid var(--ink);background:var(--butter);overflow:hidden;padding:14px 0;transform:rotate(-1.2deg);margin:10px -20px}
+.marq-in{display:flex;gap:40px;width:max-content;animation:mq 36s linear infinite;font:700 16px var(--mono)}
+.marq-in span::after{content:"✦";margin-left:40px}
+@keyframes mq{to{transform:translateX(-50%)}}
+/* program folders */
+.folders{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;margin-top:46px}
+.folders>*{min-width:0}
+.fold{position:relative;padding-top:34px;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.fold:hover{transform:translateY(-8px) rotate(-.6deg)}
+.fold .tab{position:absolute;top:0;left:0;height:44px;width:48%;border-radius:18px 18px 0 0;background:var(--c);border:1.5px solid var(--ink);border-bottom:0;padding:10px 16px;font:700 13px var(--mono)}
+.fold .body{background:var(--c);border:1.5px solid var(--ink);border-radius:0 22px 22px 22px;padding:26px 24px 28px;min-height:100%;box-shadow:6px 6px 0 var(--ink)}
+.fold .num{font:400 76px/1 var(--disp)}
+.fold .num small{font:600 15px var(--mono);margin-left:6px;vertical-align:top}
+.fold h3{font-family:var(--serif);font-style:italic;font-weight:700;font-size:30px;line-height:1.05;margin:12px 0 12px}
+.fold ul{list-style:none;display:grid;gap:8px}
+.fold li{padding-left:22px;position:relative;font-size:15.5px;font-weight:500}
+.fold li::before{content:"✓";position:absolute;left:0;font-weight:900}
+.fold .paper-peek{position:absolute;top:18px;right:18px;width:60%;height:40px;background:#fff;border:1.5px solid var(--ink);border-radius:8px;transform:rotate(4deg);z-index:-1;transition:transform .35s}
+.fold:hover .paper-peek{transform:rotate(8deg) translateY(-14px)}
+@media(max-width:900px){.folders{grid-template-columns:minmax(0,1fr)}}
+.prog-cta{margin-top:40px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+.prog-cta span{font:700 26px var(--hand);color:var(--orange);transform:rotate(-3deg)}
+/* DUO TRAINER */
+.duo-sec{background:#fff;border-block:1.5px solid var(--ink)}
+.duo-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:start;margin-top:40px}
+.duo-wrap>*{min-width:0}
+@media(max-width:960px){.duo-wrap{grid-template-columns:minmax(0,1fr)}}
+.duo{border:2px solid #E5E5E5;border-radius:24px;background:#fff;overflow:hidden;position:relative;min-height:600px;display:flex;flex-direction:column;font-family:var(--body)}
+.duo-top{display:flex;align-items:center;gap:14px;padding:18px 20px;border-bottom:2px solid #F0F0F0}
+.duo-x{background:none;border:0;font-size:24px;color:#AFAFAF;cursor:pointer;min-width:44px;min-height:44px}
+.pbar{flex:1;height:16px;border-radius:999px;background:#E5E5E5;overflow:hidden}
+.pbar i{display:block;height:100%;width:0;background:var(--g);border-radius:999px;transition:width .5s cubic-bezier(.3,1.3,.5,1);position:relative}
+.pbar i::after{content:"";position:absolute;left:10px;right:10px;top:4px;height:4px;border-radius:4px;background:rgba(255,255,255,.35)}
+.stat{display:flex;align-items:center;gap:5px;font-weight:800;font-size:16px}
+.stat.h{color:var(--red)}.stat.f{color:#FF9600}.stat.x{color:var(--blue)}
+.duo-body{flex:1;padding:24px 22px;display:flex;flex-direction:column;position:relative}
+.tabs{display:flex;gap:8px;margin-bottom:18px}
+.tabs button{flex:1;min-height:46px;border-radius:14px;border:2px solid #E5E5E5;background:#fff;font:800 14px var(--body);text-transform:uppercase;letter-spacing:.04em;color:#AFAFAF;cursor:pointer;box-shadow:0 3px 0 #E5E5E5}
+.tabs button.on{border-color:#84D8FF;background:#DDF4FF;color:var(--blue);box-shadow:0 3px 0 #84D8FF}
+.path{display:flex;flex-direction:column;align-items:center;gap:22px;padding:14px 0 10px;position:relative}
+.unit{width:100%;background:var(--g);color:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 4px 0 var(--gd);margin-bottom:6px}
+.unit b{display:block;font-size:13px;opacity:.85;text-transform:uppercase;letter-spacing:.08em}
+.unit span{font-weight:800;font-size:19px}
+.node{width:78px;height:72px;border-radius:50%;border:0;cursor:pointer;background:var(--g);box-shadow:0 7px 0 var(--gd);font-size:30px;display:grid;place-items:center;position:relative;transition:transform .1s}
+.node:active{transform:translateY(5px);box-shadow:0 2px 0 var(--gd)}
+.node.done{background:var(--gold);box-shadow:0 7px 0 var(--goldd)}
+.node.lock{background:#E5E5E5;box-shadow:0 7px 0 #CECECE;filter:grayscale(1)}
+.node .lbl{position:absolute;top:50%;transform:translateY(-50%);left:96px;white-space:nowrap;font-weight:800;font-size:15px;color:var(--ink);text-align:left}
+.node .lbl small{display:block;font-weight:600;color:#AFAFAF;font-size:13px}
+.node.flip .lbl{left:auto;right:96px;text-align:right}
+.start-bub{position:absolute;bottom:calc(100% + 14px);left:50%;transform:translateX(-50%);background:#fff;border:2px solid #E5E5E5;color:var(--g);font-weight:900;font-size:14px;padding:8px 14px;border-radius:12px;animation:bounce 1.2s ease-in-out infinite;white-space:nowrap}
+.start-bub::after{content:"";position:absolute;left:50%;bottom:-8px;width:12px;height:12px;background:#fff;border:2px solid #E5E5E5;border-top:0;border-left:0;transform:translateX(-50%) rotate(45deg)}
+@keyframes bounce{50%{transform:translate(-50%,-6px)}}
+.mascot{width:86px;height:86px;flex:none}
+.mascot.bob{animation:mb 2.4s ease-in-out infinite}
+@keyframes mb{50%{transform:translateY(-6px) rotate(-3deg)}}
+.say{display:flex;align-items:flex-end;gap:12px;margin-bottom:18px}
+.bubble{position:relative;border:2px solid #E5E5E5;border-radius:16px;padding:12px 16px;font-weight:600;font-size:16px;background:#fff}
+.bubble::before{content:"";position:absolute;left:-9px;bottom:18px;width:14px;height:14px;background:#fff;border-left:2px solid #E5E5E5;border-bottom:2px solid #E5E5E5;transform:rotate(45deg)}
+.q{font-weight:800;font-size:clamp(21px,2.4vw,26px);line-height:1.2;margin-bottom:18px}
+.opts{display:grid;gap:12px}
+.opt{display:flex;gap:14px;align-items:flex-start;text-align:left;width:100%;border:2px solid #E5E5E5;border-radius:16px;background:#fff;padding:14px 16px;font:600 16px/1.4 var(--body);color:#3C3C3C;cursor:pointer;box-shadow:0 4px 0 #E5E5E5;transition:transform .08s}
+.opt:active{transform:translateY(3px);box-shadow:0 1px 0 #E5E5E5}
+.opt .k{flex:none;width:30px;height:30px;border-radius:9px;border:2px solid #E5E5E5;display:grid;place-items:center;font-size:14px;font-weight:800;color:#AFAFAF}
+.opt.sel{border-color:#84D8FF;background:#DDF4FF;color:var(--blued);box-shadow:0 4px 0 #84D8FF}
+.opt.sel .k{border-color:#84D8FF;color:var(--blue)}
+.opt.ok{border-color:#A5ED6E;background:#D7FFB8;color:#58A700;box-shadow:0 4px 0 #A5ED6E}
+.opt.bad{border-color:#FFB2B2;background:#FFDFE0;color:var(--redd);box-shadow:0 4px 0 #FFB2B2}
+.ansline{min-height:64px;border-bottom:2px solid #E5E5E5;border-top:2px solid #E5E5E5;padding:10px 0;display:flex;flex-wrap:wrap;gap:8px;align-content:flex-start;margin-bottom:22px}
+.pool{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.tile{border:2px solid #E5E5E5;border-radius:12px;background:#fff;padding:10px 14px;font:600 15.5px var(--body);color:#3C3C3C;cursor:pointer;box-shadow:0 3px 0 #E5E5E5;min-height:46px}
+.tile.ghost{background:#E5E5E5;color:transparent;box-shadow:none;pointer-events:none}
+.tile.sel{border-color:#84D8FF;background:#DDF4FF;color:var(--blued);box-shadow:0 3px 0 #84D8FF}
+.duo textarea{width:100%;min-height:150px;border:2px solid #E5E5E5;border-radius:16px;background:#F7F7F7;padding:14px 16px;font:500 16px/1.5 var(--body);color:var(--ink);resize:vertical;outline:none}
+.duo textarea:focus{border-color:#84D8FF;background:#fff}
+.exrow{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.exrow button{border:2px solid #E5E5E5;border-radius:999px;background:#fff;padding:8px 12px;font:600 13.5px var(--body);color:#777;cursor:pointer;min-height:40px}
+.duo-foot{border-top:2px solid #F0F0F0;padding:18px 20px;display:flex;justify-content:flex-end;gap:12px;background:#fff;position:relative;z-index:2}
+.dbtn{min-height:52px;padding:0 26px;border-radius:16px;border:0;font:800 16px var(--body);text-transform:uppercase;letter-spacing:.05em;cursor:pointer;background:var(--g);color:#fff;box-shadow:0 4px 0 var(--gd)}
+.dbtn:active{transform:translateY(4px);box-shadow:none}
+.dbtn:disabled{background:#E5E5E5;color:#AFAFAF;box-shadow:0 4px 0 #CECECE;cursor:default;transform:none}
+.dbtn.red{background:var(--red);box-shadow:0 4px 0 var(--redd)}
+.dbtn.blue{background:var(--blue);box-shadow:0 4px 0 var(--blued)}
+.dbtn.ghost{background:#fff;color:#AFAFAF;border:2px solid #E5E5E5;box-shadow:0 4px 0 #E5E5E5}
+.dbtn.w{width:100%}
+.sheet{position:absolute;left:0;right:0;bottom:0;z-index:5;padding:20px 20px 18px;transform:translateY(105%);transition:transform .3s cubic-bezier(.2,.8,.2,1)}
+.sheet.on{transform:none}
+.sheet.ok{background:#D7FFB8}.sheet.bad{background:#FFDFE0}
+.sheet h4{font-size:22px;font-weight:900;display:flex;align-items:center;gap:10px}
+.sheet.ok h4{color:#58A700}.sheet.bad h4{color:var(--redd)}
+.sheet p{font-weight:600;font-size:15px;margin:6px 0 14px}
+.sheet.ok p{color:#58A700}.sheet.bad p{color:var(--redd)}
+.sheet.ok .dbtn{width:100%}
+.sheet.bad .dbtn{width:100%;background:var(--red);box-shadow:0 4px 0 var(--redd)}
+.res{text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:10px}
+.res h3{font-size:30px;font-weight:900;color:#FFC800;text-shadow:0 2px 0 #E5A500}
+.res .boxes{display:flex;gap:12px;margin:8px 0}
+.res .bx{border:2px solid var(--c);border-radius:16px;overflow:hidden;min-width:104px}
+.res .bx b{display:block;background:var(--c);color:#fff;font-size:12px;padding:6px;text-transform:uppercase;letter-spacing:.06em}
+.res .bx span{display:block;padding:10px;font-weight:900;font-size:22px;color:var(--c)}
+.ring{width:110px;height:110px;position:relative;flex:none}
+.ring svg{transform:rotate(-90deg)}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font:900 30px var(--body)}
+.checks{display:grid;gap:8px;margin:14px 0}
+.ck{display:flex;gap:10px;align-items:flex-start;font-size:15px;font-weight:600;color:#4B4B4B}
+.ck i{flex:none;width:24px;height:24px;border-radius:8px;display:grid;place-items:center;font-style:normal;font-weight:900;font-size:13px;background:#FFDFE0;color:var(--redd)}
+.ck.ok i{background:#D7FFB8;color:#58A700}
+.upg{border:2px solid #A5ED6E;background:#F3FFE9;border-radius:16px;padding:14px;font:13.5px/1.6 var(--mono);white-space:pre-wrap;overflow-wrap:anywhere;color:#2F5A00;max-height:240px;overflow:auto}
+.confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:6}
+.confetti i{position:absolute;top:-10px;width:9px;height:14px;border-radius:2px;animation:fall 1.8s ease-in forwards}
+@keyframes fall{to{transform:translateY(700px) rotate(720deg);opacity:0}}
+.duo-side h3{font-family:var(--serif);font-style:italic;font-size:34px;line-height:1.05;margin:4px 0 14px}
+.duo-side ul{list-style:none;display:grid;gap:12px;margin:20px 0}
+.duo-side li{display:flex;gap:12px;align-items:flex-start;font-weight:500}
+.duo-side li b{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--paper);border:1.5px solid var(--ink);font-size:17px}
+/* scanner compare */
+.cmp{position:relative;margin-top:40px;height:440px;border-radius:26px;overflow:hidden;border:1.5px solid var(--ink);user-select:none;touch-action:pan-y;cursor:ew-resize;box-shadow:8px 8px 0 var(--ink)}
+.layer{position:absolute;inset:0;padding:36px clamp(20px,4vw,48px);display:flex;flex-direction:column;gap:16px}
+.layer.a{background:#E8E5DE;color:#8B877E}
+.layer.b{background:var(--ink);color:#F4F1EA;clip-path:inset(0 0 0 var(--x,50%))}
+.layer .lab{font:700 13px var(--mono);letter-spacing:.14em}
+.layer.b .lab{color:var(--butter)}
+.layer .pr{font:500 15px/1.6 var(--mono);padding:14px 16px;border-radius:14px;max-width:760px}
+.layer.a .pr{background:#D9D5CC}
+.layer.b .pr{background:#24221F}
+.layer.b .pr b{color:var(--orange)}
+.layer .an{font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(22px,2.6vw,32px);line-height:1.2;max-width:780px}
+.layer.a .an{filter:blur(.3px)}
+.layer .verdict{margin-top:auto;font:700 14px var(--mono)}
+.scan{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;background:var(--orange);box-shadow:0 0 24px 6px rgba(255,90,31,.55);transform:translateX(-50%);z-index:3}
+.scan i{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:var(--orange);display:grid;place-items:center;color:#fff;font-style:normal;font-weight:900;border:3px solid #fff}
+@media(max-width:700px){.cmp{height:560px}}
+/* codes */
+.codes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.codes>*{min-width:0}
+@media(max-width:960px){.codes{grid-template-columns:1fr 1fr}}
+@media(max-width:620px){.codes{grid-template-columns:minmax(0,1fr)}}
+.cc{background:#fff;border:1.5px solid var(--ink);border-radius:20px;padding:22px;position:relative;overflow:hidden;display:flex;flex-direction:column;gap:10px;min-height:220px;box-shadow:4px 4px 0 var(--ink);transition:transform .25s}
+.cc:hover{transform:rotate(-1deg) translateY(-4px)}
+.cc:nth-child(3n+1){--cbg:var(--butter)}.cc:nth-child(3n+2){--cbg:var(--lilac)}.cc:nth-child(3n){--cbg:var(--mint)}
+.cc .cmd{align-self:flex-start;font:700 17px var(--mono);background:var(--cbg);border:1.5px solid var(--ink);border-radius:10px;padding:6px 10px}
+.cc .what{font-weight:800;font-size:18px}
+.cc .how{font:13.5px/1.6 var(--mono);color:#4A4640;background:var(--paper);border-radius:12px;padding:12px;white-space:pre-wrap;overflow-wrap:anywhere}
+.cc .cp{margin-top:auto;align-self:flex-start;min-height:44px;padding:0 16px;border-radius:12px;border:1.5px solid var(--ink);background:#fff;font:700 14px var(--body);cursor:pointer}
+.cc .cp:hover{background:var(--ink);color:#fff}
+.locked .how,.locked .what{filter:blur(6px);user-select:none}
+.lock{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:10px;text-align:center;padding:20px;background:rgba(255,253,248,.5)}
+.locked .lock{display:flex}
+.lock span{font-size:28px}
+.lock p{font-weight:800}
+.daily{margin-top:40px;display:grid;grid-template-columns:1fr auto;gap:26px;align-items:center;padding:30px;border-radius:26px;background:var(--orange);color:#fff;border:1.5px solid var(--ink);box-shadow:8px 8px 0 var(--ink)}
+.daily>*{min-width:0}
+@media(max-width:760px){.daily{grid-template-columns:minmax(0,1fr)}}
+.daily .kicker{color:rgba(255,255,255,.85)}
+.daily h3{font-family:var(--serif);font-style:italic;font-size:clamp(26px,3vw,36px);line-height:1.05;margin:6px 0}
+.daily .cmd{font:700 20px var(--mono)}
+.daily .how{font:14px/1.6 var(--mono);margin-top:8px;white-space:pre-wrap;overflow-wrap:anywhere;background:rgba(0,0,0,.12);padding:12px;border-radius:12px}
+.streak{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.streak i{width:30px;height:30px;border-radius:9px;border:1.5px solid rgba(255,255,255,.5);display:grid;place-items:center;font:700 12px var(--mono);font-style:normal}
+.streak i.on{background:#fff;color:var(--orange);border-color:#fff}
+.streak i.today{outline:2px solid var(--ink)}
+.next{text-align:right;font:600 14px var(--mono)}
+.next b{display:block;font:400 48px/1 var(--disp);margin-top:6px}
+@media(max-width:760px){.next{text-align:left}}
+.daily .cp2{margin-top:12px;min-height:44px;padding:0 16px;border-radius:12px;border:0;background:#fff;color:var(--ink);font:800 14px var(--body);cursor:pointer;box-shadow:0 3px 0 var(--ink)}
+/* who */
+.who-tabs{display:flex;flex-wrap:wrap;gap:10px;margin:30px 0 20px}
+.who-tabs button{min-height:46px;padding:0 18px;border-radius:999px;border:1.5px solid var(--ink);background:#fff;font:700 15px var(--body);cursor:pointer}
+.who-tabs button[aria-pressed=true]{background:var(--ink);color:#fff}
+.who-box{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.who-box>*{min-width:0}
+.who-box div{border-radius:22px;padding:26px;border:1.5px solid var(--ink)}
+.who-box .bef{background:#fff}
+.who-box .aft{background:var(--mint)}
+.who-box b{font:700 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;display:block;margin-bottom:10px}
+.who-box p{font-size:17px;font-weight:500}
+@media(max-width:760px){.who-box{grid-template-columns:minmax(0,1fr)}}
+/* about */
+.about{display:grid;grid-template-columns:.75fr 1.25fr;gap:56px;align-items:center}
+.about>*{min-width:0}
+.polaroid{background:#fff;padding:14px 14px 60px;border:1.5px solid var(--ink);box-shadow:8px 8px 0 var(--ink);transform:rotate(-3deg);position:relative;max-width:420px}
+.polaroid .ph{aspect-ratio:4/5;background:radial-gradient(80% 60% at 30% 25%,var(--pink),transparent 70%),radial-gradient(70% 60% at 80% 85%,var(--sky),transparent 70%),var(--butter);position:relative;overflow:hidden}
+.polaroid .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.polaroid .cap{position:absolute;left:0;right:0;bottom:14px;text-align:center;font:700 30px var(--hand)}
+.polaroid .tape{position:absolute;top:-14px;left:50%;width:110px;height:30px;background:rgba(255,224,122,.85);transform:translateX(-50%) rotate(4deg);border:1px solid rgba(0,0,0,.08)}
+.facts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.facts>*{min-width:0}
+.fact{background:#fff;border:1.5px solid var(--line);border-radius:20px;padding:20px}
+.fact b{display:block;font:400 clamp(26px,3vw,38px)/1 var(--disp);margin-bottom:8px;overflow-wrap:anywhere}
+.fact span{color:var(--mute);font-size:15px}
+@media(max-width:900px){.about{grid-template-columns:minmax(0,1fr)}.polaroid{margin:0 auto}}
+@media(max-width:560px){.facts{grid-template-columns:minmax(0,1fr)}}
+/* gifts */
+.gifts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:40px}
+.gifts>*{min-width:0}
+.gift{background:#fff;border:1.5px solid var(--ink);border-radius:22px;padding:26px;position:relative}
+.gift .ic{font-size:40px}
+.gift h3{font-weight:800;font-size:19px;margin:10px 0 6px}
+.gift p{color:var(--mute);font-size:15px}
+@media(max-width:900px){.gifts{grid-template-columns:minmax(0,1fr)}}
 /* faq */
-.faq{display:grid;gap:12px;margin-top:40px}
-.qa{padding:0;overflow:hidden}
-.qa summary{list-style:none;cursor:pointer;padding:22px 26px;font-weight:700;font-size:17px;display:flex;justify-content:space-between;gap:20px}
+.faq{display:grid;gap:12px;margin-top:36px;max-width:860px}
+.qa{background:#fff;border:1.5px solid var(--line);border-radius:18px}
+.qa summary{list-style:none;cursor:pointer;padding:20px 24px;font-weight:700;font-size:17px;display:flex;justify-content:space-between;gap:20px;min-height:44px}
 .qa summary::-webkit-details-marker{display:none}
-.qa summary::after{content:"+";font:700 24px/1 var(--mono);color:var(--lime);transition:transform .3s}
+.qa summary::after{content:"+";font:700 24px/1 var(--mono);color:var(--orange);transition:transform .3s}
 .qa[open] summary::after{transform:rotate(45deg)}
-.qa p{padding:0 26px 22px;color:var(--mute)}
-/* final */
-.final{text-align:center;padding:120px 0}
-.final h2{font-size:clamp(36px,6vw,78px)}
-.final .lead{margin:0 auto 34px}
-footer{border-top:1px solid var(--line);padding:40px 0 110px;color:var(--mute);font-size:14px}
+.qa p{padding:0 24px 20px;color:var(--mute)}
+.final{text-align:center}
+.final h2{font-size:clamp(40px,7vw,96px)}
+.final .lead{margin:0 auto 30px}
+footer{border-top:1.5px solid var(--ink);padding:36px 0 110px;color:var(--mute);font-size:14px}
 .foot{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between}
 .foot a{color:var(--mute)}
 .mob-cta{position:fixed;left:14px;right:14px;bottom:14px;z-index:60;display:none}
 .mob-cta .btn{width:100%}
-@media(max-width:760px){.mob-cta{display:block}.mob-cta.hide{display:none}section{padding:80px 0}}
-.modal{position:fixed;inset:0;z-index:100;background:rgba(0,0,0,.7);backdrop-filter:blur(6px);display:none;align-items:center;justify-content:center;padding:20px}
+@media(max-width:760px){.mob-cta{display:block}.mob-cta.hide{display:none}section{padding:72px 0}}
+.modal{position:fixed;inset:0;z-index:100;background:rgba(20,19,18,.5);display:none;align-items:center;justify-content:center;padding:20px}
 .modal.show{display:flex}
-.modal .card{max-width:760px;max-height:85vh;overflow:auto;padding:34px;background:#0F0F18}
-.modal h3{margin-bottom:16px}
-.modal p,.modal li{color:#C9C9D6;font-size:15px;margin-bottom:10px}
-.modal ul{padding-left:20px}
-.x{float:right;background:none;border:0;color:var(--ink);font-size:28px;cursor:pointer;line-height:1}
-.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(120px);background:var(--lime);color:#05050A;font-weight:800;padding:14px 22px;border-radius:999px;z-index:120;transition:transform .35s}
+.modal .box{max-width:760px;max-height:85vh;overflow:auto;padding:32px;background:var(--card);border-radius:22px;border:1.5px solid var(--ink)}
+.modal h3{font-size:22px;margin-bottom:14px}
+.modal p{color:#4A4640;font-size:15px;margin-bottom:10px}
+.x{float:right;background:none;border:0;font-size:30px;cursor:pointer;min-width:44px;min-height:44px;line-height:1}
+.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(140px);background:var(--ink);color:#fff;font-weight:700;padding:14px 22px;border-radius:999px;z-index:120;transition:transform .35s}
 .toast.show{transform:translateX(-50%) translateY(0)}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+@media(max-width:760px){.toast{bottom:96px}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.rc{transform:none}.h1 .ch{transform:none;opacity:1}}
 </style>
 </head>
 <body>
-<canvas id="matrix" aria-hidden="true"></canvas>
-<div class="glow g1"></div><div class="glow g2"></div><div class="noise"></div>
-
 <header id="hdr">
   <div class="wrap nav">
-    <a href="#top" class="logo">НЕЙРОКОДЫ <i>18:00</i></a>
+    <a href="#top" class="logo">НЕЙРОКОДЫ <i>15-17.12</i></a>
     <nav>
+      <a href="#program">Программа</a>
       <a href="#trainer">Тренажёр</a>
       <a href="#codes">Коды</a>
-      <a href="#program">Программа</a>
       <a href="#about">Кто ведёт</a>
-      <a href="#reg" class="btn">Хочу на интенсив</a>
+      <a href="#reg" class="btn or">Получить пропуск</a>
     </nav>
   </div>
 </header>
 
 <main id="top">
-<!-- HERO -->
-<section class="hero">
+<!-- 1. HERO + FORM -->
+<section class="hero" id="reg">
   <div class="wrap hero-grid">
     <div>
-      <div class="pill"><span class="dot"></span> Бесплатный онлайн-интенсив <b>15 · 16 · 17 декабря</b> 18:00 МСК</div>
-      <h1><span class="scr" data-text="НЕЙРО">НЕЙРО</span><br><span class="grad scr" data-text="КОДЫ">КОДЫ</span></h1>
-      <p class="lead">3 вечера, после которых ИИ перестанет выдавать <em>фигню</em>. Покажу коды-запросы, с которыми нейросети делают работу с первого раза.</p>
-      <div class="cta-row">
-        <a href="#reg" class="btn">Забрать место бесплатно →</a>
-        <a href="#trainer" class="btn ghost">Проверить свой запрос</a>
+      <span class="stk"><span class="dot"></span> Бесплатный онлайн-интенсив</span>
+      <h1 class="h1" aria-label="Нейрокоды"><span class="l1" data-split="НЕЙРО"></span><span class="l2" data-split="КОДЫ"></span></h1>
+      <p class="sub">3 вечера, после которых ИИ перестанет выдавать <mark>фигню</mark></p>
+      <div class="chips">
+        <span class="chip-d">📅 <b>15 · 16 · 17</b> декабря</span>
+        <span class="chip-d">⏰ <b>18:00</b> МСК</span>
+        <span class="chip-d">💻 онлайн, <b>0 ₽</b></span>
       </div>
-      <div class="cd-label">до старта</div>
-      <div class="cd" id="cd"><div><b id="cdD">00</b><span>дней</span></div><div><b id="cdH">00</b><span>часов</span></div><div><b id="cdM">00</b><span>минут</span></div><div><b id="cdS">00</b><span>секунд</span></div></div>
+      <div class="cd" id="cd"><span class="lbl">до старта</span><div><b id="cdD">00</b><small>дн</small></div><div><b id="cdH">00</b><small>час</small></div><div><b id="cdM">00</b><small>мин</small></div><div><b id="cdS">00</b><small>сек</small></div></div>
+      <div class="floats" aria-hidden="true">
+        <span class="fl" style="left:4%;top:34px;--r:-4deg">/РОЛЬ</span>
+        <span class="fl" style="left:34%;top:70px;--r:3deg;animation-delay:-1.4s;background:var(--lilac)">/СПРОСИ</span>
+        <span class="fl" style="left:62%;top:22px;--r:-2deg;animation-delay:-2.6s;background:var(--mint)">/КРИТИК</span>
+      </div>
     </div>
-    <div class="term" aria-label="Пример: обычный запрос и нейрокод">
-      <div class="term-top"><i></i><i></i><i></i> нейросеть: обычный запрос vs нейрокод</div>
-      <div class="term-body" id="term"></div>
+
+    <div class="printer">
+      <span class="tag-note" aria-hidden="true">это бесплатно →</span>
+      <div class="slot"></div>
+      <div class="paper-out">
+        <form class="rc" id="form" novalidate>
+          <div class="c t">НЕЙРОКОДЫ</div>
+          <div class="c" style="color:var(--mute);font-size:12px;margin-top:4px">ПРОПУСК НА ИНТЕНСИВ · ЧЕК № <span id="ticketNo">0001</span></div>
+          <div class="dash"></div>
+          <div class="row"><span>15.12 Коды, чтобы ИИ слушался</span><span>0 ₽</span></div>
+          <div class="row"><span>16.12 Ролики и мультики нейросетями</span><span>0 ₽</span></div>
+          <div class="row"><span>17.12 Работа за час вместо дня</span><span>0 ₽</span></div>
+          <div class="row"><span>Библиотека нейрокодов</span><span>0 ₽</span></div>
+          <div class="dash"></div>
+          <div class="row tot"><span>ИТОГО</span><span><s>12 000 ₽</s>0 ₽</span></div>
+          <div class="dash"></div>
+          <div id="fields">
+            <div class="fld"><label for="fName">Имя</label><input id="fName" type="text" name="name" autocomplete="given-name" placeholder="Ольга" required></div>
+            <div class="fld"><label for="fPhone">Телефон</label><input id="fPhone" type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+7 900 000-00-00" required></div>
+            <div class="fld"><label for="fMail">Почта</label><input id="fMail" type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@mail.ru" required></div>
+            <label class="agree"><input type="checkbox" id="fAgree"><span>Даю <a href="#" data-modal="consent">согласие на обработку персональных данных</a> и принимаю <a href="#" data-modal="policy">политику конфиденциальности</a></span></label>
+            <label class="agree" style="margin-top:8px"><input type="checkbox" id="fAds"><span>Хочу получать полезные материалы и предложения (по желанию)</span></label>
+            <div class="err" id="err" role="alert"></div>
+            <button class="btn or" type="submit" id="send">Получить пропуск →</button>
+          </div>
+          <div class="done" id="done">
+            <p>Ты в списке! Пропуск и библиотека кодов уже открыты. Ссылку на эфир и подарки забирай в Telegram:</p>
+            <a class="btn" id="tgBtn" target="_blank" rel="noopener" href="https://t.me/puzanovateam?text=%D0%9D%D0%95%D0%99%D0%A0%D0%9E%D0%9A%D0%9E%D0%94%D0%AB">✅ Забрать подарки ✅</a>
+          </div>
+          <div class="bar" id="barcode" aria-hidden="true"></div>
+          <div class="thx">СПАСИБО!</div>
+          <div class="stamp" id="stamp" aria-hidden="true">ТЫ<br>В СПИСКЕ</div>
+        </form>
+      </div>
     </div>
   </div>
 </section>
 
 <div class="marq" aria-hidden="true"><div class="marq-in" id="marq"></div></div>
 
-<!-- PAINS -->
-<section id="pain">
+<!-- 2. PROGRAM -->
+<section id="program">
   <div class="wrap">
-    <span class="eyebrow reveal">знакомо?</span>
-    <h2 class="reveal">Пишешь в нейросеть.<br>Получаешь <span class="grad">воду</span>. Психуешь.</h2>
-    <p class="lead reveal">С ИИ всё в порядке. Просто его никто не учил понимать тебя с полуслова, и тебя не учили с ним разговаривать.</p>
-    <div class="pains">
-      <div class="card pain reveal"><span class="tag">ВОДА</span><div class="q">&gt; напиши пост про скидки</div><div class="a">«Друзья! 🎉 Не упустите уникальную возможность…»</div><p class="end">Такое никто не дочитает</p></div>
-      <div class="card pain reveal"><span class="tag">ПЛАСТИК</span><div class="q">&gt; сделай красивую картинку</div><div class="a">Шесть пальцев, кривой текст и лица, как у манекенов</div><p class="end">В карточку стыдно ставить</p></div>
-      <div class="card pain reveal"><span class="tag">ВРАНЬЁ</span><div class="q">&gt; посчитай мне юнит-экономику</div><div class="a">Уверенно выдуманные цифры, которые не сходятся</div><p class="end">Проверяешь дольше, чем считал бы сам</p></div>
-      <div class="card pain reveal"><span class="tag">ПО КРУГУ</span><div class="q">&gt; нет, не так, переделай</div><div class="a">Двадцать попыток, и каждая хуже первой</div><p class="end">Проще сделать руками</p></div>
+    <span class="kicker reveal">программа · каждый день в 18:00 мск</span>
+    <h2 class="reveal">3 вечера. <em>3 уровня</em> прокачки</h2>
+    <div class="folders">
+      <article class="fold reveal" style="--c:var(--butter)"><div class="paper-peek"></div><div class="tab">ВТ · ДЕНЬ 1</div><div class="body"><div class="num">15<small>.12</small></div><h3>Коды, которые заставляют ИИ слушаться</h3><ul><li>Формула нейрокода из 5 частей</li><li>Как сделать, чтобы ИИ сначала задавал вопросы</li><li>Прокачаем ваши запросы прямо в эфире</li><li>Примеры для менеджеров, экспертов, селлеров</li></ul></div></article>
+      <article class="fold reveal" style="--c:var(--lilac)"><div class="paper-peek"></div><div class="tab">СР · ДЕНЬ 2</div><div class="body"><div class="num">16<small>.12</small></div><h3>Ролик и мультик в формате, который смотрят миллионы</h3><ul><li>Мультик для ребёнка или блога за вечер</li><li>Ролик для соцсетей и карточки товара</li><li>Фото без «пластика» и шести пальцев</li><li>Нейросети, которые работают в России</li></ul></div></article>
+      <article class="fold reveal" style="--c:var(--mint)"><div class="paper-peek"></div><div class="tab">ЧТ · ДЕНЬ 3</div><div class="body"><div class="num">17<small>.12</small></div><h3>Делай за час то, на что у коллег уходит день</h3><ul><li>Таблицы, отчёты и аналитика за минуты</li><li>Простые программы и сайты без программиста</li><li>Как ИИ-навык превращается в доход и рост</li><li>Подарки и спецусловия для участников эфира</li></ul></div></article>
     </div>
-    <div class="card verdict reveal"><span>🧠</span> Разница между «ИИ бесполезен» и «ИИ сделал за меня день работы» в одном правильно составленном запросе. Мы называем такие запросы нейрокодами.</div>
+    <div class="prog-cta reveal"><a href="#reg" class="btn or">Получить пропуск бесплатно →</a><span>места в эфирной комнате ограничены</span></div>
   </div>
 </section>
 
-<!-- TRAINER -->
-<section id="trainer">
+<!-- 3. TRAINER -->
+<section class="duo-sec" id="trainer">
   <div class="wrap">
-    <span class="eyebrow reveal">ии-тренажёр · попробуй прямо сейчас</span>
-    <h2 class="reveal">Насколько хорошо ты<br>разговариваешь с <span class="grad">ИИ</span>?</h2>
-    <p class="lead reveal">Напиши запрос так, как пишешь обычно. Тренажёр оценит его по 7 параметрам, которые решают, будет результат или вода, и соберёт из него нейрокод.</p>
-    <div class="trainer">
-      <div class="card tr-in reveal">
-        <label for="prompt">твой запрос</label>
-        <textarea id="prompt" placeholder="Например: напиши пост для инстаграма про мой салон красоты"></textarea>
-        <div class="ex-row" id="examples"></div>
-        <button class="btn" id="check">Проверить запрос ⚡</button>
-        <p class="stat" style="margin-top:16px">Ты проверил запросов: <b id="checks">0</b></p>
+    <span class="kicker reveal">ии-тренажёр · 5 минут в день</span>
+    <h2 class="reveal">Учись говорить с ИИ, <em>как учат языки</em></h2>
+    <div class="duo-wrap">
+      <div class="duo-side reveal">
+        <h3>Короткие уроки, сердечки и ударный режим</h3>
+        <p class="lead">Проходи урок, получай опыт, держи серию дней. Ошибся, тренажёр вернёт задание в конце урока, пока не запомнишь.</p>
+        <ul>
+          <li><b>🎯</b><span>4 урока: роль, контекст, борьба с враньём и финальный босс</span></li>
+          <li><b>🔥</b><span>Серия дней: заходи каждый день и не теряй огонёк</span></li>
+          <li><b>✍️</b><span>Режим «Проверь свой запрос»: вставь свой и получи прокачанную версию</span></li>
+          <li><b>🔓</b><span>Уроки 3 и 4 открываются после регистрации</span></li>
+        </ul>
       </div>
-      <div class="card tr-out reveal" id="out" aria-live="polite">
-        <p class="empty">Здесь появится оценка, твои ошибки и прокачанная версия твоего запроса.</p>
+      <div class="duo reveal" id="duo">
+        <div class="duo-top">
+          <button class="duo-x" id="duoX" aria-label="Выйти из урока">✕</button>
+          <div class="pbar" aria-hidden="true"><i id="pbar"></i></div>
+          <span class="stat f" title="Серия дней">🔥 <span id="stStreak">0</span></span>
+          <span class="stat x" title="Опыт">⚡ <span id="stXp">0</span></span>
+          <span class="stat h" title="Сердечки">❤️ <span id="stHearts">5</span></span>
+        </div>
+        <div class="duo-body" id="duoBody" aria-live="polite"></div>
+        <div class="duo-foot" id="duoFoot"></div>
+        <div class="sheet" id="sheet"></div>
+        <div class="confetti" id="confetti"></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- CODES -->
+<!-- 4. COMPARE -->
+<section id="compare">
+  <div class="wrap">
+    <span class="kicker reveal">потяни сканер</span>
+    <h2 class="reveal">Тот же ИИ. <em>Другой запрос</em></h2>
+    <p class="lead reveal">Слева то, что пишут 9 из 10 человек. Справа нейрокод. Двигай оранжевую линию и смотри, как меняется ответ.</p>
+    <div class="cmp reveal" id="cmp" style="--x:50%">
+      <div class="layer a">
+        <div class="lab">ОБЫЧНЫЙ ЗАПРОС</div>
+        <div class="pr">напиши пост про скидки в моём магазине</div>
+        <div class="an">«Друзья! 🎉 Не упустите уникальную возможность! Только сейчас скидки на всё! Успейте приобрести товары по выгодным ценам!»</div>
+        <div class="verdict">✗ вода · ноль конкретики · дочитают 0 человек</div>
+      </div>
+      <div class="layer b">
+        <div class="lab">НЕЙРОКОД</div>
+        <div class="pr"><b>/РОЛЬ</b> маркетолог с опытом 10 лет <b>/КОНТЕКСТ</b> магазин пуховиков, мамы 30-40 <b>/ЗАДАЧА</b> пост о скидке 30% до пятницы <b>/ФОРМАТ</b> хук, история, призыв, до 600 знаков</div>
+        <div class="an">«Вчера мама написала: дочка в новом пуховике впервые 40 минут гуляла и не ныла. До пятницы этот пуховик на 30% дешевле…»</div>
+        <div class="verdict" style="color:var(--butter)">✓ живой текст с первого раза</div>
+      </div>
+      <div class="scan" id="scan"><i>⇆</i></div>
+    </div>
+  </div>
+</section>
+
+<!-- 5. CODES -->
 <section id="codes">
   <div class="wrap">
-    <span class="eyebrow reveal">библиотека нейрокодов</span>
-    <h2 class="reveal">Читкоды для нейросетей.<br><span class="grad">Копируй и вставляй</span></h2>
-    <p class="lead reveal">Работают в ChatGPT, Claude, DeepSeek, GigaChat и Алисе. Три кода открыты, остальные открываются после регистрации. А каждый день в 18:00 здесь появляется новый код дня.</p>
-    <div class="card daily reveal" id="daily"></div>
+    <span class="kicker reveal">библиотека нейрокодов</span>
+    <h2 class="reveal">Читкоды для нейросетей. <em>Копируй и вставляй</em></h2>
+    <p class="lead reveal">Работают в ChatGPT, Claude, DeepSeek, GigaChat и Алисе. Три кода открыты сразу, остальные открываются с пропуском. А каждый день в 18:00 появляется новый код дня.</p>
+    <div class="daily reveal" id="daily"></div>
     <div class="codes" id="codeGrid"></div>
   </div>
 </section>
 
-<!-- PROGRAM -->
-<section id="program">
-  <div class="wrap">
-    <span class="eyebrow reveal">программа · 15-17 декабря · 18:00 мск</span>
-    <h2 class="reveal">3 вечера.<br>3 уровня <span class="grad">прокачки</span></h2>
-    <div class="days">
-      <div class="card day reveal"><div class="d">ВТ, ДЕНЬ 1<b>15.12</b></div><div><h3>Коды, которые заставляют ИИ слушаться</h3><p>Почему нейросеть выдаёт фигню и как получать результат с первого раза.</p></div><ul><li>Формула нейрокода из 5 частей</li><li>Как заставить ИИ сначала задать вопросы и перестать фантазировать</li><li>Прокачаем ваши запросы прямо в эфире</li><li>Примеры для менеджеров, экспертов, селлеров и дизайнеров</li></ul></div>
-      <div class="card day reveal"><div class="d">СР, ДЕНЬ 2<b>16.12</b></div><div><h3>Ролик и мультик в формате, который смотрят миллионы</h3><p>Видео, фото и контент нейросетями без камеры, монтажёра и дизайнера.</p></div><ul><li>Мультик для ребёнка или блога за один вечер</li><li>Ролик для соцсетей и карточки товара</li><li>Фото без «пластика» и шести пальцев</li><li>Какие нейросети работают в России без мучений</li></ul></div>
-      <div class="card day reveal"><div class="d">ЧТ, ДЕНЬ 3<b>17.12</b></div><div><h3>Делай за час то, на что у коллег уходит день</h3><p>Claude в таблицах, отчётах и задачах. И как на этом навыке зарабатывать.</p></div><ul><li>Таблицы, отчёты и аналитика за минуты</li><li>Простые программы и сайты без программиста</li><li>Как ИИ-навык превращается в доход и рост</li><li>Подарки и спецусловия для участников эфира</li></ul></div>
-    </div>
-  </div>
-</section>
-
-<!-- WHO -->
+<!-- 6. WHO -->
 <section id="who">
   <div class="wrap">
-    <span class="eyebrow reveal">для кого</span>
-    <h2 class="reveal">Выбери, кто ты.<br>Покажу, что <span class="grad">изменится</span></h2>
+    <span class="kicker reveal">для кого</span>
+    <h2 class="reveal">Выбери, кто ты. <em>Покажу, что изменится</em></h2>
     <div class="who-tabs reveal" id="whoTabs"></div>
-    <div class="who-box reveal">
-      <div class="card before"><div class="lab">сейчас</div><p id="whoB"></p></div>
-      <div class="card after"><div class="lab">после интенсива</div><p id="whoA"></p></div>
-    </div>
+    <div class="who-box reveal"><div class="bef"><b>сейчас</b><p id="whoB"></p></div><div class="aft"><b>после интенсива</b><p id="whoA"></p></div></div>
   </div>
 </section>
 
-<!-- ABOUT -->
+<!-- 7. ABOUT -->
 <section id="about">
   <div class="wrap about">
-    <div class="ava reveal"><img src="olga.jpg" alt="Ольга Пузанова" onerror="this.remove()"><div class="nm">Ольга Пузанова<small>Предприниматель и спикер по нейросетям</small></div></div>
+    <div class="polaroid reveal"><div class="tape"></div><div class="ph"><img src="olga.jpg" alt="Ольга Пузанова" onerror="this.remove()"></div><div class="cap">Ольга Пузанова</div></div>
     <div>
-      <span class="eyebrow reveal">кто ведёт</span>
-      <h2 class="reveal">Учу нейросетям так,<br>чтобы поняли <span class="grad">все</span></h2>
-      <p class="lead reveal">Шесть лет в е-коме, Wildberries и Ozon изнутри. Каждый день сама работаю с ИИ в бизнесе и показываю только то, что проверила на себе. Без терминов, на живых задачах.</p>
+      <span class="kicker reveal">кто ведёт</span>
+      <h2 class="reveal">Учу нейросетям <em>так, чтобы поняли все</em></h2>
+      <p class="lead reveal">Предприниматель и спикер по нейросетям. Шесть лет в е-коме, Wildberries и Ozon изнутри. Каждый день работаю с ИИ в своём бизнесе и показываю только то, что проверила на себе. Простыми словами и на живых задачах.</p>
       <div class="facts">
-        <div class="card fact reveal"><b class="grad" data-count="13000">0</b><span>человек прошли мои программы по нейросетям</span></div>
-        <div class="card fact reveal"><b class="grad" data-count="572">0</b><span>кейса, скрина и отзыва учеников</span></div>
-        <div class="card fact reveal"><b>Ozon</b><span>спикер конференций для селлеров</span></div>
-        <div class="card fact reveal"><b>MarketGuru · Пятый канал</b><span>выступления и эфиры</span></div>
+        <div class="fact reveal"><b data-count="13000">0</b><span>человек прошли мои программы по нейросетям</span></div>
+        <div class="fact reveal"><b>Ozon</b><span>спикер конференций для селлеров</span></div>
+        <div class="fact reveal"><b>MarketGuru</b><span>выступления для селлеров</span></div>
+        <div class="fact reveal"><b>5 канал</b><span>эфиры про нейросети</span></div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- GIFTS -->
+<!-- 8. GIFTS -->
 <section id="gifts">
   <div class="wrap">
-    <span class="eyebrow reveal">🎁 всех, кто зарегистрируется, ждёт</span>
-    <h2 class="reveal">Набор подарков<br>сразу после <span class="grad">регистрации</span></h2>
+    <span class="kicker reveal">🎁 всех, кто получит пропуск, ждёт</span>
+    <h2 class="reveal">Набор подарков <em>сразу после регистрации</em></h2>
     <div class="gifts">
-      <div class="card gift reveal"><div class="ic">🔓</div><h3>«Полная библиотека нейрокодов»</h3><p>Все коды на этом сайте открываются для тебя сразу. Копируй и пользуйся с сегодняшнего дня.</p></div>
-      <div class="card gift reveal"><div class="ic">⚡</div><h3>«Коллекция кодов дня»</h3><p>Каждый день в 18:00 новый код. Отмечай и собери все 13 к старту интенсива.</p></div>
-      <div class="card gift reveal"><div class="ic">🎬</div><h3>«Промпт для ИИ-мультика»</h3><p>Тот самый формат, на котором каналы собирают миллионы просмотров. Пришлём в Telegram.</p></div>
+      <div class="gift reveal"><div class="ic">🔓</div><h3>«Полная библиотека нейрокодов»</h3><p>Все 12 кодов открываются сразу. Копируй и пользуйся с сегодняшнего дня.</p></div>
+      <div class="gift reveal"><div class="ic">🎯</div><h3>«Все уроки тренажёра»</h3><p>Уроки 3 и 4 с финальным боссом и бесконечные сердечки.</p></div>
+      <div class="gift reveal"><div class="ic">🎬</div><h3>«Промпт для ИИ-мультика»</h3><p>Формат, на котором каналы собирают миллионы просмотров. Пришлём в Telegram.</p></div>
     </div>
   </div>
 </section>
 
-<!-- REG -->
-<section id="reg">
-  <div class="wrap reg">
-    <div>
-      <span class="eyebrow reveal">регистрация</span>
-      <h2 class="reveal">Забирай место.<br>Это <span class="grad">бесплатно</span></h2>
-      <p class="lead reveal">Три вечера, 15-17 декабря, начало в 18:00 по Москве. Ссылку на эфир и подарки пришлём в Telegram.</p>
-      <div class="seats reveal">Эфирная комната на <b>1 000 мест</b>. Займи своё заранее</div>
-    </div>
-    <form class="card form reveal" id="form" novalidate>
-      <div id="fields">
-        <div class="row"><label for="fName">Имя</label><input id="fName" name="name" autocomplete="given-name" placeholder="Как к тебе обращаться" required></div>
-        <div class="row" style="margin-top:14px"><label for="fPhone">Телефон</label><input id="fPhone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 900 000-00-00" required></div>
-        <div class="row" style="margin-top:14px"><label for="fTg">Ник в Telegram</label><input id="fTg" name="telegram" placeholder="@username" required></div>
-        <div class="row" style="margin-top:14px"><label for="fJob">Кто ты</label><select id="fJob" name="profession"><option>Менеджер</option><option>Селлер</option><option>Эксперт или преподаватель</option><option>Креатор или SMM</option><option>Дизайнер</option><option>Руководитель или собственник</option><option>В декрете</option><option>Другое</option></select></div>
-        <label class="agree" style="margin-top:16px"><input type="checkbox" id="fAgree"> <span>Даю <a href="#" data-modal="consent">согласие на обработку персональных данных</a> и принимаю <a href="#" data-modal="policy">политику конфиденциальности</a></span></label>
-        <label class="agree" style="margin-top:10px"><input type="checkbox" id="fAds"> <span>Хочу получать полезные материалы и предложения от организатора (по желанию)</span></label>
-        <div class="err" id="err" role="alert"></div>
-        <button class="btn" type="submit" id="send" style="width:100%">Зарегистрироваться бесплатно →</button>
-      </div>
-      <div class="done" id="done">
-        <div class="big">🎉</div>
-        <h3>Ты в списке!</h3>
-        <p>Библиотека нейрокодов уже открыта. Последний шаг: напиши в Telegram, чтобы получить ссылку на эфир и подарки.</p>
-        <a class="btn" id="tgBtn" target="_blank" rel="noopener" href="https://t.me/puzanovateam?text=%D0%9D%D0%95%D0%99%D0%A0%D0%9E%D0%9A%D0%9E%D0%94%D0%AB">✅ ЗАБРАТЬ ПОДАРКИ В TELEGRAM ✅</a>
-        <a class="btn ghost" href="#codes">Смотреть коды</a>
-      </div>
-    </form>
-  </div>
-</section>
-
-<!-- FAQ -->
+<!-- 9. FAQ -->
 <section id="faq">
   <div class="wrap">
-    <span class="eyebrow reveal">вопросы</span>
-    <h2 class="reveal">Коротко о главном</h2>
+    <span class="kicker reveal">вопросы</span>
+    <h2 class="reveal">Коротко <em>о главном</em></h2>
     <div class="faq">
-      <details class="card qa reveal"><summary>Это правда бесплатно?</summary><p>Да. Три вечера в прямом эфире бесплатно. В конце расскажу про обучение для тех, кто захочет глубже, но покупать ничего не обязательно.</p></details>
-      <details class="card qa reveal"><summary>Я вообще не разбираюсь в нейросетях. Пойму?</summary><p>Да. Интенсив сделан для тех, кто пробовал и разочаровался, и для тех, кто только начинает. Объясняю простыми словами и на живых примерах.</p></details>
-      <details class="card qa reveal"><summary>Нужен ли VPN и платные подписки?</summary><p>Нет. Покажу, что работает в России, и какие бесплатные версии нейросетей подходят для старта.</p></details>
-      <details class="card qa reveal"><summary>Будет ли запись?</summary><p>Самое ценное происходит в прямом эфире: живые примеры, ответы на вопросы и подарки. Приходи в 18:00 по Москве, ссылку пришлём в Telegram.</p></details>
-      <details class="card qa reveal"><summary>Подойдёт ли мне, если я не селлер?</summary><p>Да. Примеры будут для менеджеров, экспертов, креаторов, дизайнеров, руководителей и мам в декрете.</p></details>
+      <details class="qa reveal"><summary>Это правда бесплатно?</summary><p>Да. Три вечера в прямом эфире бесплатно. В конце расскажу про обучение для тех, кто захочет глубже, покупать ничего не обязательно.</p></details>
+      <details class="qa reveal"><summary>Я вообще не разбираюсь в нейросетях. Пойму?</summary><p>Да. Интенсив сделан для тех, кто пробовал и разочаровался, и для тех, кто только начинает. Объясняю простыми словами и на живых примерах.</p></details>
+      <details class="qa reveal"><summary>Нужен ли VPN и платные подписки?</summary><p>Нет. Покажу, что работает в России, и какие бесплатные версии нейросетей подходят для старта.</p></details>
+      <details class="qa reveal"><summary>Во сколько эфиры?</summary><p>15, 16 и 17 декабря в 18:00 по Москве. Ссылку пришлём в Telegram и на почту.</p></details>
+      <details class="qa reveal"><summary>Подойдёт, если я не селлер?</summary><p>Да. Примеры будут для менеджеров, экспертов, креаторов, дизайнеров, руководителей и мам в декрете.</p></details>
     </div>
   </div>
 </section>
 
 <section class="final">
   <div class="wrap">
-    <h2 class="reveal">Хватит психовать<br>на <span class="grad">нейросети</span></h2>
+    <h2 class="reveal">Хватит психовать <em>на нейросети</em></h2>
     <p class="lead reveal">15-17 декабря, 18:00 МСК. Бесплатно, онлайн, с подарками.</p>
-    <a href="#reg" class="btn reveal">Забрать место →</a>
+    <a href="#reg" class="btn or reveal">Получить пропуск →</a>
   </div>
 </section>
 </main>
@@ -468,120 +571,174 @@ footer{border-top:1px solid var(--line);padding:40px 0 110px;color:var(--mute);f
   </div>
 </footer>
 
-<div class="mob-cta hide" id="mob"><a href="#reg" class="btn">Забрать место бесплатно →</a></div>
+<div class="mob-cta hide" id="mob"><a href="#reg" class="btn or">Получить пропуск бесплатно →</a></div>
 <div class="toast" id="toast">Скопировано ✨</div>
 
-<div class="modal" id="m-policy" role="dialog" aria-modal="true" aria-label="Политика конфиденциальности"><div class="card"><button class="x" data-close aria-label="Закрыть">×</button><h3>Политика конфиденциальности</h3>
+<div class="modal" id="m-policy" role="dialog" aria-modal="true" aria-label="Политика конфиденциальности"><div class="box"><button class="x" data-close aria-label="Закрыть">×</button><h3>Политика конфиденциальности</h3>
 <p>Оператор персональных данных: ИП Пузанова Ольга Валерьевна (далее Оператор). Политика составлена в соответствии с Федеральным законом от 27.07.2006 № 152-ФЗ «О персональных данных».</p>
-<p><b>Какие данные обрабатываем:</b> имя, номер телефона, ник в Telegram, сфера деятельности, которые вы указываете в форме регистрации.</p>
+<p><b>Какие данные обрабатываем:</b> имя, номер телефона и адрес электронной почты, которые вы указываете в форме регистрации.</p>
 <p><b>Цели обработки:</b> регистрация на бесплатный онлайн-интенсив, направление ссылки на эфир и материалов интенсива, связь с участником; при отдельном согласии направление информационных и рекламных материалов.</p>
 <p><b>Действия с данными:</b> сбор, запись, систематизация, хранение, уточнение, использование, удаление. Данные не передаются третьим лицам, кроме случаев, предусмотренных законом, и технических сервисов доставки заявок и сообщений (formsubmit.co, Telegram).</p>
 <p><b>Срок обработки:</b> до достижения целей обработки или до отзыва согласия.</p>
-<p><b>Отзыв согласия:</b> вы можете отозвать согласие, написав в Telegram https://t.me/puzanovateam или на почту olgapuzanova003@yandex.ru. Данные будут удалены в течение 30 дней.</p>
-<p>Для работы тренажёра и библиотеки кодов сайт использует локальное хранилище вашего браузера, эти данные остаются на вашем устройстве. Для доставки заявки используется сервис отправки форм formsubmit.co, при этом данные формы могут передаваться на серверы за пределами РФ. Шрифты загружаются с Google Fonts.</p>
+<p><b>Отзыв согласия:</b> напишите в Telegram https://t.me/puzanovateam или на почту olgapuzanova003@yandex.ru. Данные будут удалены в течение 30 дней.</p>
+<p>Для работы тренажёра и библиотеки кодов сайт использует локальное хранилище вашего браузера, эти данные остаются на вашем устройстве. Для доставки заявки используется сервис отправки форм formsubmit.co, данные формы могут передаваться на серверы за пределами РФ. Шрифты загружаются с Google Fonts.</p>
 </div></div>
-<div class="modal" id="m-consent" role="dialog" aria-modal="true" aria-label="Согласие на обработку данных"><div class="card"><button class="x" data-close aria-label="Закрыть">×</button><h3>Согласие на обработку персональных данных</h3>
-<p>Заполняя форму на сайте, я свободно, своей волей и в своём интересе даю согласие ИП Пузановой Ольге Валерьевне на обработку моих персональных данных (имя, номер телефона, ник в Telegram, сфера деятельности) с целью регистрации на бесплатный онлайн-интенсив «НЕЙРОКОДЫ», получения ссылки на эфир и материалов интенсива, а при отметке отдельного чекбокса также для получения информационных и рекламных материалов Оператора.</p>
-<p>Согласие предоставляется на совершение действий: сбор, запись, систематизация, хранение, уточнение, использование, удаление, с использованием средств автоматизации и без них.</p>
+<div class="modal" id="m-consent" role="dialog" aria-modal="true" aria-label="Согласие на обработку данных"><div class="box"><button class="x" data-close aria-label="Закрыть">×</button><h3>Согласие на обработку персональных данных</h3>
+<p>Заполняя форму на сайте, я свободно, своей волей и в своём интересе даю согласие ИП Пузановой Ольге Валерьевне на обработку моих персональных данных (имя, номер телефона, адрес электронной почты) с целью регистрации на бесплатный онлайн-интенсив «НЕЙРОКОДЫ», получения ссылки на эфир и материалов интенсива, а при отметке отдельного чекбокса также для получения информационных и рекламных материалов Оператора.</p>
+<p>Согласие предоставляется на сбор, запись, систематизацию, хранение, уточнение, использование и удаление данных, с использованием средств автоматизации и без них, включая передачу техническим сервисам доставки заявок, в том числе расположенным за пределами РФ.</p>
 <p>Согласие действует до достижения целей обработки или до его отзыва. Отозвать согласие можно, написав в Telegram https://t.me/puzanovateam или на почту olgapuzanova003@yandex.ru.</p>
 </div></div>
 
 <script>
 (()=>{
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
-const LS={get:(k,d)=>{try{const v=localStorage.getItem('nk_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem('nk_'+k,JSON.stringify(v))}catch(e){}}};
-const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const LS={get:(k,d)=>{try{const v=localStorage.getItem('nk2_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem('nk2_'+k,JSON.stringify(v))}catch(e){}}};
+const DAY=864e5,START=Date.parse('2026-12-15T18:00:00+03:00');
+const today=()=>new Date(Date.now()+3*36e5).toISOString().slice(0,10);
+let reg=LS.get('reg',false);
 
-/* matrix bg */
-(()=>{const c=$('#matrix');if(reduce)return;const x=c.getContext('2d');let w,h,cols,drops;const ch='01ИИКОД{}<>/=+*#НЕЙРОAIGPT▲◆●'.split('');
-function rs(){w=c.width=innerWidth;h=c.height=innerHeight;cols=Math.floor(w/22);drops=Array(cols).fill(0).map(()=>Math.random()*-60)}rs();addEventListener('resize',rs);
-let last=0;(function f(t){requestAnimationFrame(f);if(document.hidden||t-last<70)return;last=t;x.fillStyle='rgba(6,6,10,.18)';x.fillRect(0,0,w,h);x.font='14px JetBrains Mono, monospace';
-for(let i=0;i<cols;i++){const y=drops[i]*20;x.fillStyle=Math.random()>.975?'#C8FF3E':'rgba(139,108,255,.55)';x.fillText(ch[Math.random()*ch.length|0],i*22,y);if(y>h&&Math.random()>.975)drops[i]=0;drops[i]++}})(0)})();
+/* split title */
+$$('[data-split]').forEach((el,k)=>{el.innerHTML=[...el.dataset.split].map((c,i)=>`<span class="ch" style="animation-delay:${.08+k*.25+i*.05}s">${c}</span>`).join('')});
 
-/* header */
-const hdr=$('#hdr');addEventListener('scroll',()=>{hdr.classList.toggle('scrolled',scrollY>20);$('#mob').classList.toggle('hide',reg||scrollY<500||$('#reg').getBoundingClientRect().top<innerHeight)},{passive:true});
+/* header & mobile cta */
+const hdr=$('#hdr');
+function onScroll(){hdr.classList.toggle('scrolled',scrollY>10);const f=$('#form').getBoundingClientRect();$('#mob').classList.toggle('hide',reg||(f.bottom>0&&f.top<innerHeight))}
+addEventListener('scroll',onScroll,{passive:true});onScroll();
 
-/* scramble */
-const glyph='▲◆●01/<>{}#*НЕЙРОКОД';
-function scramble(el){const t=el.dataset.text;let i=0;const iv=setInterval(()=>{el.textContent=t.split('').map((c,k)=>k<i?c:glyph[Math.random()*glyph.length|0]).join('');i+=1/3;if(i>t.length){clearInterval(iv);el.textContent=t}},40)}
-$$('.scr').forEach((e,k)=>setTimeout(()=>scramble(e),200+k*350));
+/* countdown */
+function cd(){const now=Date.now();if(now>=START){$('#cd .lbl').textContent=now<START+2*DAY+3*36e5?'интенсив идёт, эфиры в 18:00 МСК':'интенсив прошёл'}let s=Math.max(0,START-now)/1000|0;const p=n=>String(n).padStart(2,'0');$('#cdD').textContent=p(s/86400|0);s%=86400;$('#cdH').textContent=p(s/3600|0);$('#cdM').textContent=p((s%3600)/60|0);$('#cdS').textContent=p(s%60)}cd();setInterval(cd,1000);
 
-/* countdown to 15.12 18:00 MSK */
-const START=Date.parse('2026-12-15T18:00:00+03:00');
-function cd(){if(Date.now()>=START){$('.cd-label').textContent=Date.now()<START+2*864e5+3*36e5?'интенсив идёт, эфиры в 18:00 МСК':'интенсив прошёл';}let s=Math.max(0,START-Date.now())/1000|0;const d=s/86400|0;s%=86400;const p=n=>String(n).padStart(2,'0');$('#cdD').textContent=p(d);$('#cdH').textContent=p(s/3600|0);$('#cdM').textContent=p((s%3600)/60|0);$('#cdS').textContent=p(s%60)}cd();setInterval(cd,1000);
-
-/* terminal demo */
-const script=[
- ['u','> напиши пост про скидки в моём магазине'],
- ['ai','ИИ: Друзья! 🎉 Не упустите уникальную возможность! Только сейчас скидки на всё! Успейте!'],
- ['bad','✗ вода · ноль конкретики · никто не дочитает'],
- ['u','> ',['code','/РОЛЬ'],' маркетолог с опытом 10 лет\n  ',['code','/КОНТЕКСТ'],' магазин пуховиков, ЦА мамы 30-40\n  ',['code','/ЗАДАЧА'],' пост о скидке 30% до пятницы\n  ',['code','/ФОРМАТ'],' хук + история + призыв, до 600 знаков'],
- ['ok','ИИ: «Вчера мама написала: дочка в новом пуховике впервые не ныла на прогулке 40 минут…»'],
- ['ok','✓ живой текст с первого раза · вот что делает нейрокод']
-];
-(async()=>{const T=$('#term');const sleep=ms=>new Promise(r=>setTimeout(r,ms));
- async function run(){T.innerHTML='';for(const [cls,...parts] of script){const line=document.createElement('div');line.className='tl';const span=document.createElement('span');span.className=cls;line.appendChild(span);T.appendChild(line);
-  for(const p of parts){if(Array.isArray(p)){const c=document.createElement('span');c.className='code';c.textContent=p[1];span.appendChild(c);await sleep(120);continue}
-   for(const ch of p){span.append(ch);if(!reduce)await sleep(cls==='u'?28:14)}}
-  await sleep(cls==='bad'||cls==='ok'?900:400)}
-  const car=document.createElement('span');car.className='caret';T.appendChild(car);await sleep(6000);run()}
- run()})();
+/* barcode + ticket */
+(()=>{let h='';let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;for(let i=0;i<54;i++){const w=1+Math.floor(rnd()*4);h+=`<i style="width:${w}px;${rnd()>.55?'opacity:0':''}"></i>`}$('#barcode').innerHTML=h;
+ let no=LS.get('ticket',null);if(!no){no=String(1000+Math.floor(Math.random()*9000));LS.set('ticket',no)}$('#ticketNo').textContent=no})();
 
 /* marquee */
-const mq=['<b>/РОЛЬ</b> дай ИИ профессию','<b>/КОНТЕКСТ</b> расскажи, кто ты и для кого','<b>/СПРОСИ</b> пусть ИИ задаст вопросы','<b>/ФОРМАТ</b> скажи, как должен выглядеть ответ','<b>/ПРИМЕР</b> покажи образец','<b>/КРИТИК</b> пусть разнесёт свой ответ','<b>/ШАГИ</b> думай по шагам','<b>/ТАБЛИЦА</b> собери в таблицу'];
+const mq=['/РОЛЬ дай ИИ профессию','/КОНТЕКСТ расскажи, кто ты','/СПРОСИ пусть ИИ задаст вопросы','/ФОРМАТ закажи вид ответа','/ПРИМЕР покажи образец','/КРИТИК пусть разнесёт свой ответ','/ШАГИ думай по шагам','/ЧЕЛОВЕК убери нейросетевость'];
 $('#marq').innerHTML=[...mq,...mq].map(s=>'<span>'+s+'</span>').join('');
 
-/* reveal */
+/* reveal + counter */
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.12});$$('.reveal').forEach(e=>io.observe(e));
+const io2=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,to=+el.dataset.count;let s=null;(function f(t){s=s||t;const k=Math.min(1,(t-s)/1500);el.textContent=Math.round(to*(1-Math.pow(1-k,3))).toLocaleString('ru-RU')+(k>=1?'+':'');if(k<1)requestAnimationFrame(f)})(performance.now());io2.unobserve(el)}),{threshold:.5});$$('[data-count]').forEach(e=>io2.observe(e));
 
-/* counters */
-const io2=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;const el=e.target,to=+el.dataset.count;let s=null;function f(t){s=s||t;const k=Math.min(1,(t-s)/1600);el.textContent=Math.round(to*(1-Math.pow(1-k,3))).toLocaleString('ru-RU')+(to>=13000?'+':'');if(k<1)requestAnimationFrame(f)}requestAnimationFrame(f);io2.unobserve(el)}),{threshold:.5});$$('[data-count]').forEach(e=>io2.observe(e));
-
-/* toast + copy */
-function toast(t){const x=$('#toast');x.textContent=t||'Скопировано ✨';x.classList.add('show');setTimeout(()=>x.classList.remove('show'),1600)}
+/* toast & copy */
+function toast(t){const x=$('#toast');x.textContent=t||'Скопировано ✨';x.classList.add('show');clearTimeout(x._t);x._t=setTimeout(()=>x.classList.remove('show'),1700)}
 async function copy(t){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(_){}a.remove()}toast()}
 
-/* TRAINER */
-const EX=['напиши пост про скидки','сделай презентацию про мой бизнес','придумай название для канала','напиши отчёт для руководителя за неделю','сценарий рилс про мой салон красоты'];
-$('#examples').innerHTML=EX.map(e=>`<button type="button" class="chip">${e}</button>`).join('');
-$$('#examples .chip').forEach(b=>b.onclick=()=>{$('#prompt').value=b.textContent;$('#prompt').focus()});
+/* ===== PROMPT ANALYZER ===== */
 const RULES=[
- {k:'Роль',re:/((?<![а-яё])ты\s*-?\s*(опытн|профес|эксперт|маркетол|копирайт|юрист|дизайн|аналит|менедж|редактор|сммщ|smm)|в роли|представь,? что ты|выступи как|как (опытный|профессиональный)|\/роль)/i,tip:'Дай ИИ роль: «Ты опытный маркетолог…»'},
- {k:'Контекст',re:/(у меня|(?<![а-яё])(мой|моя|моё|мои|мы) |наш|компани|бизнес|магазин|салон|канал|клиент|аудитори|(?<![а-яё])ца(?![а-яё])|целев|\/контекст)/i,min:60,tip:'Расскажи, кто ты, что за продукт и для кого'},
+ {k:'Роль',re:/((?<![а-яё])ты\s*-?\s*(опытн|профес|эксперт|маркетол|копирайт|юрист|дизайн|аналит|менедж|редактор|смм|smm)|в роли|представь,? что ты|выступи как|как (опытный|профессиональный)|\/роль)/i,tip:'Дай ИИ роль: «Ты опытный маркетолог…»'},
+ {k:'Контекст',re:/(у меня|(?<![а-яё])(мой|моя|моё|мои|мы) |наш|компани|бизнес|магазин|салон|канал|клиент|аудитори|(?<![а-яё])ца(?![а-яё])|целев|\/контекст)/i,min:50,tip:'Расскажи, кто ты, что за продукт и для кого'},
  {k:'Конкретная задача',re:/(напиши|сделай|составь|придумай|посчитай|проанализируй|создай|сравни|переведи|оформи|собери|подготовь)/i,min:8,tip:'Сформулируй, что именно нужно на выходе'},
- {k:'Формат ответа',re:/(таблиц|список|пункт|абзац|символ|знак|слов(?!но)|структур|формат|заголов|\d+\s*(вариант|идей|пункт|слайд|строк)|\/формат)/i,tip:'Скажи, как должен выглядеть ответ: длина, структура, количество вариантов'},
+ {k:'Формат ответа',re:/(таблиц|список|пункт|абзац|символ|знак|слов(?!но)|структур|формат|заголов|\d+\s*(вариант|идей|пункт|слайд|строк)|\/формат)/i,tip:'Скажи, как должен выглядеть ответ: длина, структура, сколько вариантов'},
  {k:'Тон и стиль',re:/(тон|стиль|простым язык|дружелюб|деловой|с юмором|без воды|без канцел|живым язык|на ты|на вы|как для)/i,tip:'Задай тон: «живым языком, без канцелярита»'},
  {k:'Пример или образец',re:/((?<![а-яё])пример|образец|как здесь|в стиле|вот так|референс|\/пример)/i,tip:'Покажи образец или стиль, который нравится'},
- {k:'Ограничения и проверка',re:/(не используй|избегай|без |не более|не больше|максимум|минимум|задай.{0,10}вопрос|уточни|проверь|если не знаешь|не выдумывай|\/спроси|\/критик)/i,tip:'Добавь рамки: «не выдумывай цифры, сначала задай мне 3 вопроса»'}
+ {k:'Рамки и проверка',re:/(не используй|избегай|(?<![а-яё])без |не более|не больше|максимум|минимум|задай.{0,10}вопрос|уточни|проверь|если не знаешь|не выдумывай|\/спроси|\/критик)/i,tip:'Добавь рамки: «не выдумывай цифры, сначала задай мне 3 вопроса»'}
 ];
-function analyze(p){const t=p.trim();return RULES.map(r=>({...r,ok:r.re.test(t)&&(!r.min||t.length>=r.min)}))}
+function analyze(p){const t=p.trim();const res=RULES.map(r=>({...r,ok:r.re.test(t)&&(!r.min||t.length>=r.min)}));return {res,score:Math.round(res.filter(r=>r.ok).length/RULES.length*100)}}
 function upgrade(p,res){const t=p.trim().replace(/\s+/g,' ');const has=k=>res.find(r=>r.k===k).ok;let o='';
- o+=has('Роль')?'':'/РОЛЬ Ты опытный специалист в этой теме и пишешь живо и для людей.\n';
- o+=has('Контекст')?'':'/КОНТЕКСТ Кто я: [твоя сфера]. Для кого результат: [кто читатель или клиент]. Чего хочу добиться: [цель].\n';
+ if(!has('Роль'))o+='/РОЛЬ Ты опытный специалист в этой теме и пишешь живо и для людей.\n';
+ if(!has('Контекст'))o+='/КОНТЕКСТ Кто я: [твоя сфера]. Для кого результат: [кто читатель или клиент]. Цель: [чего хочу добиться].\n';
  o+='/ЗАДАЧА '+t.charAt(0).toUpperCase()+t.slice(1)+'\n';
- o+=has('Формат ответа')?'':'/ФОРМАТ Дай 3 варианта, каждый до 600 знаков, с цепляющим первым предложением.\n';
- o+=has('Тон и стиль')?'':'/ТОН Живым языком, без канцелярита, штампов и восклицательных знаков подряд.\n';
- o+=has('Ограничения и проверка')?'':'/СПРОСИ Прежде чем отвечать, задай мне 3 уточняющих вопроса. Не выдумывай факты и цифры.\n';
- o+='/КРИТИК После ответа оцени его по шкале от 1 до 10 и улучши самое слабое место.';return o}
-function ring(v){const r=52,c=2*Math.PI*r,col=v>=80?'#C8FF3E':v>=50?'#3EF0FF':'#FF7A9A';return `<div class="ring"><svg width="118" height="118"><circle cx="59" cy="59" r="${r}" stroke="rgba(255,255,255,.08)" stroke-width="10" fill="none"/><circle id="rc" cx="59" cy="59" r="${r}" stroke="${col}" stroke-width="10" fill="none" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c}" style="transition:stroke-dashoffset 1.2s cubic-bezier(.2,.7,.2,1)"/></svg><b id="rv">0</b></div>`}
-let checks=LS.get('checks',0);$('#checks').textContent=checks;
-$('#check').onclick=()=>{const p=$('#prompt').value;if(p.trim().length<4){$('#prompt').focus();toast('Напиши запрос хотя бы в пару слов');return}
- const res=analyze(p),n=res.filter(r=>r.ok).length,score=Math.round(n/RULES.length*100);
- const lvl=score>=80?['Уровень: нейрохакер 🧠','Ты уже говоришь с ИИ на его языке. На интенсиве покажу коды следующего уровня.']:score>=50?['Уровень: продвинутый ⚡','База есть, но ИИ всё ещё додумывает за тебя. Добавь то, что подсвечено красным.']:['Уровень: «напиши мне что-нибудь» 😅','Так пишут 9 из 10 человек, отсюда и вода. Смотри, как это чинится.'];
- const up=upgrade(p,res);
- $('#out').innerHTML=`<div class="score">${ring(score)}<div class="lvl">${lvl[0]}<small>${lvl[1]}</small></div></div>
- <div class="checks">${res.map(r=>`<div class="ck ${r.ok?'ok':''}"><i>${r.ok?'✓':'✗'}</i><span><b>${r.k}</b>${r.ok?'':' · '+r.tip}</span></div>`).join('')}</div>
- <div><div class="stat" style="margin-bottom:8px">твой запрос, прокачанный до нейрокода:</div><div class="upg" id="upg"></div></div>
- <button class="btn copy" id="cpUp">Скопировать нейрокод</button>
- <p class="stat">Хочешь, чтобы так получалось само? <a href="#reg" style="color:var(--lime)">Забирай место на интенсиве →</a></p>`;
- requestAnimationFrame(()=>{const c=2*Math.PI*52;$('#rc').style.strokeDashoffset=c*(1-score/100);let k=0;const iv=setInterval(()=>{k+=2;if(k>=score){k=score;clearInterval(iv)}$('#rv').textContent=k},18)});
- const U=$('#upg');let i=0;const iv2=setInterval(()=>{i+=6;U.textContent=up.slice(0,i);if(i>=up.length)clearInterval(iv2)},12);
- $('#cpUp').onclick=()=>copy(up);
- checks++;LS.set('checks',checks);$('#checks').textContent=checks;
- if(innerWidth<960)$('#out').scrollIntoView({behavior:'smooth',block:'start'});
-};
+ if(!has('Формат ответа'))o+='/ФОРМАТ Дай 3 варианта, каждый до 600 знаков, с цепляющим первым предложением.\n';
+ if(!has('Тон и стиль'))o+='/ТОН Живым языком, без канцелярита, штампов и восклицаний подряд.\n';
+ if(!has('Рамки и проверка'))o+='/СПРОСИ Прежде чем отвечать, задай мне 3 уточняющих вопроса. Не выдумывай факты и цифры.\n';
+ o+='/КРИТИК После ответа оцени его от 1 до 10 и улучши самое слабое место.';return o}
 
-/* CODES */
+/* ===== DUO TRAINER ===== */
+const MASCOT=(mood='ok')=>`<svg class="mascot bob" viewBox="0 0 100 100" aria-hidden="true"><line x1="50" y1="8" x2="50" y2="20" stroke="#141312" stroke-width="4" stroke-linecap="round"/><circle cx="50" cy="8" r="6" fill="#FF5A1F"/>${[30,45,60].map(y=>`<rect x="8" y="${y}" width="10" height="6" rx="3" fill="#141312"/><rect x="82" y="${y}" width="10" height="6" rx="3" fill="#141312"/>`).join('')}<rect x="16" y="20" width="68" height="66" rx="22" fill="#B9A6FF" stroke="#141312" stroke-width="4"/><rect x="26" y="30" width="48" height="30" rx="14" fill="#fff"/><circle cx="40" cy="45" r="${mood==='sad'?5:7}" fill="#141312"/><circle cx="60" cy="45" r="${mood==='sad'?5:7}" fill="#141312"/><circle cx="42.5" cy="42" r="2.4" fill="#fff"/><circle cx="62.5" cy="42" r="2.4" fill="#fff"/>${mood==='sad'?'<path d="M40 76q10-8 20 0" stroke="#141312" stroke-width="4" fill="none" stroke-linecap="round"/>':'<path d="M38 70q12 10 24 0" stroke="#141312" stroke-width="4" fill="none" stroke-linecap="round"/>'}<circle cx="28" cy="68" r="4" fill="#FFB8D9"/><circle cx="72" cy="68" r="4" fill="#FFB8D9"/></svg>`;
+const LESSONS=[
+ {t:'Роль',ic:'🎭',sub:'дай ИИ профессию',ex:[
+  {type:'choose',q:'Какой запрос даст пост, который дочитают?',say:'Начнём с простого 👇',opts:['Напиши пост про скидки','Ты опытный копирайтер для мам 30-40. Напиши пост о скидке 30% на пуховики до пятницы, живым языком, до 600 знаков','Напиши очень хороший пост про скидки, пожалуйста'],a:1,why:'Роль, аудитория, задача и формат. «Пожалуйста» и «очень хороший» ничего не меняют.'},
+  {type:'choose',q:'Чего не хватает в запросе «Напиши письмо поставщику»?',opts:['Роли и контекста: кто ты, кому и зачем пишешь','Слова «пожалуйста»','Восклицательного знака в конце'],a:0,why:'Без контекста ИИ додумывает за тебя, отсюда и вода.'},
+  {type:'bank',q:'Собери начало нейрокода с ролью',ordered:true,tiles:['Ты','опытный','маркетолог','с 10-летним стажем','сделай','красиво','срочно'],a:['Ты','опытный','маркетолог','с 10-летним стажем'],why:'«Ты опытный маркетолог с 10-летним стажем». Роль задаёт уровень ответа.'}
+ ]},
+ {t:'Контекст и формат',ic:'🧩',sub:'расскажи о себе один раз',ex:[
+  {type:'choose',q:'ИИ выдал простыню текста на 3 экрана. Какой код это лечит?',opts:['/ФОРМАТ: длина, структура, количество вариантов','/РОЛЬ: дать ИИ профессию','/КРИТИК: попросить оценить ответ'],a:0,why:'Формат говорит ИИ, как должен выглядеть ответ.'},
+  {type:'multi',q:'Что стоит рассказать ИИ о себе? Выбери все подходящие',tiles:['кто ты','для кого результат','какая цель','твой знак зодиака','что уже пробовал','какая сегодня погода'],a:['кто ты','для кого результат','какая цель','что уже пробовал'],why:'Кто ты, для кого, зачем и что уже пробовал. Остальное шум.'},
+  {type:'choose',q:'Что делает код /СПРОСИ?',opts:['ИИ ищет ответ в интернете','ИИ сначала задаёт тебе уточняющие вопросы','ИИ отвечает короче'],a:1,why:'Пусть ИИ сначала спросит. Так он перестаёт фантазировать.'}
+ ]},
+ {t:'Без вранья и воды',ic:'🧹',sub:'чистим ответы',lock:true,ex:[
+  {type:'choose',q:'ИИ уверенно назвал цифры, которых нет. Какая фраза это предотвращает?',opts:['Будь точнее','Используй только мои данные. Если чего-то нет, так и напиши','Не ошибайся'],a:1,why:'Код /НЕ_ВЫДУМЫВАЙ: только твои данные и честное «нет данных».'},
+  {type:'choose',q:'Текст звучит как робот. Какой код поможет?',opts:['/ТАБЛИЦА','/ЧЕЛОВЕК','/ШАГИ'],a:1,why:'/ЧЕЛОВЕК: разная длина предложений, без штампов и восклицаний.'},
+  {type:'multi',q:'Какие фразы убирают нейросетевую воду?',tiles:['без штампов','разная длина предложений','в современном мире','без восклицаний подряд','уникальная возможность'],a:['без штампов','разная длина предложений','без восклицаний подряд'],why:'«В современном мире» и «уникальная возможность» и есть вода.'}
+ ]},
+ {t:'Финальный босс',ic:'👑',sub:'собери нейрокод сам',lock:true,ex:[
+  {type:'multi',q:'Собери нейрокод для сценария рилс. Выбери нужные блоки',tiles:['/РОЛЬ SMM-специалист салона красоты','/ЗАДАЧА сценарий рилс на 25 секунд','сделай вирусно','/ФОРМАТ хук, 3 мысли, призыв','чтобы всем понравилось','/СПРОСИ сначала 3 вопроса'],a:['/РОЛЬ SMM-специалист салона красоты','/ЗАДАЧА сценарий рилс на 25 секунд','/ФОРМАТ хук, 3 мысли, призыв','/СПРОСИ сначала 3 вопроса'],why:'Роль, задача, формат и вопросы. «Вирусно» и «всем понравилось» ИИ не поймёт.'},
+  {type:'free',q:'Теперь сам: напиши нейрокод для своей задачи',why:'Нужно набрать хотя бы 57 баллов из 100.'}
+ ]}
+];
+let S={xp:LS.get('xp',0),done:LS.get('done',[]),hearts:LS.get('hearts',5),hday:LS.get('hday',today()),streak:LS.get('streak',0),last:LS.get('last',null)};
+if(S.hday!==today()){S.hearts=5;S.hday=today()}
+function save(){['xp','done','hearts','hday','streak','last'].forEach(k=>LS.set(k,S[k]));stats()}
+function stats(){$('#stXp').textContent=S.xp;$('#stHearts').textContent=reg?'∞':S.hearts;const y=new Date(Date.now()+3*36e5-DAY).toISOString().slice(0,10);$('#stStreak').textContent=(S.last===today()||S.last===y)?S.streak:0}
+let mode='map',L=null,tab='lessons';
+const body=$('#duoBody'),foot=$('#duoFoot'),sheet=$('#sheet');
+function setBar(v){$('#pbar').style.width=v+'%'}
+function render(){sheet.className='sheet';if(mode==='map')return tab==='lessons'?renderMap():renderFree()}
+function tabsHtml(){return `<div class="tabs"><button data-t="lessons" class="${tab==='lessons'?'on':''}">Уроки</button><button data-t="free" class="${tab==='free'?'on':''}">Проверь запрос</button></div>`}
+function bindTabs(){$$('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;render()})}
+function renderMap(){setBar(S.done.length/LESSONS.length*100);$('#duoX').style.visibility='hidden';
+ const cur=LESSONS.findIndex((l,i)=>!S.done.includes(i));const offs=[0,-70,40,-40];
+ body.innerHTML=tabsHtml()+`<div class="unit"><b>Раздел 1</b><span>Говори с ИИ на его языке</span></div><div class="path">${LESSONS.map((l,i)=>{const locked=l.lock&&!reg;const cls=S.done.includes(i)?'done':locked?'lock':'';const flip=offs[i]>0;return `<button class="node ${cls} ${flip?'flip':''}" data-i="${i}" style="transform:translateX(${offs[i]}px)" aria-label="Урок ${i+1}: ${l.t}">${i===cur&&!locked?'<span class="start-bub">СТАРТ</span>':''}${locked?'🔒':S.done.includes(i)?'⭐':l.ic}<span class="lbl">${l.t}<small>${locked?'после регистрации':l.sub}</small></span></button>`}).join('')}</div><div class="say" style="margin-top:8px">${MASCOT()}<div class="bubble">${S.done.length===LESSONS.length?'Ты прошёл всё! Возвращайся завтра за кодом дня 🔥':cur>=2&&!reg?'Уроки 3 и 4 ждут тебя после регистрации 🔓':'Жми на урок и поехали!'}</div></div>`;
+ bindTabs();foot.innerHTML=`<button class="dbtn w" id="goNext">${S.done.length===LESSONS.length?'Пройти урок ещё раз':'Начать урок'}</button>`;
+ $('#goNext').onclick=()=>{const i=cur<0?0:cur;if(LESSONS[i].lock&&!reg){location.hash='';$('#reg').scrollIntoView({behavior:'smooth'});toast('Получи пропуск, чтобы открыть урок');return}start(i)};
+ $$('.node').forEach(n=>n.onclick=()=>{const i=+n.dataset.i;if(LESSONS[i].lock&&!reg){$('#reg').scrollIntoView({behavior:'smooth'});toast('Урок откроется после регистрации');return}start(i)})}
+function start(i){if(!reg&&S.hearts<=0)return noHearts();L={i,queue:LESSONS[i].ex.map((_,k)=>k),pos:0,total:LESSONS[i].ex.length,right:0,mist:0,sel:null};mode='lesson';$('#duoX').style.visibility='visible';step()}
+function step(){sheet.className='sheet';const ex=LESSONS[L.i].ex[L.queue[L.pos]];L.sel=ex.type==='multi'?[]:ex.type==='bank'?[]:null;setBar(L.right/L.total*100);
+ let h=ex.say?`<div class="say">${MASCOT()}<div class="bubble">${ex.say}</div></div>`:'';
+ h+=`<div class="q">${ex.q}</div>`;
+ if(ex.type==='choose')h+=`<div class="opts">${ex.opts.map((o,k)=>`<button class="opt" data-k="${k}"><span class="k">${k+1}</span><span>${o}</span></button>`).join('')}</div>`;
+ if(ex.type==='multi')h+=`<div class="pool">${ex.tiles.map((t,k)=>`<button class="tile" data-k="${k}">${t}</button>`).join('')}</div>`;
+ if(ex.type==='bank')h+=`<div class="ansline" id="ans"></div><div class="pool" id="pool">${ex.tiles.map((t,k)=>`<button class="tile" data-k="${k}">${t}</button>`).join('')}</div>`;
+ if(ex.type==='free')h+=`<textarea id="freeTa" placeholder="/РОЛЬ … /КОНТЕКСТ … /ЗАДАЧА … /ФОРМАТ …"></textarea>`;
+ body.innerHTML=h;foot.innerHTML=`<button class="dbtn ghost" id="skip">Пропустить</button><button class="dbtn" id="chk" disabled>Проверить</button>`;
+ const chk=$('#chk');
+ if(ex.type==='choose')$$('.opt').forEach(b=>b.onclick=()=>{$$('.opt').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');L.sel=+b.dataset.k;chk.disabled=false});
+ if(ex.type==='multi')$$('.tile').forEach(b=>b.onclick=()=>{b.classList.toggle('sel');const k=+b.dataset.k;L.sel=L.sel.includes(k)?L.sel.filter(x=>x!==k):[...L.sel,k];chk.disabled=!L.sel.length});
+ if(ex.type==='bank')$$('#pool .tile').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(L.sel.includes(k))return;L.sel.push(k);b.classList.add('ghost');const t=document.createElement('button');t.className='tile';t.textContent=ex.tiles[k];t.onclick=()=>{L.sel=L.sel.filter(x=>x!==k);t.remove();b.classList.remove('ghost');chk.disabled=!L.sel.length};$('#ans').appendChild(t);chk.disabled=false});
+ if(ex.type==='free')$('#freeTa').oninput=e=>chk.disabled=e.target.value.trim().length<10;
+ chk.onclick=()=>check(ex);$('#skip').onclick=()=>result(false,ex,'Ничего, вернёмся к этому заданию в конце урока.')}
+function check(ex){let ok=false,extra='';
+ if(ex.type==='choose'){ok=L.sel===ex.a;$$('.opt').forEach(b=>{const k=+b.dataset.k;if(k===ex.a)b.classList.add('ok');else if(k===L.sel)b.classList.add('bad')})}
+ if(ex.type==='multi'){const picked=L.sel.map(k=>ex.tiles[k]).sort().join('|');ok=picked===[...ex.a].sort().join('|')}
+ if(ex.type==='bank'){const picked=L.sel.map(k=>ex.tiles[k]);ok=ex.ordered?picked.join(' ')===ex.a.join(' '):picked.sort().join('|')===[...ex.a].sort().join('|')}
+ if(ex.type==='free'){const {score}=analyze($('#freeTa').value);ok=score>=57;extra=`Твой результат: ${score} из 100. `}
+ result(ok,ex,extra+ex.why)}
+function result(ok,ex,msg){if(ok){L.right++;S.xp+=10}else{L.mist++;L.queue.push(L.queue[L.pos]);if(!reg){S.hearts=Math.max(0,S.hearts-1)}}save();setBar(L.right/L.total*100);
+ const praise=['Отлично!','Супер!','Так держать!','В точку!','Вау, красиво!'];
+ sheet.className='sheet '+(ok?'ok':'bad')+' on';sheet.innerHTML=`<h4>${ok?'✅ '+praise[Math.random()*praise.length|0]+' +10 XP':'❌ Почти!'}</h4><p>${ok?msg:(ex.type==='choose'?'Правильный ответ: '+ex.opts[ex.a]+'. ':ex.a&&ex.type!=='free'?'Правильно: '+ex.a.join(', ')+'. ':'')+msg}</p><button class="dbtn" id="cont">Продолжить</button>`;
+ foot.innerHTML='';$('#cont').focus();$('#cont').onclick=()=>{L.pos++;if(!reg&&S.hearts<=0)return noHearts();if(L.pos>=L.queue.length)return finish();step()}}
+function finish(){sheet.className='sheet';const first=!S.done.includes(L.i);if(first)S.done.push(L.i);
+ const y=new Date(Date.now()+3*36e5-DAY).toISOString().slice(0,10);if(S.last!==today()){S.streak=S.last===y?S.streak+1:1;S.last=today()}save();setBar(100);
+ const acc=Math.round(L.total/(L.total+L.mist)*100);
+ body.innerHTML=`<div class="res">${MASCOT()}<h3>Урок пройден!</h3><div class="boxes"><div class="bx" style="--c:#FFC800"><b>Опыт</b><span>⚡ ${L.right*10}</span></div><div class="bx" style="--c:#58CC02"><b>Точность</b><span>🎯 ${acc}%</span></div><div class="bx" style="--c:#FF9600"><b>Серия</b><span>🔥 ${S.streak}</span></div></div>${L.i===1&&!reg?'<p style="font-weight:600;color:#777">Уроки 3 и 4 откроются, как только получишь пропуск на интенсив 👆</p>':''}</div>`;
+ foot.innerHTML=L.i===1&&!reg?`<button class="dbtn blue w" id="toReg">Получить пропуск</button>`:`<button class="dbtn w" id="toMap">Продолжить</button>`;
+ confetti();const b=$('#toMap')||$('#toReg');b.onclick=()=>{if(b.id==='toReg')$('#reg').scrollIntoView({behavior:'smooth'});mode='map';render()}}
+function noHearts(){mode='lesson';setBar(0);body.innerHTML=`<div class="res">${MASCOT('sad')}<h3 style="color:var(--red);text-shadow:0 2px 0 var(--redd)">Сердечки закончились</h3><p style="font-weight:600;color:#777">Они восстановятся завтра. Или получи пропуск на интенсив, и сердечки станут бесконечными.</p></div>`;foot.innerHTML=`<button class="dbtn ghost" id="toMap2">Назад</button><button class="dbtn blue" id="toReg2">Получить пропуск</button>`;$('#toMap2').onclick=()=>{mode='map';render()};$('#toReg2').onclick=()=>$('#reg').scrollIntoView({behavior:'smooth'})}
+function confetti(){const c=$('#confetti');const cols=['#58CC02','#FFC800','#1CB0F6','#FF5A1F','#B9A6FF','#FF4B4B'];c.innerHTML=Array.from({length:70},()=>`<i style="left:${Math.random()*100}%;background:${cols[Math.random()*cols.length|0]};animation-delay:${Math.random()*.5}s;animation-duration:${1.3+Math.random()}s"></i>`).join('');setTimeout(()=>c.innerHTML='',2600)}
+function renderFree(){setBar(0);$('#duoX').style.visibility='hidden';const EX=['напиши пост про скидки','сделай презентацию про мой бизнес','отчёт для руководителя за неделю','сценарий рилс для салона красоты'];
+ body.innerHTML=tabsHtml()+`<div class="say">${MASCOT()}<div class="bubble">Вставь запрос, как пишешь обычно. Я оценю его и прокачаю до нейрокода</div></div><textarea id="fp" placeholder="Например: напиши пост для инстаграма про мой салон"></textarea><div class="exrow">${EX.map(e=>`<button type="button">${e}</button>`).join('')}</div><div id="fout"></div>`;
+ bindTabs();$$('.exrow button').forEach(b=>b.onclick=()=>{$('#fp').value=b.textContent;$('#fchk').disabled=false});
+ foot.innerHTML=`<button class="dbtn w" id="fchk" disabled>Проверить запрос</button>`;$('#fp').oninput=e=>$('#fchk').disabled=e.target.value.trim().length<4;
+ $('#fchk').onclick=()=>{const p=$('#fp').value;const {res,score}=analyze(p);const up=upgrade(p,res);const col=score>=80?'#58CC02':score>=50?'#1CB0F6':'#FF4B4B';const r=46,c=2*Math.PI*r;
+  const lvl=score>=80?'Нейрохакер 🧠 Ты уже говоришь с ИИ на его языке':score>=50?'Продвинутый ⚡ База есть, добавь то, что подсвечено':'Так пишут 9 из 10 😅 Смотри, как это чинится';
+  $('#fout').innerHTML=`<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:16px"><div class="ring"><svg width="110" height="110"><circle cx="55" cy="55" r="${r}" stroke="#E5E5E5" stroke-width="12" fill="none"/><circle id="rc" cx="55" cy="55" r="${r}" stroke="${col}" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c}" style="transition:stroke-dashoffset 1s"/></svg><b style="color:${col}">${score}</b></div><div style="font-weight:800;font-size:17px;flex:1;min-width:160px">${lvl}</div></div><div class="checks">${res.map(x=>`<div class="ck ${x.ok?'ok':''}"><i>${x.ok?'✓':'✗'}</i><span><b>${x.k}</b>${x.ok?'':' · '+x.tip}</span></div>`).join('')}</div><div class="upg">${up.replace(/</g,'&lt;')}</div>`;
+  requestAnimationFrame(()=>$('#rc').style.strokeDashoffset=c*(1-score/100));
+  if(score>=80)confetti();S.xp+=5;save();
+  foot.innerHTML=`<button class="dbtn ghost" id="fagain">Ещё раз</button><button class="dbtn" id="fcopy">Скопировать нейрокод</button>`;$('#fcopy').onclick=()=>copy(up);$('#fagain').onclick=renderFree};
+}
+$('#duoX').onclick=()=>{mode='map';render()};
+stats();render();
+
+/* ===== COMPARE SCANNER ===== */
+(()=>{const el=$('#cmp');let dragging=false,auto=true,t0=performance.now();
+ const set=x=>el.style.setProperty('--x',Math.max(3,Math.min(97,x))+'%');
+ const pos=e=>{const r=el.getBoundingClientRect();return (e.clientX-r.left)/r.width*100};
+ el.addEventListener('pointerdown',e=>{dragging=true;auto=false;set(pos(e))});
+ addEventListener('pointermove',e=>{if(dragging)set(pos(e))});addEventListener('pointerup',()=>dragging=false);
+ (function a(t){if(!auto)return;set(50+38*Math.sin((t-t0)/1400));requestAnimationFrame(a)})(t0)})();
+
+/* ===== CODES ===== */
 const CODES=[
  {cmd:'/РОЛЬ',what:'Дай ИИ профессию',how:'Ты опытный [профессия] с 10-летним стажем. Ты пишешь для [кого] и знаешь, что для них важно.',open:1},
  {cmd:'/СПРОСИ',what:'Пусть ИИ сначала задаст вопросы',how:'Прежде чем отвечать, задай мне 5 уточняющих вопросов по одному. Начинай работу только после моих ответов.',open:1},
@@ -598,7 +755,7 @@ const CODES=[
 ];
 const DAILY=[
  {cmd:'/ХУК',what:'Первая фраза, от которой не пролистывают',how:'Напиши 10 первых фраз для поста про [тема]. Каждая должна вызывать любопытство или узнавание за 3 секунды.'},
- {cmd:'/ОТВЕТ_КЛИЕНТУ',what:'Вежливо, но твёрдо',how:'Клиент пишет: [сообщение]. Ответь вежливо, но без оправданий, сохрани отношения и предложи решение.'},
+ {cmd:'/ОТВЕТ_КЛИЕНТУ',what:'Вежливо и твёрдо',how:'Клиент пишет: [сообщение]. Ответь вежливо, без оправданий, сохрани отношения и предложи решение.'},
  {cmd:'/ТАБЛИЦА',what:'Порядок из хаоса',how:'Вот мои заметки: [текст]. Разложи их в таблицу: задача, срок, ответственный, статус.'},
  {cmd:'/СРАВНИ',what:'Помоги выбрать',how:'Сравни [вариант А] и [вариант Б] по 6 критериям в таблице. В конце дай рекомендацию и объясни почему.'},
  {cmd:'/ПЛАН',what:'Неделя без хаоса',how:'Вот мои задачи на неделю: [список]. Распредели их по дням с учётом важности и моих 4 часов в день.'},
@@ -611,60 +768,60 @@ const DAILY=[
  {cmd:'/ТРЕНЕР',what:'Подготовка к переговорам',how:'Сыграй роль [клиент, начальник, поставщик]. Я буду вести переговоры о [тема]. Возражай как в жизни, а в конце покажи мои ошибки.'},
  {cmd:'/СЕКРЕТ',what:'Бонус-код перед стартом',how:'Код откроем на первом эфире 15 декабря в 18:00. Приходи 🙂'}
 ];
-let reg=LS.get('reg',false);
-function renderCodes(){$('#codeGrid').innerHTML=CODES.map((c,i)=>`<div class="card code-card reveal in ${c.open||reg?'':'locked'}"><div class="cmd">${c.cmd}</div><div class="what">${c.what}</div><div class="how">${c.how}</div>${c.open||reg?`<button class="cp" data-i="${i}">Скопировать</button>`:''}<div class="lock"><span>🔒</span><p>Откроется после регистрации</p><small>бесплатно, за 20 секунд</small><a href="#reg" class="btn" style="padding:12px 18px;font-size:14px">Открыть все коды</a></div></div>`).join('');
+function renderCodes(){$('#codeGrid').innerHTML=CODES.map((c,i)=>{const open=c.open||reg;return `<div class="cc ${open?'':'locked'}"><div class="cmd">${c.cmd}</div><div class="what">${c.what}</div><div class="how">${c.how}</div>${open?`<button class="cp" data-i="${i}">Скопировать</button>`:''}<div class="lock"><span>🔒</span><p>Откроется с пропуском</p><a href="#reg" class="btn or" style="min-height:44px;font-size:14px;padding:0 16px">Открыть все коды</a></div></div>`}).join('');
  $$('#codeGrid .cp').forEach(b=>b.onclick=()=>{const c=CODES[b.dataset.i];copy(c.cmd+'\n'+c.how)})}
 renderCodes();
-/* daily code: opens every day at 18:00 MSK from 2 Dec */
-const D0=Date.parse('2026-12-02T18:00:00+03:00'),DAY=864e5;
-function dailyIdx(){return Math.floor((Date.now()-D0)/DAY)}
-function renderDaily(){const idx=dailyIdx();const seen=LS.get('seen',[]);const el=$('#daily');
- const nextAt=idx<0?D0:D0+(idx+1)*DAY;const ms=nextAt-Date.now();const hh=Math.max(0,ms/36e5|0),mm=Math.max(0,(ms%36e5)/6e4|0);
- const cur=idx<0?{cmd:'/СТАРТ',what:'Первый код дня откроется 2 декабря в 18:00',how:'А пока прокачай свой запрос в тренажёре выше и забери 3 открытых кода ниже.'}:DAILY[Math.min(idx,DAILY.length-1)];
+const D0=Date.parse('2026-12-02T18:00:00+03:00');
+function renderDaily(){const idx=Math.floor((Date.now()-D0)/DAY);const seen=LS.get('seen',[]);
  if(idx>=0&&idx<DAILY.length&&!seen.includes(idx)){seen.push(idx);LS.set('seen',seen)}
- const streak=DAILY.map((_,k)=>`<i class="${seen.includes(k)?'on':''} ${k===idx?'today':''}" title="${k+2} декабря">${k+2}</i>`).join('');
- el.innerHTML=`<div><span class="eyebrow">⚡ код дня${idx>=0?' · '+(idx+2)+' декабря':''}</span><h3>${cur.what}</h3><div class="cmd">${cur.cmd}</div><div class="how">${cur.how}</div>${idx>=0?'<button class="cp btn ghost" id="cpDaily" style="margin-top:14px;padding:10px 16px;font-size:14px">Скопировать код дня</button>':''}<div class="streak">${streak}</div><p class="stat" style="margin-top:8px">Заходи каждый день в 18:00, собери все ${DAILY.length} кодов до старта. Собрано: <b>${seen.filter(k=>k<DAILY.length).length}</b></p></div><div class="next">${idx>=DAILY.length-1?'до старта интенсива':'новый код через'}<b>${String(hh).padStart(2,'0')}:${String(mm).padStart(2,'0')}</b></div>`;
+ let cur,nextTxt,nextAt;
+ if(idx<0){cur={cmd:'/СТАРТ',what:'Первый код дня откроется 2 декабря в 18:00',how:'А пока пройди урок в тренажёре и забери 3 открытых кода ниже.'};nextAt=D0;nextTxt='первый код через'}
+ else if(idx<DAILY.length){cur=DAILY[idx];nextAt=D0+(idx+1)*DAY;nextTxt=idx===DAILY.length-1?'до старта интенсива':'новый код через'}
+ else{cur={cmd:'/ЭФИР',what:'Коды дня собраны. Теперь главное в эфире',how:'Интенсив 15-17 декабря в 18:00 МСК. Ссылку пришлём в Telegram и на почту.'};nextAt=null}
+ const ms=nextAt?Math.max(0,nextAt-Date.now()):0;const hh=String(ms/36e5|0).padStart(2,'0'),mm=String((ms%36e5)/6e4|0).padStart(2,'0');
+ const got=seen.filter(k=>k<DAILY.length).length;
+ $('#daily').innerHTML=`<div><span class="kicker">⚡ код дня${idx>=0&&idx<DAILY.length?' · '+(idx+2)+' декабря':''}</span><h3>${cur.what}</h3><div class="cmd">${cur.cmd}</div><div class="how">${cur.how}</div>${idx>=0&&idx<DAILY.length?'<button class="cp2" id="cpDaily">Скопировать код дня</button>':''}<div class="streak">${DAILY.map((_,k)=>`<i class="${seen.includes(k)?'on':''} ${k===idx?'today':''}" title="${k+2} декабря">${k+2}</i>`).join('')}</div><p style="font:600 14px var(--mono);margin-top:10px">Заходи каждый день в 18:00 и собери все ${DAILY.length}. Собрано: ${got}</p></div>${nextAt?`<div class="next">${nextTxt}<b>${hh}:${mm}</b></div>`:''}`;
  const b=$('#cpDaily');if(b)b.onclick=()=>copy(cur.cmd+'\n'+cur.how)}
 renderDaily();setInterval(renderDaily,30000);
 
-/* WHO */
-const WHO={'Менеджер':['Отчёты, таблицы и письма съедают полдня. Просишь ИИ помочь, а потом всё переделываешь сам.','Отчёт за 5 минут, таблицы и письма по нейрокодам. Освобождаешь часы на то, что правда важно, и становишься тем, на кого опираются.'],
-'Селлер':['Карточки, описания, ответы на отзывы и аналитика. ИИ выдаёт шаблонные тексты и путает цифры.','Описания, которые продают, фото без «пластика», ответы на отзывы и честные расчёты без выдуманных цифр.'],
-'Эксперт':['Знаешь много, а на контент нет сил и времени. ИИ пишет так, что стыдно публиковать.','ИИ пишет твоим голосом: посты, сценарии рилс и прогревы за вечер на неделю вперёд.'],
-'Креатор / SMM':['Идеи заканчиваются, ролики делаешь руками, клиенты ждут быстрее и дешевле.','Сценарии, раскадровки, ИИ-видео и мультики. Делаешь в 3 раза больше и берёшь новые заказы.'],
-'Дизайнер':['Нейросети рисуют кривые руки и «пластик», клиенты думают, что ИИ тебя заменит.','Используешь ИИ как ассистента: референсы, концепты и правки быстрее, а ты в цене как тот, кто умеет.'],
-'Руководитель':['Команда пользуется ИИ хаотично, результата нет, а конкуренты уже ускорились.','Понимаешь, какие задачи отдать ИИ, и даёшь команде готовые нейрокоды для работы.'],
-'Мама в декрете':['Хочется развиваться и зарабатывать из дома, но непонятно, с чего начать и кому это нужно.','Делаешь ИИ-мультики для ребёнка и блога, осваиваешь навык, который пригодится в работе и подработке.']};
-const keys=Object.keys(WHO);$('#whoTabs').innerHTML=keys.map((k,i)=>`<button type="button" class="chip ${i?'':'on'}">${k}</button>`).join('');
-function who(k){$('#whoB').textContent=WHO[k][0];$('#whoA').textContent=WHO[k][1];$$('#whoTabs .chip').forEach(b=>b.classList.toggle('on',b.textContent===k))}
-$$('#whoTabs .chip').forEach(b=>b.onclick=()=>who(b.textContent));who(keys[0]);
+/* ===== WHO ===== */
+const WHO={'Менеджер':['Отчёты, таблицы и письма съедают полдня. Просишь ИИ помочь и потом всё переделываешь сам.','Отчёт за 5 минут, таблицы и письма по нейрокодам. Освобождаешь часы на то, что правда важно.'],
+'Селлер':['Карточки, описания, ответы на отзывы и аналитика. ИИ выдаёт шаблонные тексты и путает цифры.','Описания, которые продают, фото без «пластика», ответы на отзывы и честные расчёты.'],
+'Эксперт':['Знаешь много, а на контент нет сил. ИИ пишет так, что стыдно публиковать.','ИИ пишет твоим голосом: посты, сценарии рилс и прогревы за вечер на неделю вперёд.'],
+'Креатор / SMM':['Идеи заканчиваются, ролики делаешь руками, клиенты ждут быстрее.','Сценарии, раскадровки, ИИ-видео и мультики. Делаешь больше и берёшь новые заказы.'],
+'Дизайнер':['Нейросети рисуют кривые руки и «пластик», клиенты думают, что ИИ тебя заменит.','ИИ становится твоим ассистентом: референсы, концепты и правки быстрее.'],
+'Руководитель':['Команда пользуется ИИ хаотично, результата нет, конкуренты ускоряются.','Понимаешь, какие задачи отдать ИИ, и даёшь команде готовые нейрокоды.'],
+'Мама в декрете':['Хочется развиваться из дома, непонятно, с чего начать.','Делаешь ИИ-мультики для ребёнка и блога и осваиваешь навык, который пригодится в работе.']};
+const keys=Object.keys(WHO);$('#whoTabs').innerHTML=keys.map(k=>`<button type="button" aria-pressed="false">${k}</button>`).join('');
+function who(k){$('#whoB').textContent=WHO[k][0];$('#whoA').textContent=WHO[k][1];$$('#whoTabs button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===k))}
+$$('#whoTabs button').forEach(b=>b.onclick=()=>who(b.textContent));who(keys[0]);
 
-/* seats (social proof grows with time, never decreases) */
-function seats(){}
+/* ===== MODALS ===== */
+let lastFocus=null;
+$$('[data-modal]').forEach(a=>a.onclick=e=>{e.preventDefault();lastFocus=a;const m=$('#m-'+a.dataset.modal);m.classList.add('show');m.querySelector('.x').focus()});
+function closeM(m){m.classList.remove('show');if(lastFocus)lastFocus.focus()}
+$$('.modal').forEach(m=>m.onclick=e=>{if(e.target===m||e.target.hasAttribute('data-close'))closeM(m)});
+addEventListener('keydown',e=>{if(e.key==='Escape')$$('.modal.show').forEach(closeM)});
 
-/* modals */
-$$('[data-modal]').forEach(a=>a.onclick=e=>{e.preventDefault();$('#m-'+a.dataset.modal).classList.add('show')});
-$$('.modal').forEach(m=>m.onclick=e=>{if(e.target===m||e.target.hasAttribute('data-close'))m.classList.remove('show')});
-addEventListener('keydown',e=>{if(e.key==='Escape')$$('.modal').forEach(m=>m.classList.remove('show'))});
-
-/* form */
+/* ===== FORM ===== */
 const ENDPOINT='https://formsubmit.co/ajax/olgapuzanova003@yandex.ru';
-if(reg){showDone()}
-(async()=>{const pd=LS.get('pending',null);if(!pd)return;try{const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(pd)});const j=await r.json();if(String(j.success)==='true')LS.set('pending',null)}catch(_){}})();
-function showDone(){$('#fields').style.display='none';$('#done').classList.add('show')}
-$('#fPhone').addEventListener('input',e=>{let d=e.target.value.replace(/\D/g,'');if(d.startsWith('8'))d='7'+d.slice(1);if(d&&!d.startsWith('7'))d='7'+d;d=d.slice(0,11);let o='+7';if(d.length>1)o+=' '+d.slice(1,4);if(d.length>4)o+=' '+d.slice(4,7);if(d.length>7)o+='-'+d.slice(7,9);if(d.length>9)o+='-'+d.slice(9,11);e.target.value=d?o:''});
+async function sendLead(data){try{const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});const j=await r.json();if(String(j.success)!=='true')throw 0;LS.set('pending',null)}catch(_){LS.set('pending',data)}}
+const pend=LS.get('pending',null);if(pend)sendLead(pend);
+function showDone(){$('#fields').style.display='none';$('#done').classList.add('on');$('#stamp').classList.add('on')}
+if(reg)showDone();
+$('#fPhone').addEventListener('input',e=>{let v=e.target.value;if(/^\+(?!7)/.test(v))return;let d=v.replace(/\D/g,'');if(d.startsWith('8'))d='7'+d.slice(1);if(d&&!d.startsWith('7'))d='7'+d;d=d.slice(0,11);let o='+7';if(d.length>1)o+=' '+d.slice(1,4);if(d.length>4)o+=' '+d.slice(4,7);if(d.length>7)o+='-'+d.slice(7,9);if(d.length>9)o+='-'+d.slice(9,11);e.target.value=d?o:''});
 $('#form').onsubmit=async e=>{e.preventDefault();const err=$('#err');err.textContent='';
- const name=$('#fName').value.trim(),phone=$('#fPhone').value.trim(),tg=$('#fTg').value.trim(),job=$('#fJob').value;
+ const name=$('#fName').value.trim(),phone=$('#fPhone').value.trim(),mail=$('#fMail').value.trim();
  if(name.length<2){err.textContent='Напиши, как к тебе обращаться';$('#fName').focus();return}
- if(phone.replace(/\D/g,'').length<11){err.textContent='Проверь номер телефона';$('#fPhone').focus();return}
- if(tg.length<3){err.textContent='Укажи ник в Telegram, туда пришлём ссылку на эфир';$('#fTg').focus();return}
- if(!$('#fAgree').checked){err.textContent='Нужно согласие на обработку данных, иначе не сможем прислать ссылку';return}
- const btn=$('#send');btn.disabled=true;btn.textContent='Отправляем…';
- const data={name,phone,telegram:tg,profession:job,ads_consent:$('#fAds').checked?'да':'нет',source:location.search||'direct',_subject:'НЕЙРОКОДЫ: новая регистрация',_template:'table',_captcha:'false'};
- try{const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});const j=await r.json();if(String(j.success)!=='true')throw 0;LS.set('pending',null)}catch(_){LS.set('pending',data)}
- reg=true;LS.set('reg',true);LS.set('me',{name,tg,job});renderCodes();seats();
- const msg=`НЕЙРОКОДЫ. Хочу ссылку на эфир и подарки. ${name}, ${job}, ${phone}`;$('#tgBtn').href='https://t.me/puzanovateam?text='+encodeURIComponent(msg);
- showDone();toast('Готово! Коды открыты 🔓');
+ if(phone.replace(/\D/g,'').length<10){err.textContent='Проверь номер телефона';$('#fPhone').focus();return}
+ if(!/^\S+@\S+\.\S{2,}$/.test(mail)){err.textContent='Проверь почту, туда пришлём ссылку на эфир';$('#fMail').focus();return}
+ if(!$('#fAgree').checked){err.textContent='Отметь согласие на обработку данных, иначе не сможем прислать ссылку';return}
+ const btn=$('#send');btn.disabled=true;btn.textContent='Печатаем пропуск…';
+ const data={name,phone,email:mail,ads_consent:$('#fAds').checked?'да':'нет',ticket:$('#ticketNo').textContent,source:location.search||'direct',_subject:'НЕЙРОКОДЫ: новая регистрация',_template:'table',_captcha:'false'};
+ await sendLead(data);
+ reg=true;LS.set('reg',true);renderCodes();stats();if(mode==='map')render();onScroll();
+ $('#tgBtn').href='https://t.me/puzanovateam?text='+encodeURIComponent(`НЕЙРОКОДЫ. Хочу ссылку на эфир и подарки. Пропуск №${data.ticket}, ${name}`);
+ showDone();toast('Пропуск готов! Коды и уроки открыты 🔓');
 };
 })();
 </script>
