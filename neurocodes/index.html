@@ -459,8 +459,8 @@ footer{border-top:1.5px solid var(--ink);padding:32px 0 40px;color:var(--mute);f
             <p class="why-free">В конце расскажу про обучение. Покупать необязательно</p>
           </div>
           <div class="done">
-            <p>Ты в списке! Шпаргалка, вся библиотека и все уроки тренажёра уже открыты на этой странице. Ссылку на эфир пришлём на почту, а в Telegram напомним в день эфира:</p>
-            <a class="btn tg" target="_blank" rel="noopener" href="https://t.me/puzanovateam?text=%D0%9D%D0%95%D0%99%D0%A0%D0%9E%D0%9A%D0%9E%D0%94%D0%AB">✅ Получить напоминание в Telegram ✅</a>
+            <p>Ты в списке! Шпаргалка, библиотека и все уроки тренажёра уже открыты на этой странице. Ссылку на эфир опубликуем в канале интенсива, подпишись:</p>
+            <a class="btn tg" target="_blank" rel="noopener" href="https://t.me/+3SXwY0KL4w1mNTAy">✅ Перейти в канал интенсива ✅</a>
             <button type="button" class="btn light open-cheat" style="margin-top:10px;width:100%">Открыть шпаргалку</button>
           </div>
           <div class="stamp" aria-hidden="true">ТЫ<br>В СПИСКЕ</div>
@@ -649,8 +649,8 @@ footer{border-top:1.5px solid var(--ink);padding:32px 0 40px;color:var(--mute);f
             <p class="why-free">В конце расскажу про обучение. Покупать необязательно</p>
           </div>
           <div class="done">
-            <p>Ты в списке! Шпаргалка, вся библиотека и все уроки тренажёра уже открыты на этой странице. Ссылку на эфир пришлём на почту, а в Telegram напомним в день эфира:</p>
-            <a class="btn tg" target="_blank" rel="noopener" href="https://t.me/puzanovateam?text=%D0%9D%D0%95%D0%99%D0%A0%D0%9E%D0%9A%D0%9E%D0%94%D0%AB">✅ Получить напоминание в Telegram ✅</a>
+            <p>Ты в списке! Шпаргалка, библиотека и все уроки тренажёра уже открыты на этой странице. Ссылку на эфир опубликуем в канале интенсива, подпишись:</p>
+            <a class="btn tg" target="_blank" rel="noopener" href="https://t.me/+3SXwY0KL4w1mNTAy">✅ Перейти в канал интенсива ✅</a>
             <button type="button" class="btn light open-cheat" style="margin-top:10px;width:100%">Открыть шпаргалку</button>
           </div>
           <div class="stamp" aria-hidden="true">ТЫ<br>В СПИСКЕ</div>
@@ -931,8 +931,7 @@ const ENDPOINT='https://formsubmit.co/ajax/olgapuzanova003@yandex.ru';
 async function sendLead(data){try{const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});const j=await r.json();if(String(j.success)!=='true')throw 0;LS.set('pending',null)}catch(_){LS.set('pending',data)}}
 const pend=LS.get('pending',null);if(pend)sendLead(pend);
 const FORMS=$$('.lead-form');
-function showDone(msgName){FORMS.forEach(f=>{f.querySelector('.fields').style.display='none';f.querySelector('.done').classList.add('on');f.querySelector('.stamp').classList.add('on');if(msgName)f.querySelector('.tg').href='https://t.me/puzanovateam?text='+encodeURIComponent(`НЕЙРОКОДЫ. Хочу напоминание об эфире. Пропуск №${$('.ticketNo').textContent}, ${msgName}`)})}
-if(reg)showDone();
+function showDone(msgName){FORMS.forEach(f=>{f.querySelector('.fields').style.display='none';f.querySelector('.done').classList.add('on');f.querySelector('.stamp').classList.add('on')})}
 FORMS.forEach(f=>{
  const q=s=>f.querySelector(s),send=q('.send'),agree=q('.f-agree');
  send.disabled=true;send.style.opacity=.5;agree.onchange=()=>{send.disabled=!agree.checked;send.style.opacity=agree.checked?1:.5};
@@ -947,7 +946,7 @@ FORMS.forEach(f=>{
   const data={name,phone,email:mail,ads_consent:q('.f-ads').checked?'да':'нет',ticket:$('.ticketNo').textContent,form:f.id||'final',source:location.search||'direct',_subject:'НЕЙРОКОДЫ: новая регистрация',_template:'table',_captcha:'false'};
   await sendLead(data);
   reg=true;LS.set('reg',true);renderCodes();stats();if(mode==='map')render();onScroll();
-  cheatBtn();showDone(name);toast('Пропуск готов! Коды и уроки открыты 🔓');
+  cheatBtn();showDone(name);toast('Готово! Переходим в канал интенсива…');setTimeout(()=>{location.href='https://t.me/+3SXwY0KL4w1mNTAy'},1500);
  };
 });
 })();
