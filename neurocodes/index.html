@@ -474,6 +474,16 @@ footer{border-top:1.5px solid var(--ink);padding:32px 0 40px;color:var(--mute);f
 @keyframes dcp{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
 @media(prefers-reduced-motion:reduce){.daily-call .dc-ico{animation:none}}
 @media(max-width:600px){.daily-call{margin-left:auto;margin-right:auto;padding:12px 14px}}
+.gain{padding-top:24px}
+.gain-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;margin-top:28px}
+.gain-card{background:#fff;border:2px solid var(--ink);border-radius:22px;padding:24px 22px;box-shadow:6px 6px 0 var(--ink);display:flex;flex-direction:column;gap:10px}
+.gain-card:nth-child(1){background:#FFF4CC}.gain-card:nth-child(2){background:#E9FFF1}.gain-card:nth-child(3){background:#F1ECFF}
+.gain-card .g-lbl{font:700 12px var(--tag);letter-spacing:.08em;text-transform:uppercase;color:var(--mute)}
+.gain-card .g-num{font:400 clamp(30px,3.4vw,40px)/1.05 var(--disp);color:var(--ink)}
+.gain-card .g-num em{font-style:normal;color:var(--orange)}
+.gain-card p{font-size:16px;font-weight:600;line-height:1.45}
+.gain-card .g-case{margin-top:auto;font-size:14px;font-weight:600;color:var(--mute);border-top:1.5px dashed rgba(0,0,0,.25);padding-top:10px}
+@media(max-width:860px){.gain-grid{grid-template-columns:minmax(0,1fr)}.gain-card{text-align:center}}
 </style>
 </head>
 <body>
@@ -499,7 +509,7 @@ footer{border-top:1.5px solid var(--ink);padding:32px 0 40px;color:var(--mute);f
       <span class="stk"><span class="dot"></span> Бесплатный онлайн-интенсив Ольги Пузановой</span>
       <h1 class="h1" aria-label="Нейрокоды"><span class="l1" data-split="НЕЙРО"></span><span class="l2" data-split="КОДЫ"></span></h1>
       <p class="sub">3 вечера, после которых ИИ перестанет выдавать <mark>фигню</mark></p>
-      <p class="sub2">Научу писать нейросетям так, чтобы тексты, карточки, ролики и таблицы получались с первого раза. Простыми словами, без программистов</p>
+      <p class="sub2">Научу писать нейросетям так, чтобы тексты, карточки, ролики и таблицы получались с первого раза. Сэкономишь часы на рутине и получишь навык, за который платят от 5 000 ₽ за заказ</p>
     </div>
     <div class="h-meta">
       <div class="chips">
@@ -578,6 +588,17 @@ footer{border-top:1.5px solid var(--ink);padding:32px 0 40px;color:var(--mute);f
         <p class="fw-end reveal">За три вечера разберёмся, как сделать так, чтобы ИИ <em>реально помогал</em> и больше не путал грибы 🙂</p>
         <div class="prog-cta reveal" style="margin-top:22px"><a href="#reg" class="btn or">Забронировать место бесплатно →</a></div>
       </div>
+    </div>
+  </div>
+</section>
+<section id="gain" class="gain">
+  <div class="wrap">
+    <span class="kicker reveal">зачем тебе эти 3 вечера</span>
+    <h2 class="reveal">Что изменится <em>после интенсива</em></h2>
+    <div class="gain-grid">
+      <div class="gain-card reveal"><span class="g-lbl">⏱ время</span><div class="g-num">1 час → <em>5 минут</em></div><p>Пост, описание карточки или письмо клиенту. А отчёт, на который уходил вечер, соберёшь за 15 минут.</p><div class="g-case">Освободившиеся часы можно потратить на клиентов, отдых или семью</div></div>
+      <div class="gain-card reveal"><span class="g-lbl">💸 деньги</span><div class="g-num">до <em>450 000 ₽</em> в год</div><p>Тексты, фото, ролики и презентации делаешь сам и не платишь за каждый пост и фотосессию подрядчикам.</p><div class="g-case">Евгения Ш., ученица Ольги, экономит с ИИ около 450 000 ₽ в год</div></div>
+      <div class="gain-card reveal"><span class="g-lbl">💰 доход</span><div class="g-num">от <em>5 000 ₽</em> за заказ</div><p>Тексты от 5 000 ₽, фото и ролики от 10 000 ₽, автоматизация для бизнеса от 40 000 ₽ за проект.</p><div class="g-case">Светлана З. заработала 110 000 ₽ за 10 дней на ведении кабинетов</div></div>
     </div>
   </div>
 </section>
