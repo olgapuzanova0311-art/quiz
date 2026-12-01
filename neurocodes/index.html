@@ -49,6 +49,7 @@ header.scrolled{background:rgba(244,241,234,.86);backdrop-filter:blur(14px);-web
 .nav nav{display:flex;gap:26px;align-items:center}
 .nav nav a{text-decoration:none;font-weight:600;font-size:15px;color:var(--mute)}
 .nav nav a:hover{color:var(--ink)}
+.nav nav a.btn{color:#fff}
 .nav .btn{min-height:44px;padding:0 18px;font-size:14px;box-shadow:0 3px 0 #000}
 @media(max-width:900px){.nav nav a:not(.btn){display:none}}
 /* HERO */
@@ -92,7 +93,10 @@ header.scrolled{background:rgba(244,241,234,.86);backdrop-filter:blur(14px);-web
 .rc .t{font-weight:700;font-size:16px;letter-spacing:.14em}
 .rc .dash{border-top:2px dashed #CFC8B8;margin:14px 0}
 .rc .row{display:flex;justify-content:space-between;gap:14px;padding:4px 0}
-.rc .row span:first-child{color:#3A3733}
+.rc .row span:first-child{color:#3A3733}.rc .row span:last-child{white-space:nowrap}
+.rc .agree{text-transform:none;letter-spacing:0;font-size:12.5px;color:var(--mute)}
+.rc .mrow{display:none}
+@media(max-width:600px){.rc .row.it{display:none}.rc .mrow{display:flex}}
 .rc .tot{font-weight:700;font-size:18px}
 .rc .tot s{color:var(--mute);font-weight:400;font-size:14px;margin-right:8px}
 .rc .fld{display:grid;gap:4px;margin:12px 0 0}
@@ -390,10 +394,11 @@ footer{border-top:1.5px solid var(--ink);padding:36px 0 110px;color:var(--mute);
           <div class="c t">НЕЙРОКОДЫ</div>
           <div class="c" style="color:var(--mute);font-size:12px;margin-top:4px">ПРОПУСК НА ИНТЕНСИВ · ЧЕК № <span id="ticketNo">0001</span></div>
           <div class="dash"></div>
-          <div class="row"><span>15.12 Коды, чтобы ИИ слушался</span><span>0 ₽</span></div>
-          <div class="row"><span>16.12 Ролики и мультики нейросетями</span><span>0 ₽</span></div>
-          <div class="row"><span>17.12 Работа за час вместо дня</span><span>0 ₽</span></div>
-          <div class="row"><span>Библиотека нейрокодов</span><span>0 ₽</span></div>
+          <div class="row it"><span>15.12 Коды, чтобы ИИ слушался</span><span>0 ₽</span></div>
+          <div class="row it"><span>16.12 Ролики и мультики нейросетями</span><span>0 ₽</span></div>
+          <div class="row it"><span>17.12 Работа за час вместо дня</span><span>0 ₽</span></div>
+          <div class="row it"><span>Библиотека нейрокодов</span><span>0 ₽</span></div>
+          <div class="row mrow"><span>3 эфира + коды + тренажёр</span><span>0 ₽</span></div>
           <div class="dash"></div>
           <div class="row tot"><span>ИТОГО</span><span><s>12 000 ₽</s>0 ₽</span></div>
           <div class="dash"></div>
