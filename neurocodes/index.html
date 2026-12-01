@@ -359,9 +359,10 @@ header.scrolled{background:rgba(244,241,234,.86);backdrop-filter:blur(14px);-web
 .gbox.open .spark{opacity:1;transform:scale(1)}
 .gbox-hint{display:block;text-align:center;font:700 26px var(--hand);color:var(--orange);margin-top:4px}
 .gbox.open .gbox-hint{visibility:hidden}
-.gifts .gift{opacity:0;transform:translateY(40px) scale(.92);transition:opacity .5s,transform .6s cubic-bezier(.3,1.4,.5,1)}
-.gifts.show .gift{opacity:1;transform:none}
-.gifts.show .gift:nth-child(2){transition-delay:.15s}.gifts.show .gift:nth-child(3){transition-delay:.3s}
+.gifts.show .gift{animation:gpop .7s cubic-bezier(.3,1.5,.5,1) both}
+.gifts.show .gift:nth-child(2){animation-delay:.15s}.gifts.show .gift:nth-child(3){animation-delay:.3s}
+@keyframes gpop{0%{transform:translateY(30px) scale(.9);opacity:.2}100%{transform:none;opacity:1}}
+.gbox .lid{transform-box:view-box}
 .gifts{display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
 .gifts>*{min-width:0}
 .gift{background:#fff;border:1.5px solid var(--ink);border-radius:22px;padding:26px;position:relative}
@@ -917,7 +918,10 @@ function cheatBtn(){$$('.cheat-btn').forEach(b=>b.style.display=reg?'':'none')}c
 
 /* ===== GIFT BOX ===== */
 (()=>{const g=$('#gbox'),list=$('.gifts');const open=()=>{g.classList.add('open');list.classList.add('show')};g.onclick=()=>{if(g.classList.contains('open')){g.classList.remove('open');list.classList.remove('show');setTimeout(open,350)}else open()};
- new IntersectionObserver((es,o)=>es.forEach(e=>{if(e.isIntersecting){setTimeout(open,900);o.disconnect()}}),{threshold:.5}).observe(g)})();
+ const close=()=>{g.classList.remove('open');list.classList.remove('show')};
+ let started=false;const kick=()=>{if(started)return;started=true;setTimeout(open,400);setInterval(()=>{const r=g.getBoundingClientRect();if(r.bottom>0&&r.top<innerHeight){close();setTimeout(open,700)}},7000)};
+ if('IntersectionObserver' in window){new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)kick()}),{threshold:0,rootMargin:'0px 0px -15% 0px'}).observe(g)}else kick();
+ addEventListener('scroll',()=>{const r=g.getBoundingClientRect();if(r.top<innerHeight*.85&&r.bottom>0)kick()},{passive:true})})();
 
 /* ===== MODALS ===== */
 var lastFocus=null;
