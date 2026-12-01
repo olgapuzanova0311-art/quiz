@@ -19,7 +19,8 @@
   --disp:'Unbounded',system-ui,sans-serif;--body:'Manrope',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
+.hero-grid>*,.trainer>*,.reg>*,.about>*,.who-box>*,.day>*,.daily>*{min-width:0}
 body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.55;overflow-x:hidden;-webkit-font-smoothing:antialiased}
 a{color:inherit}
 img{max-width:100%;display:block}
@@ -93,7 +94,8 @@ header.scrolled{background:rgba(6,6,10,.72);backdrop-filter:blur(16px);-webkit-b
 .tl .code{color:#05050A;background:var(--lime);padding:1px 6px;border-radius:5px;font-weight:700}
 .caret{display:inline-block;width:9px;height:17px;background:var(--lime);vertical-align:-3px;animation:blink 1s steps(2) infinite}
 @keyframes blink{50%{opacity:0}}
-@media(max-width:960px){.hero-grid{grid-template-columns:1fr}.term{transform:none}.hero{min-height:auto}}
+@media(max-width:600px){.cd{gap:6px}.cd div{flex:1;min-width:0;padding:10px 4px}.cd b{font-size:22px}.cd span{font-size:10px}.term-body{font-size:12.5px;padding:16px;min-height:360px}.hero h1{font-size:clamp(44px,15vw,80px)}}
+@media(max-width:960px){.hero-grid{grid-template-columns:minmax(0,1fr)}.term{transform:none}.hero{min-height:auto}}
 /* marquee */
 .marq{border-block:1px solid var(--line);background:rgba(200,255,62,.04);overflow:hidden;padding:18px 0}
 .marq-in{display:flex;gap:46px;width:max-content;animation:mq 38s linear infinite;font:600 15px var(--mono);color:var(--mute)}
@@ -134,7 +136,7 @@ textarea:focus,input:focus,select:focus{border-color:var(--lime);box-shadow:0 0 
 .ck i{flex:none;width:22px;height:22px;border-radius:7px;display:grid;place-items:center;font-style:normal;font-size:13px;font-weight:800;background:rgba(255,122,154,.15);color:#FF7A9A}
 .ck.ok i{background:rgba(200,255,62,.16);color:var(--lime)}
 .ck.ok{color:var(--ink)}
-.upg{border-radius:16px;background:rgba(0,0,0,.4);border:1px solid rgba(200,255,62,.3);padding:16px 18px;font:13.5px/1.6 var(--mono);white-space:pre-wrap;color:#E8FFD0;max-height:260px;overflow:auto}
+.upg{overflow-wrap:anywhere;border-radius:16px;background:rgba(0,0,0,.4);border:1px solid rgba(200,255,62,.3);padding:16px 18px;font:13.5px/1.6 var(--mono);white-space:pre-wrap;color:#E8FFD0;max-height:260px;overflow:auto}
 .copy{align-self:flex-start;padding:12px 18px;font-size:14px}
 .empty{color:var(--mute);font-size:15px}
 .stat{font:600 13px var(--mono);color:var(--mute)}
@@ -147,7 +149,7 @@ textarea:focus,input:focus,select:focus{border-color:var(--lime);box-shadow:0 0 
 .code-card:hover{transform:translateY(-5px);border-color:rgba(200,255,62,.4)}
 .code-card .cmd{font:700 18px var(--mono);color:var(--lime)}
 .code-card .what{font-weight:700;font-size:17px}
-.code-card .how{font:13.5px/1.6 var(--mono);color:#BFC0CF;background:rgba(0,0,0,.35);border-radius:12px;padding:12px;white-space:pre-wrap}
+.code-card .how{overflow-wrap:anywhere;font:13.5px/1.6 var(--mono);color:#BFC0CF;background:rgba(0,0,0,.35);border-radius:12px;padding:12px;white-space:pre-wrap}
 .code-card .cp{margin-top:auto;align-self:flex-start;background:transparent;border:1px solid var(--line);color:var(--ink);border-radius:999px;padding:8px 14px;font:600 13px var(--body);cursor:pointer}
 .code-card .cp:hover{border-color:var(--lime);color:var(--lime)}
 .locked .how,.locked .what{filter:blur(7px);user-select:none}
@@ -463,7 +465,7 @@ footer{border-top:1px solid var(--line);padding:40px 0 110px;color:var(--mute);f
   </div>
 </footer>
 
-<div class="mob-cta" id="mob"><a href="#reg" class="btn">Забрать место бесплатно →</a></div>
+<div class="mob-cta hide" id="mob"><a href="#reg" class="btn">Забрать место бесплатно →</a></div>
 <div class="toast" id="toast">Скопировано ✨</div>
 
 <div class="modal" id="m-policy"><div class="card"><button class="x" data-close>×</button><h3>Политика конфиденциальности</h3>
