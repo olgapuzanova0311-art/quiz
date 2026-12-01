@@ -346,6 +346,18 @@ header.scrolled{background:rgba(244,241,234,.86);backdrop-filter:blur(14px);-web
 .lightbox{position:fixed;inset:0;z-index:110;background:rgba(10,10,10,.85);display:none;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
 .lightbox.show{display:flex}.lightbox img{max-width:min(1100px,100%);max-height:90vh;border-radius:12px}
 .cases-note{color:var(--mute);font-size:13px;margin-top:18px}
+.vip-grid{display:grid;grid-template-columns:1fr 1fr;gap:48px;align-items:center}.vip-grid>*{min-width:0}
+@media(max-width:900px){.vip-grid{grid-template-columns:minmax(0,1fr);gap:24px}}
+.vip-card{background:linear-gradient(140deg,#FFF4CC,#FFE07A 55%,#FFC94A);border:1.5px solid var(--ink);border-radius:26px;padding:28px;box-shadow:8px 8px 0 var(--ink);position:relative;overflow:hidden}
+.vip-card::after{content:"";position:absolute;top:-40%;left:-60%;width:50%;height:180%;background:linear-gradient(90deg,transparent,rgba(255,255,255,.7),transparent);transform:rotate(20deg);animation:vipShine 3.5s ease-in-out infinite}
+@keyframes vipShine{0%{left:-60%}60%,100%{left:130%}}
+.vip-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+.vip-badge{font:700 14px var(--tag);background:var(--ink);color:var(--butter);padding:8px 14px;border-radius:999px;letter-spacing:.1em}
+.vip-price{font-weight:600}.vip-price b{font:400 40px var(--disp);margin-right:6px}
+.vip-card ul{list-style:none;display:grid;gap:12px;margin-bottom:22px}
+.vip-card li{display:flex;gap:12px;font-weight:600;font-size:16px;align-items:flex-start}
+.vip-card li b{flex:none;width:34px;height:34px;border-radius:10px;background:#fff;border:1.5px solid var(--ink);display:grid;place-items:center}
+.vip-note{text-align:center;font-size:13px;margin-top:10px;font-weight:600}
 /* gifts */
 .gift-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:center;margin-top:30px}.gift-wrap>*{min-width:0}
 @media(max-width:900px){.gift-wrap{grid-template-columns:minmax(0,1fr);gap:20px}.gbox{max-width:220px!important;margin-top:56px!important}}
@@ -416,6 +428,7 @@ footer{border-top:1.5px solid var(--ink);padding:32px 0 40px;color:var(--mute);f
       <a href="#program">Программа</a>
       <a href="#trainer">Тренажёр</a>
       <a href="#cases">Кейсы</a>
+      <a href="#vip">VIP</a>
       <a href="#about">Кто ведёт</a>
       <a href="#reg" class="btn or">Получить пропуск</a>
     </nav>
@@ -463,6 +476,7 @@ footer{border-top:1.5px solid var(--ink);padding:32px 0 40px;color:var(--mute);f
             <p>Ты в списке! Шпаргалка, библиотека и все уроки тренажёра уже открыты на этой странице. Ссылку на эфир опубликуем в канале интенсива, подпишись:</p>
             <a class="btn tg" target="_blank" rel="noopener" href="https://t.me/+3SXwY0KL4w1mNTAy">✅ Перейти в канал интенсива ✅</a>
             <button type="button" class="btn light open-cheat" style="margin-top:10px;width:100%">Открыть шпаргалку</button>
+            <a class="btn or" href="https://olgapuzanova.getcourse.ru/sales/shop/offer?id=8982777" target="_blank" rel="noopener" style="margin-top:10px;width:100%">⭐ Записи + VIP за 490 ₽</a>
           </div>
           <div class="stamp" aria-hidden="true">ТЫ<br>В СПИСКЕ</div>
         </form>
@@ -509,6 +523,28 @@ footer{border-top:1.5px solid var(--ink);padding:32px 0 40px;color:var(--mute);f
       </div>
     </div>
     <div class="prog-cta reveal"><a href="#reg" class="btn or">Забрать подарки →</a><button type="button" class="btn light open-cheat cheat-btn" style="display:none">Открыть шпаргалку</button></div>
+  </div>
+</section>
+
+<!-- VIP -->
+<section id="vip">
+  <div class="wrap vip-grid">
+    <div>
+      <span class="kicker reveal">vip-тариф</span>
+      <h2 class="reveal">Не успеешь на эфир? <em>Забери записи</em></h2>
+      <p class="lead reveal">Эфиры бесплатные, но смотреть их можно только вживую. С VIP-тарифом пересматриваешь когда удобно и получаешь бонусы, которых не будет в бесплатной части.</p>
+    </div>
+    <div class="vip-card reveal">
+      <div class="vip-top"><span class="vip-badge">VIP</span><span class="vip-price"><b>490 ₽</b> один раз</span></div>
+      <ul>
+        <li><b>📹</b><span>Записи всех 3 эфиров, доступ на 6 месяцев</span></li>
+        <li><b>⭐</b><span>VIP-день с Ольгой</span></li>
+        <li><b>🤖</b><span>Шаблоны готовых ИИ-агентов, бери и пользуйся</span></li>
+        <li><b>💼</b><span>Площадки, где искать работу и заказы с ИИ</span></li>
+      </ul>
+      <a class="btn or" href="https://olgapuzanova.getcourse.ru/sales/shop/offer?id=8982777" target="_blank" rel="noopener" style="width:100%">Забрать VIP за 490 ₽ →</a>
+      <p class="vip-note">После оплаты сразу попадёшь в закрытый VIP-канал</p>
+    </div>
   </div>
 </section>
 
@@ -624,6 +660,7 @@ footer{border-top:1.5px solid var(--ink);padding:32px 0 40px;color:var(--mute);f
       <details class="qa reveal"><summary>Что подготовить?</summary><p>Телефон или ноутбук и бесплатный ChatGPT, DeepSeek или GigaChat. Остальное покажу.</p></details>
       <details class="qa reveal"><summary>Нужен ли VPN?</summary><p>Для эфира нет. Покажу нейросети, которые работают в России. Пара сайтов в библиотеке открывается через VPN, они по желанию.</p></details>
       <details class="qa reveal"><summary>Во сколько эфиры?</summary><p>15, 16 и 17 декабря в 18:00 по Москве. Ссылку пришлём в Telegram и на почту.</p></details>
+      <details class="qa reveal"><summary>Будет ли запись?</summary><p>Записи входят в VIP-тариф за 490 ₽: доступ на 6 месяцев, плюс VIP-день с Ольгой, шаблоны ИИ-агентов и площадки для поиска работы. <a href="https://olgapuzanova.getcourse.ru/sales/shop/offer?id=8982777" target="_blank" rel="noopener">Забрать VIP</a></p></details>
       <details class="qa reveal"><summary>Подойдёт, если я не селлер?</summary><p>Да. Примеры будут для менеджеров, экспертов, креаторов, дизайнеров, руководителей и мам в декрете.</p></details>
     </div>
   </div>
@@ -653,6 +690,7 @@ footer{border-top:1.5px solid var(--ink);padding:32px 0 40px;color:var(--mute);f
             <p>Ты в списке! Шпаргалка, библиотека и все уроки тренажёра уже открыты на этой странице. Ссылку на эфир опубликуем в канале интенсива, подпишись:</p>
             <a class="btn tg" target="_blank" rel="noopener" href="https://t.me/+3SXwY0KL4w1mNTAy">✅ Перейти в канал интенсива ✅</a>
             <button type="button" class="btn light open-cheat" style="margin-top:10px;width:100%">Открыть шпаргалку</button>
+            <a class="btn or" href="https://olgapuzanova.getcourse.ru/sales/shop/offer?id=8982777" target="_blank" rel="noopener" style="margin-top:10px;width:100%">⭐ Записи + VIP за 490 ₽</a>
           </div>
           <div class="stamp" aria-hidden="true">ТЫ<br>В СПИСКЕ</div>
     </form></div>
@@ -950,7 +988,7 @@ FORMS.forEach(f=>{
   const data={name,phone,email:mail,ads_consent:q('.f-ads').checked?'да':'нет',ticket:$('.ticketNo').textContent,form:f.id||'final',source:location.search||'direct',_subject:'НЕЙРОКОДЫ: новая регистрация',_template:'table',_captcha:'false'};
   await sendLead(data);
   reg=true;LS.set('reg',true);renderCodes();stats();if(mode==='map')render();onScroll();
-  cheatBtn();showDone(name);toast('Готово! Переходим в канал интенсива…');setTimeout(()=>{location.href='https://t.me/+3SXwY0KL4w1mNTAy'},1500);
+  cheatBtn();showDone(name);toast('Готово! Переходим в канал интенсива…');setTimeout(()=>{location.href='https://t.me/+3SXwY0KL4w1mNTAy'},2500);
  };
 });
 })();
