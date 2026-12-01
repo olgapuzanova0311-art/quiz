@@ -367,7 +367,9 @@ header.scrolled{background:rgba(244,241,234,.86);backdrop-filter:blur(14px);-web
 .vip-card li{display:flex;gap:12px;font-weight:600;font-size:16px;align-items:flex-start}
 .vip-card li b{flex:none;width:34px;height:34px;border-radius:10px;background:#fff;border:1.5px solid var(--ink);display:grid;place-items:center}
 .vip-note{text-align:center;font-size:13px;margin-top:10px;font-weight:600}
-.tariffs{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:36px;max-width:960px}.tariffs>*{min-width:0}
+#vip .wrap{text-align:center}#vip .tar{text-align:left}
+.tariffs{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin:44px auto 0;max-width:960px}
+.tar.vip-card{overflow:visible}.tar.vip-card::after{display:none}.tariffs>*{min-width:0}
 @media(max-width:800px){.tariffs{grid-template-columns:minmax(0,1fr)}}
 .tar{background:#fff;border:1.5px solid var(--ink);border-radius:26px;padding:28px;box-shadow:6px 6px 0 var(--ink);display:flex;flex-direction:column;position:relative}
 .tar-h{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:18px;gap:10px}
