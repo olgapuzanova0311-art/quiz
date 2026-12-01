@@ -15,7 +15,7 @@
 :root{
   --paper:#F4F1EA;--paper2:#ECE7DC;--card:#FFFDF8;--ink:#141312;--mute:#6E6A62;--line:#DCD6C8;
   --orange:#FF5A1F;--lilac:#B9A6FF;--butter:#FFE07A;--pink:#FFB8D9;--mint:#BDF0D2;--sky:#A9D8FF;
-  --g:#58CC02;--gd:#46A302;--red:#FF4B4B;--redd:#D93A3A;--blue:#1CB0F6;--blued:#1899D6;--gold:#FFC800;--goldd:#E5A500;
+  --g:#2FBF71;--gd:#23955A;--red:#FF4B4B;--redd:#D93A3A;--blue:#3A8DFF;--blued:#2A6FD1;--gold:#FFB020;--goldd:#DB8F0A;
   --disp:'Dela Gothic One',system-ui,sans-serif;--serif:'Cormorant Garamond',Georgia,serif;--body:'Onest',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--hand:'Caveat',cursive;
 }
 *{box-sizing:border-box;margin:0;padding:0}
@@ -147,7 +147,7 @@ header.scrolled{background:rgba(244,241,234,.86);backdrop-filter:blur(14px);-web
 .duo-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:start;margin-top:40px}
 .duo-wrap>*{min-width:0}
 @media(max-width:960px){.duo-wrap{grid-template-columns:minmax(0,1fr)}}
-.duo{border:2px solid #E5E5E5;border-radius:24px;background:#fff;overflow:hidden;position:relative;min-height:600px;display:flex;flex-direction:column;font-family:var(--body)}
+.duo{border:2px solid #E5E5E5;border-radius:24px;background:#fff;overflow:clip;position:relative;min-height:600px;display:flex;flex-direction:column;font-family:var(--body)}
 .duo-top{display:flex;align-items:center;gap:14px;padding:18px 20px;border-bottom:2px solid #F0F0F0}
 .duo-x{background:none;border:0;font-size:24px;color:#AFAFAF;cursor:pointer;min-width:44px;min-height:44px}
 .pbar{flex:1;min-width:60px;height:16px;border-radius:999px;background:#E5E5E5;overflow:hidden}
@@ -215,7 +215,7 @@ header.scrolled{background:rgba(244,241,234,.86);backdrop-filter:blur(14px);-web
 .sheet.ok .dbtn{width:100%}
 .sheet.bad .dbtn{width:100%;background:var(--red);box-shadow:0 4px 0 var(--redd)}
 .res{text-align:center;display:flex;flex-direction:column;align-items:center;gap:12px;padding-top:10px}
-.res h3{font-size:30px;font-weight:900;color:#FFC800;text-shadow:0 2px 0 #E5A500}
+.res h3{font-size:30px;font-weight:900;color:#FFB020;text-shadow:0 2px 0 #DB8F0A}
 .res .boxes{display:flex;gap:12px;margin:8px 0}
 .res .bx{border:2px solid var(--c);border-radius:16px;overflow:hidden;min-width:104px}
 .res .bx b{display:block;background:var(--c);color:#fff;font-size:12px;padding:6px;text-transform:uppercase;letter-spacing:.06em}
@@ -231,7 +231,7 @@ header.scrolled{background:rgba(244,241,234,.86);backdrop-filter:blur(14px);-web
 .confetti{position:absolute;inset:0;pointer-events:none;overflow:hidden;z-index:6}
 .confetti i{position:absolute;top:-10px;width:9px;height:14px;border-radius:2px;animation:fall 1.8s ease-in forwards}
 @keyframes fall{to{transform:translateY(700px) rotate(720deg);opacity:0}}
-@media(max-width:600px){.duo-top{gap:8px;padding:14px 12px}.stat{font-size:14px;gap:3px}.duo-x{min-width:36px}.duo-body{padding:20px 16px}.sheet{position:fixed;z-index:70;box-shadow:0 -6px 20px rgba(0,0,0,.1)}.duo-foot{position:sticky;bottom:0}}
+@media(max-width:600px){.duo-top{gap:8px;padding:14px 12px}.stat{font-size:14px;gap:3px}.duo-x{min-width:36px}.duo-body{padding:20px 16px}.sheet{position:fixed;z-index:70;padding-bottom:calc(18px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(0,0,0,.1)}.duo-foot{position:sticky;bottom:0}.node .lbl{white-space:normal;max-width:120px;left:84px}.node.flip .lbl{right:84px}}
 .duo-side h3{font-family:var(--serif);font-style:italic;font-size:34px;line-height:1.05;margin:4px 0 14px}
 .duo-side ul{list-style:none;display:grid;gap:12px;margin:20px 0}
 .duo-side li{display:flex;gap:12px;align-items:flex-start;font-weight:500}
@@ -401,7 +401,7 @@ footer{border-top:1.5px solid var(--ink);padding:36px 0 110px;color:var(--mute);
           <div class="row ri"><span>Библиотека нейрокодов</span><span>0 ₽</span></div>
           <div class="row mrow"><span>3 эфира + коды + тренажёр</span><span>0 ₽</span></div>
           <div class="dash"></div>
-          <div class="row tot"><span>ИТОГО</span><span><s>12 000 ₽</s>0 ₽</span></div>
+          <div class="row tot"><span>ИТОГО</span><span>0 ₽</span></div>
           <div class="dash"></div>
           <div id="fields">
             <div class="fld"><label for="fName">Имя</label><input id="fName" type="text" name="name" autocomplete="given-name" placeholder="Ольга" required></div>
@@ -434,10 +434,10 @@ footer{border-top:1.5px solid var(--ink);padding:36px 0 110px;color:var(--mute);
     <h2 class="reveal">3 вечера. <em>3 уровня</em> прокачки</h2>
     <div class="folders">
       <article class="fold reveal" style="--c:var(--butter)"><div class="paper-peek"></div><div class="tab">ВТ · ДЕНЬ 1</div><div class="body"><div class="num">15<small>.12</small></div><h3>Коды, которые заставляют ИИ слушаться</h3><ul><li>Формула нейрокода из 5 частей</li><li>Как сделать, чтобы ИИ сначала задавал вопросы</li><li>Прокачаем ваши запросы прямо в эфире</li><li>Примеры для менеджеров, экспертов, селлеров</li></ul></div></article>
-      <article class="fold reveal" style="--c:var(--lilac)"><div class="paper-peek"></div><div class="tab">СР · ДЕНЬ 2</div><div class="body"><div class="num">16<small>.12</small></div><h3>Ролик и мультик в формате, который смотрят миллионы</h3><ul><li>Мультик для ребёнка или блога за вечер</li><li>Ролик для соцсетей и карточки товара</li><li>Фото без «пластика» и шести пальцев</li><li>Нейросети, которые работают в России</li></ul></div></article>
+      <article class="fold reveal" style="--c:var(--lilac)"><div class="paper-peek"></div><div class="tab">СР · ДЕНЬ 2</div><div class="body"><div class="num">16<small>.12</small></div><h3>Ролик и мультик, которые хочется досмотреть</h3><ul><li>Мультик для ребёнка или блога за вечер</li><li>Ролик для соцсетей и карточки товара</li><li>Фото без «пластика» и шести пальцев</li><li>Нейросети, которые работают в России</li></ul></div></article>
       <article class="fold reveal" style="--c:var(--mint)"><div class="paper-peek"></div><div class="tab">ЧТ · ДЕНЬ 3</div><div class="body"><div class="num">17<small>.12</small></div><h3>Делай за час то, на что у коллег уходит день</h3><ul><li>Таблицы, отчёты и аналитика за минуты</li><li>Простые программы и сайты без программиста</li><li>Как ИИ-навык превращается в доход и рост</li><li>Подарки и спецусловия для участников эфира</li></ul></div></article>
     </div>
-    <div class="prog-cta reveal"><a href="#reg" class="btn or">Получить пропуск бесплатно →</a><span>места в эфирной комнате ограничены</span></div>
+    <div class="prog-cta reveal"><a href="#reg" class="btn or">Получить пропуск бесплатно →</a><span>15, 16 и 17 декабря в 18:00</span></div>
   </div>
 </section>
 
@@ -479,7 +479,7 @@ footer{border-top:1.5px solid var(--ink);padding:36px 0 110px;color:var(--mute);
   <div class="wrap">
     <span class="kicker reveal">потяни сканер</span>
     <h2 class="reveal">Тот же ИИ. <em>Другой запрос</em></h2>
-    <p class="lead reveal">Слева то, что пишут 9 из 10 человек. Справа нейрокод. Двигай оранжевую линию и смотри, как меняется ответ.</p>
+    <p class="lead reveal">Слева то, как пишет большинство. Справа нейрокод. Двигай оранжевую линию и смотри, как меняется ответ.</p>
     <div class="cmp reveal" id="cmp" style="--x:50%">
       <div class="layer a">
         <div class="lab">ОБЫЧНЫЙ ЗАПРОС</div>
@@ -545,7 +545,7 @@ footer{border-top:1.5px solid var(--ink);padding:36px 0 110px;color:var(--mute);
     <div class="gifts">
       <div class="gift reveal"><div class="ic">🔓</div><h3>«Полная библиотека нейрокодов»</h3><p>Все 12 кодов открываются сразу. Копируй и пользуйся с сегодняшнего дня.</p></div>
       <div class="gift reveal"><div class="ic">🎯</div><h3>«Все уроки тренажёра»</h3><p>Уроки 3 и 4 с финальным боссом и бесконечные сердечки.</p></div>
-      <div class="gift reveal"><div class="ic">🎬</div><h3>«Промпт для ИИ-мультика»</h3><p>Формат, на котором каналы собирают миллионы просмотров. Пришлём в Telegram.</p></div>
+      <div class="gift reveal"><div class="ic">🎬</div><h3>«Промпт для ИИ-мультика»</h3><p>Формат ИИ-мультиков, который сейчас в трендах. Пришлём в Telegram.</p></div>
     </div>
   </div>
 </section>
@@ -688,10 +688,10 @@ function render(){sheet.className='sheet';if(mode==='map')return tab==='lessons'
 function tabsHtml(){return `<div class="tabs"><button data-t="lessons" class="${tab==='lessons'?'on':''}">Уроки</button><button data-t="free" class="${tab==='free'?'on':''}">Проверь запрос</button></div>`}
 function bindTabs(){$$('.tabs button').forEach(b=>b.onclick=()=>{tab=b.dataset.t;render()})}
 function renderMap(){setBar(S.done.length/LESSONS.length*100);$('#duoX').style.visibility='hidden';
- const cur=LESSONS.findIndex((l,i)=>!S.done.includes(i));const offs=[0,-70,40,-40];
+ const cur=LESSONS.findIndex((l,i)=>!S.done.includes(i));const offs=innerWidth<600?[0,-40,30,-30]:[0,-70,40,-40];
  body.innerHTML=tabsHtml()+`<div class="unit"><b>Раздел 1</b><span>Говори с ИИ на его языке</span></div><div class="path">${LESSONS.map((l,i)=>{const locked=l.lock&&!reg;const cls=S.done.includes(i)?'done':locked?'lock':'';const flip=offs[i]>0;return `<button class="node ${cls} ${flip?'flip':''}" data-i="${i}" style="transform:translateX(${offs[i]}px)" aria-label="Урок ${i+1}: ${l.t}">${i===cur&&!locked?'<span class="start-bub">СТАРТ</span>':''}${locked?'🔒':S.done.includes(i)?'⭐':l.ic}<span class="lbl">${l.t}<small>${locked?'после регистрации':l.sub}</small></span></button>`}).join('')}</div><div class="say" style="margin-top:8px">${MASCOT()}<div class="bubble">${S.done.length===LESSONS.length?'Ты прошёл всё! Возвращайся завтра за кодом дня 🔥':cur>=2&&!reg?'Уроки 3 и 4 ждут тебя после регистрации 🔓':'Жми на урок и поехали!'}</div></div>`;
  bindTabs();foot.innerHTML=`<button class="dbtn w" id="goNext">${S.done.length===LESSONS.length?'Пройти урок ещё раз':'Начать урок'}</button>`;
- $('#goNext').onclick=()=>{const i=cur<0?0:cur;if(LESSONS[i].lock&&!reg){location.hash='';$('#reg').scrollIntoView({behavior:'smooth'});toast('Получи пропуск, чтобы открыть урок');return}start(i)};
+ $('#goNext').onclick=()=>{const i=cur<0?0:cur;if(LESSONS[i].lock&&!reg){$('#reg').scrollIntoView({behavior:'smooth'});toast('Получи пропуск, чтобы открыть урок');return}start(i)};
  $$('.node').forEach(n=>n.onclick=()=>{const i=+n.dataset.i;if(LESSONS[i].lock&&!reg){$('#reg').scrollIntoView({behavior:'smooth'});toast('Урок откроется после регистрации');return}start(i)})}
 function start(i){if(!reg&&S.hearts<=0)return noHearts();L={i,queue:LESSONS[i].ex.map((_,k)=>k),pos:0,total:LESSONS[i].ex.length,right:0,mist:0,sel:null};mode='lesson';$('#duoX').style.visibility='visible';step()}
 function step(){sheet.className='sheet';const ex=LESSONS[L.i].ex[L.queue[L.pos]];L.sel=ex.type==='multi'?[]:ex.type==='bank'?[]:null;setBar(L.right/L.total*100);
@@ -707,37 +707,37 @@ function step(){sheet.className='sheet';const ex=LESSONS[L.i].ex[L.queue[L.pos]]
  if(ex.type==='multi')$$('.tile').forEach(b=>b.onclick=()=>{b.classList.toggle('sel');const k=+b.dataset.k;L.sel=L.sel.includes(k)?L.sel.filter(x=>x!==k):[...L.sel,k];chk.disabled=!L.sel.length});
  if(ex.type==='bank')$$('#pool .tile').forEach(b=>b.onclick=()=>{const k=+b.dataset.k;if(L.sel.includes(k))return;L.sel.push(k);b.classList.add('ghost');const t=document.createElement('button');t.className='tile';t.textContent=ex.tiles[k];t.onclick=()=>{L.sel=L.sel.filter(x=>x!==k);t.remove();b.classList.remove('ghost');chk.disabled=!L.sel.length};$('#ans').appendChild(t);chk.disabled=false});
  if(ex.type==='free')$('#freeTa').oninput=e=>chk.disabled=e.target.value.trim().length<10;
- chk.onclick=()=>check(ex);$('#skip').onclick=()=>result(false,ex,'Ничего, вернёмся к этому заданию в конце урока.')}
+ chk.onclick=()=>check(ex);$('#skip').onclick=()=>result(false,ex,'Ничего, вернёмся к этому заданию в конце урока.',true)}
 function check(ex){let ok=false,extra='';
  if(ex.type==='choose'){ok=L.sel===ex.a;$$('.opt').forEach(b=>{const k=+b.dataset.k;if(k===ex.a)b.classList.add('ok');else if(k===L.sel)b.classList.add('bad')})}
  if(ex.type==='multi'){const picked=L.sel.map(k=>ex.tiles[k]).sort().join('|');ok=picked===[...ex.a].sort().join('|')}
  if(ex.type==='bank'){const picked=L.sel.map(k=>ex.tiles[k]);ok=ex.ordered?picked.join(' ')===ex.a.join(' '):picked.sort().join('|')===[...ex.a].sort().join('|')}
  if(ex.type==='free'){const {score}=analyze($('#freeTa').value);ok=score>=57;extra=`Твой результат: ${score} из 100. `}
  result(ok,ex,extra+ex.why)}
-function result(ok,ex,msg){if(ok){L.right++;S.xp+=10}else{L.mist++;L.queue.push(L.queue[L.pos]);if(!reg){S.hearts=Math.max(0,S.hearts-1)}}save();setBar(L.right/L.total*100);
+function result(ok,ex,msg,skip){body.style.pointerEvents='none';if(ok){L.right++;S.xp+=10}else{L.mist++;L.queue.push(L.queue[L.pos]);if(!reg&&!skip){S.hearts=Math.max(0,S.hearts-1)}}save();setBar(L.right/L.total*100);
  const praise=['Отлично!','Супер!','Так держать!','В точку!','Вау, красиво!'];
  sheet.className='sheet '+(ok?'ok':'bad')+' on';sheet.innerHTML=`<h4>${ok?'✅ '+praise[Math.random()*praise.length|0]+' +10 XP':'❌ Почти!'}</h4><p>${ok?msg:(ex.type==='choose'?'Правильный ответ: '+ex.opts[ex.a]+'. ':ex.a&&ex.type!=='free'?'Правильно: '+ex.a.join(', ')+'. ':'')+msg}</p><button class="dbtn" id="cont">Продолжить</button>`;
- foot.innerHTML='';$('#cont').focus();$('#cont').onclick=()=>{L.pos++;if(!reg&&S.hearts<=0)return noHearts();if(L.pos>=L.queue.length)return finish();step()}}
+ foot.innerHTML='';$('#cont').focus({preventScroll:true});$('#cont').onclick=()=>{sheet.className='sheet';body.style.pointerEvents='';L.pos++;if(!reg&&S.hearts<=0)return noHearts();if(L.pos>=L.queue.length)return finish();step()}}
 function finish(){sheet.className='sheet';const first=!S.done.includes(L.i);if(first)S.done.push(L.i);
  const y=new Date(Date.now()+3*36e5-DAY).toISOString().slice(0,10);if(S.last!==today()){S.streak=S.last===y?S.streak+1:1;S.last=today()}save();setBar(100);
  const acc=Math.round(L.total/(L.total+L.mist)*100);
- body.innerHTML=`<div class="res">${MASCOT()}<h3>Урок пройден!</h3><div class="boxes"><div class="bx" style="--c:#FFC800"><b>Опыт</b><span>⚡ ${L.right*10}</span></div><div class="bx" style="--c:#58CC02"><b>Точность</b><span>🎯 ${acc}%</span></div><div class="bx" style="--c:#FF9600"><b>Серия</b><span>🔥 ${S.streak}</span></div></div>${L.i===1&&!reg?'<p style="font-weight:600;color:#777">Уроки 3 и 4 откроются, как только получишь пропуск на интенсив 👆</p>':''}</div>`;
+ body.innerHTML=`<div class="res">${MASCOT()}<h3>Урок пройден!</h3><div class="boxes"><div class="bx" style="--c:#FFB020"><b>Опыт</b><span>⚡ ${L.right*10}</span></div><div class="bx" style="--c:#2FBF71"><b>Точность</b><span>🎯 ${acc}%</span></div><div class="bx" style="--c:#FF9600"><b>Серия</b><span>🔥 ${S.streak}</span></div></div>${L.i===1&&!reg?'<p style="font-weight:600;color:#777">Уроки 3 и 4 откроются, как только получишь пропуск на интенсив 👆</p>':''}</div>`;
  foot.innerHTML=L.i===1&&!reg?`<button class="dbtn blue w" id="toReg">Получить пропуск</button>`:`<button class="dbtn w" id="toMap">Продолжить</button>`;
  confetti();const b=$('#toMap')||$('#toReg');b.onclick=()=>{if(b.id==='toReg')$('#reg').scrollIntoView({behavior:'smooth'});mode='map';render()}}
-function noHearts(){mode='lesson';setBar(0);body.innerHTML=`<div class="res">${MASCOT('sad')}<h3 style="color:var(--red);text-shadow:0 2px 0 var(--redd)">Сердечки закончились</h3><p style="font-weight:600;color:#777">Они восстановятся завтра. Или получи пропуск на интенсив, и сердечки станут бесконечными.</p></div>`;foot.innerHTML=`<button class="dbtn ghost" id="toMap2">Назад</button><button class="dbtn blue" id="toReg2">Получить пропуск</button>`;$('#toMap2').onclick=()=>{mode='map';render()};$('#toReg2').onclick=()=>$('#reg').scrollIntoView({behavior:'smooth'})}
-function confetti(){const c=$('#confetti');const cols=['#58CC02','#FFC800','#1CB0F6','#FF5A1F','#B9A6FF','#FF4B4B'];c.innerHTML=Array.from({length:70},()=>`<i style="left:${Math.random()*100}%;background:${cols[Math.random()*cols.length|0]};animation-delay:${Math.random()*.5}s;animation-duration:${1.3+Math.random()}s"></i>`).join('');setTimeout(()=>c.innerHTML='',2600)}
+function noHearts(){sheet.className='sheet';mode='lesson';setBar(0);body.innerHTML=`<div class="res">${MASCOT('sad')}<h3 style="color:var(--red);text-shadow:0 2px 0 var(--redd)">Сердечки закончились</h3><p style="font-weight:600;color:#777">Они восстановятся завтра. Или получи пропуск на интенсив, и сердечки станут бесконечными.</p></div>`;foot.innerHTML=`<button class="dbtn ghost" id="toMap2">Назад</button><button class="dbtn blue" id="toReg2">Получить пропуск</button>`;$('#toMap2').onclick=()=>{mode='map';render()};$('#toReg2').onclick=()=>$('#reg').scrollIntoView({behavior:'smooth'})}
+function confetti(){const c=$('#confetti');const cols=['#2FBF71','#FFB020','#3A8DFF','#FF5A1F','#B9A6FF','#FF4B4B'];c.innerHTML=Array.from({length:70},()=>`<i style="left:${Math.random()*100}%;background:${cols[Math.random()*cols.length|0]};animation-delay:${Math.random()*.5}s;animation-duration:${1.3+Math.random()}s"></i>`).join('');setTimeout(()=>c.innerHTML='',2600)}
 function renderFree(){setBar(0);$('#duoX').style.visibility='hidden';const EX=['напиши пост про скидки','сделай презентацию про мой бизнес','отчёт для руководителя за неделю','сценарий рилс для салона красоты'];
  body.innerHTML=tabsHtml()+`<div class="say">${MASCOT()}<div class="bubble">Вставь запрос, как пишешь обычно. Я оценю его и прокачаю до нейрокода</div></div><textarea id="fp" placeholder="Например: напиши пост для инстаграма про мой салон"></textarea><div class="exrow">${EX.map(e=>`<button type="button">${e}</button>`).join('')}</div><div id="fout"></div>`;
  bindTabs();$$('.exrow button').forEach(b=>b.onclick=()=>{$('#fp').value=b.textContent;$('#fchk').disabled=false});
  foot.innerHTML=`<button class="dbtn w" id="fchk" disabled>Проверить запрос</button>`;$('#fp').oninput=e=>$('#fchk').disabled=e.target.value.trim().length<4;
- $('#fchk').onclick=()=>{const p=$('#fp').value;const {res,score}=analyze(p);const up=upgrade(p,res);const col=score>=80?'#58CC02':score>=50?'#1CB0F6':'#FF4B4B';const r=46,c=2*Math.PI*r;
-  const lvl=score>=80?'Нейрохакер 🧠 Ты уже говоришь с ИИ на его языке':score>=50?'Продвинутый ⚡ База есть, добавь то, что подсвечено':'Так пишут 9 из 10 😅 Смотри, как это чинится';
+ $('#fchk').onclick=()=>{const p=$('#fp').value;const {res,score}=analyze(p);const up=upgrade(p,res);const col=score>=80?'#2FBF71':score>=50?'#3A8DFF':'#FF4B4B';const r=46,c=2*Math.PI*r;
+  const lvl=score>=80?'Нейрохакер 🧠 Ты уже говоришь с ИИ на его языке':score>=50?'Продвинутый ⚡ База есть, добавь то, что подсвечено':'Так пишет большинство 😅 Смотри, как это чинится';
   $('#fout').innerHTML=`<div style="display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin-top:16px"><div class="ring"><svg width="110" height="110"><circle cx="55" cy="55" r="${r}" stroke="#E5E5E5" stroke-width="12" fill="none"/><circle id="rc" cx="55" cy="55" r="${r}" stroke="${col}" stroke-width="12" fill="none" stroke-linecap="round" stroke-dasharray="${c}" stroke-dashoffset="${c}" style="transition:stroke-dashoffset 1s"/></svg><b style="color:${col}">${score}</b></div><div style="font-weight:800;font-size:17px;flex:1;min-width:160px">${lvl}</div></div><div class="checks">${res.map(x=>`<div class="ck ${x.ok?'ok':''}"><i>${x.ok?'✓':'✗'}</i><span><b>${x.k}</b>${x.ok?'':' · '+x.tip}</span></div>`).join('')}</div><div class="upg">${up.replace(/</g,'&lt;')}</div>`;
   requestAnimationFrame(()=>$('#rc').style.strokeDashoffset=c*(1-score/100));
-  if(score>=80)confetti();S.xp+=5;save();
+  if(score>=80)confetti();const seenP=LS.get('fps',[]);if(!seenP.includes(p)){seenP.push(p);LS.set('fps',seenP.slice(-50));S.xp+=5;save()}
   foot.innerHTML=`<button class="dbtn ghost" id="fagain">Ещё раз</button><button class="dbtn" id="fcopy">Скопировать нейрокод</button>`;$('#fcopy').onclick=()=>copy(up);$('#fagain').onclick=renderFree};
 }
-$('#duoX').onclick=()=>{mode='map';render()};
+$('#duoX').onclick=()=>{if(mode==='lesson'&&L&&L.pos<L.queue.length&&!confirm('Выйти из урока? Прогресс урока не сохранится'))return;body.style.pointerEvents='';mode='map';render()};
 stats();render();
 
 /* ===== COMPARE SCANNER ===== */
@@ -819,6 +819,7 @@ async function sendLead(data){try{const r=await fetch(ENDPOINT,{method:'POST',he
 const pend=LS.get('pending',null);if(pend)sendLead(pend);
 function showDone(){$('#fields').style.display='none';$('#done').classList.add('on');$('#stamp').classList.add('on')}
 if(reg)showDone();
+$('#send').disabled=true;$('#send').style.opacity=.5;$('#fAgree').onchange=e=>{$('#send').disabled=!e.target.checked;$('#send').style.opacity=e.target.checked?1:.5};
 $('#fPhone').addEventListener('input',e=>{let v=e.target.value;if(/^\+(?!7)/.test(v))return;let d=v.replace(/\D/g,'');if(d.startsWith('8'))d='7'+d.slice(1);if(d&&!d.startsWith('7'))d='7'+d;d=d.slice(0,11);let o='+7';if(d.length>1)o+=' '+d.slice(1,4);if(d.length>4)o+=' '+d.slice(4,7);if(d.length>7)o+='-'+d.slice(7,9);if(d.length>9)o+='-'+d.slice(9,11);e.target.value=d?o:''});
 $('#form').onsubmit=async e=>{e.preventDefault();const err=$('#err');err.textContent='';
  const name=$('#fName').value.trim(),phone=$('#fPhone').value.trim(),mail=$('#fMail').value.trim();
