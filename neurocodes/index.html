@@ -380,6 +380,8 @@ header.scrolled{background:rgba(244,241,234,.86);backdrop-filter:blur(14px);-web
 .tar li.n{color:#AAA39A;text-decoration:line-through}
 .tar li.n::before{content:"✕";background:#F1EEE7;color:#AAA39A;border:1.5px solid #DDD7CB}
 .tar-hit{position:absolute;top:-14px;right:22px;background:var(--ink);color:var(--butter);font:700 11px var(--tag);letter-spacing:.08em;padding:7px 12px;border-radius:999px;text-transform:uppercase;z-index:2}
+.vip-day{margin-top:26px;display:flex;gap:18px;align-items:center;background:linear-gradient(120deg,#FFF4CC,#FFE07A);border:1.5px solid var(--ink);border-radius:22px;padding:20px 22px;box-shadow:6px 6px 0 var(--ink)}.vip-day b{font:700 13px var(--tag);letter-spacing:.04em}.vip-day p{font-weight:600;margin-top:4px}.vip-day>div{flex:1;min-width:0}
+@media(max-width:700px){.vip-day{flex-direction:column;align-items:flex-start}}
 /* gifts */
 .gift-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:40px;align-items:center;margin-top:30px}.gift-wrap>*{min-width:0}
 @media(max-width:900px){.gift-wrap{grid-template-columns:minmax(0,1fr);gap:20px}.gbox{max-width:220px!important;margin-top:56px!important}}
@@ -520,6 +522,7 @@ footer{border-top:1.5px solid var(--ink);padding:32px 0 40px;color:var(--mute);f
       <article class="fold reveal" style="--c:var(--lilac)"><div class="paper-peek"></div><div class="tab">СР · ДЕНЬ 2</div><div class="body"><div class="num">16<small>.12</small></div><h3>Ролики, мультики и фото без камеры и дизайнера</h3><ul><li>Мультик для ребёнка или блога за вечер</li><li>Ролик для соцсетей и карточки товара</li><li>Живые фото без «пластика» и шести пальцев</li></ul><div class="res-day"><b>🎁 Унесёшь</b><p>Свой первый ролик и пошаговую инструкцию для мультика</p><b class="earn">💰 На этом зарабатывают</b><p>Фотосессии и ролики для брендов, от 10 000 ₽ за заказ</p></div></div></article>
       <article class="fold reveal" style="--c:var(--mint)"><div class="paper-peek"></div><div class="tab">ЧТ · ДЕНЬ 3</div><div class="body"><div class="num">17<small>.12</small></div><h3>Отдаём ИИ рутину и освобождаем часы</h3><ul><li>Таблицы и отчёты за минуты</li><li>Простые сайты и боты без программиста</li><li>Как превратить это в доход или повышение</li></ul><div class="res-day"><b>🎁 Унесёшь</b><p>Список задач, которые можно отдать ИИ уже завтра</p><b class="earn">💰 На этом зарабатывают</b><p>Автоматизация для бизнеса, от 40 000 ₽ за проект</p></div></div></article>
     </div>
+    <div class="vip-day reveal"><span class="vip-badge">VIP</span><div><b>18.12 · ДЕНЬ 4 · VIP-день с Ольгой</b><p>Четвёртый вечер только для VIP: отвечаю на ваши вопросы, показываю шаблоны ИИ-агентов и где искать работу и заказы с ИИ</p></div><a href="#vip" class="btn or" style="min-height:48px">VIP за 490 ₽</a></div>
     <div class="prog-cta reveal"><a href="#reg" class="btn or">Забронировать место бесплатно →</a></div>
   </div>
 </section>
@@ -562,7 +565,7 @@ footer{border-top:1.5px solid var(--ink);padding:32px 0 40px;color:var(--mute);f
           <li class="y">Шпаргалка: 12 готовых запросов</li>
           <li class="y">Библиотека ИИ-фишек и тренажёр</li>
           <li class="n">Записи эфиров</li>
-          <li class="n">VIP-день с Ольгой</li>
+          <li class="n">VIP-день с Ольгой 18 декабря</li>
           <li class="n">Шаблоны готовых ИИ-агентов</li>
           <li class="n">Площадки для поиска работы с ИИ</li>
         </ul>
@@ -576,7 +579,7 @@ footer{border-top:1.5px solid var(--ink);padding:32px 0 40px;color:var(--mute);f
           <li class="y">Шпаргалка: 12 готовых запросов</li>
           <li class="y">Библиотека ИИ-фишек и тренажёр</li>
           <li class="y"><b>Записи всех эфиров на 6 месяцев</b></li>
-          <li class="y"><b>VIP-день с Ольгой</b></li>
+          <li class="y"><b>VIP-день с Ольгой 18 декабря</b></li>
           <li class="y"><b>Шаблоны готовых ИИ-агентов</b></li>
           <li class="y"><b>Площадки для поиска работы с ИИ</b></li>
         </ul>
@@ -699,7 +702,7 @@ footer{border-top:1.5px solid var(--ink);padding:32px 0 40px;color:var(--mute);f
       <details class="qa reveal"><summary>Что подготовить?</summary><p>Телефон или ноутбук и бесплатный ChatGPT, DeepSeek или GigaChat. Остальное покажу.</p></details>
       <details class="qa reveal"><summary>Нужен ли VPN?</summary><p>Для эфира нет. Покажу нейросети, которые работают в России. Пара сайтов в библиотеке открывается через VPN, они по желанию.</p></details>
       <details class="qa reveal"><summary>Во сколько эфиры?</summary><p>15, 16 и 17 декабря в 18:00 по Москве. Ссылку пришлём в Telegram и на почту.</p></details>
-      <details class="qa reveal"><summary>Будет ли запись?</summary><p>Записи входят в VIP-тариф за 490 ₽: доступ на 6 месяцев, плюс VIP-день с Ольгой, шаблоны ИИ-агентов и площадки для поиска работы. <a href="https://olgapuzanova.getcourse.ru/sales/shop/offer?id=8982777" target="_blank" rel="noopener">Забрать VIP</a></p></details>
+      <details class="qa reveal"><summary>Будет ли запись?</summary><p>Записи входят в VIP-тариф за 490 ₽: доступ на 6 месяцев, плюс четвёртый VIP-день с Ольгой 18 декабря в 18:00, шаблоны ИИ-агентов и площадки для поиска работы. <a href="https://olgapuzanova.getcourse.ru/sales/shop/offer?id=8982777" target="_blank" rel="noopener">Забрать VIP</a></p></details>
       <details class="qa reveal"><summary>Подойдёт, если я не селлер?</summary><p>Да. Примеры будут для менеджеров, экспертов, креаторов, дизайнеров, руководителей и мам в декрете.</p></details>
     </div>
   </div>
