@@ -10,13 +10,13 @@
 <meta name="theme-color" content="#F4F1EA">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Onest:wght@400;500;600;700;800;900&family=Cormorant+Garamond:ital,wght@1,500;1,600;1,700&family=JetBrains+Mono:wght@400;500;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Onest:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Caveat:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   --paper:#F4F1EA;--paper2:#ECE7DC;--card:#FFFDF8;--ink:#141312;--mute:#6E6A62;--line:#DCD6C8;
   --orange:#FF5A1F;--lilac:#B9A6FF;--butter:#FFE07A;--pink:#FFB8D9;--mint:#BDF0D2;--sky:#A9D8FF;
   --g:#2FBF71;--gd:#23955A;--red:#FF4B4B;--redd:#D93A3A;--blue:#3A8DFF;--blued:#2A6FD1;--gold:#FFB020;--goldd:#DB8F0A;
-  --disp:'Dela Gothic One',system-ui,sans-serif;--serif:'Cormorant Garamond',Georgia,serif;--body:'Onest',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--hand:'Caveat',cursive;
+  --disp:'Dela Gothic One',system-ui,sans-serif;--body:'Onest',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;--hand:'Caveat',cursive;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%;overflow-x:clip}
@@ -30,7 +30,7 @@ main,header,footer{position:relative;z-index:1}
 section{padding:96px 0}
 .kicker{font:500 13px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
 h2{font-family:var(--disp);font-weight:400;font-size:clamp(34px,5.4vw,68px);line-height:.98;letter-spacing:-.01em;margin:14px 0 18px;text-transform:uppercase}
-h2 em,.it{font-family:var(--serif);font-style:italic;font-weight:600;text-transform:none;letter-spacing:0}
+h2 em,.it{font-style:normal;color:var(--orange)}
 .lead{font-size:clamp(17px,1.5vw,19px);color:var(--mute);max-width:620px}
 .hand{font-family:var(--hand);font-weight:700}
 .reveal{opacity:0;transform:translateY(30px);transition:opacity .8s cubic-bezier(.2,.7,.2,1),transform .8s cubic-bezier(.2,.7,.2,1)}
@@ -53,19 +53,19 @@ header.scrolled{background:rgba(244,241,234,.86);backdrop-filter:blur(14px);-web
 .nav .btn{min-height:44px;padding:0 18px;font-size:14px;box-shadow:0 3px 0 #000}
 @media(max-width:900px){.nav nav a:not(.btn){display:none}}
 /* HERO */
-.hero{padding:30px 0 70px}
+.hero{padding:18px 0 56px}
 .hero-grid{display:grid;grid-template-columns:1.1fr .9fr;grid-template-areas:"intro form" "meta form";grid-template-rows:auto 1fr;column-gap:48px;align-items:start}
 .h-intro{grid-area:intro}.h-meta{grid-area:meta}.printer{grid-area:form}
 .hero-grid>*{min-width:0}
 .stk{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#fff;border:1.5px solid var(--ink);font-weight:700;font-size:14px;box-shadow:3px 3px 0 var(--ink)}
 .stk .dot{width:8px;height:8px;border-radius:50%;background:var(--g);animation:pulse 1.4s infinite}
 @keyframes pulse{50%{opacity:.3}}
-.h1{font-family:var(--disp);font-weight:400;text-transform:uppercase;line-height:.86;font-size:clamp(64px,11.5vw,168px);letter-spacing:-.02em;margin:26px 0 8px;position:relative}
+.h1{font-family:var(--disp);font-weight:400;text-transform:uppercase;line-height:.86;font-size:clamp(60px,8.6vw,132px);letter-spacing:-.02em;margin:20px 0 14px;position:relative}
 .h1>span{display:block;white-space:nowrap}
 .h1 .l2{color:var(--orange);-webkit-text-stroke:0}
 .h1 .ch{display:inline-block;transform:translateY(110%);opacity:0;animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes up{to{transform:none;opacity:1}}
-.sub{font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(26px,3vw,40px);line-height:1.1;max-width:620px}
+.sub{font-weight:700;font-size:clamp(20px,2.1vw,28px);line-height:1.25;letter-spacing:-.01em;max-width:620px}
 .sub mark{background:linear-gradient(transparent 58%,var(--butter) 0);color:inherit;padding:0 4px}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin:26px 0}
 .chip-d{padding:12px 16px;border-radius:14px;background:#fff;border:1.5px solid var(--line);font-weight:700;font-size:15px}
@@ -86,29 +86,31 @@ header.scrolled{background:rgba(244,241,234,.86);backdrop-filter:blur(14px);-web
 .slot{height:22px;border-radius:12px;background:linear-gradient(#2A2826,#141312);position:relative;z-index:3;box-shadow:0 8px 20px rgba(0,0,0,.25)}
 .slot::after{content:"";position:absolute;left:24px;right:24px;top:9px;height:4px;border-radius:4px;background:#000}
 .paper-out{overflow:hidden;margin:-10px 18px 0;padding-bottom:30px;filter:drop-shadow(0 18px 24px rgba(0,0,0,.12))}
-.rc{background:var(--card);padding:30px 26px 40px;font-family:var(--mono);font-size:14px;position:relative;transform:translateY(-102%);animation:print 1.7s .35s cubic-bezier(.3,.7,.3,1) forwards;
+.rc{background:var(--card);padding:22px 24px 34px;font-family:var(--mono);font-size:14px;position:relative;transform:translateY(-102%);animation:print 1.7s .35s cubic-bezier(.3,.7,.3,1) forwards;
  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/18px 100%;padding-bottom:46px}
 @keyframes print{to{transform:none}}
 .rc .c{text-align:center}
 .rc .t{font-weight:700;font-size:16px;letter-spacing:.14em}
-.rc .dash{border-top:2px dashed #CFC8B8;margin:14px 0}
+.rc .dash{border-top:2px dashed #CFC8B8;margin:10px 0}
 .rc .row{display:flex;justify-content:space-between;gap:14px;padding:4px 0}
 .rc .row span:first-child{color:#3A3733}.rc .row span:last-child{white-space:nowrap}
 .rc .agree{text-transform:none;letter-spacing:0;font-size:12.5px;color:var(--mute)}
-.rc .mrow{display:none}
-@media(max-width:600px){.rc .row.ri{display:none}.rc .mrow{display:flex}}
+.rc .row.ri{display:none}
 .rc .tot{font-weight:700;font-size:18px}
 .rc .tot s{color:var(--mute);font-weight:400;font-size:14px;margin-right:8px}
-.rc .fld{display:grid;gap:4px;margin:12px 0 0}
-.rc label{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute)}
-.rc input[type=text],.rc input[type=tel],.rc input[type=email]{width:100%;font:500 17px var(--body);color:var(--ink);background:transparent;border:0;border-bottom:2px solid var(--ink);padding:8px 2px;outline:none;border-radius:0}
-.rc input:focus{border-color:var(--orange);background:rgba(255,90,31,.05)}
+.rc .fld{display:grid;gap:5px;margin:10px 0 0}
+.rc label{font:800 13px var(--body);color:var(--ink)}
+.rc input[type=text],.rc input[type=tel],.rc input[type=email]{width:100%;font:600 17px var(--body);color:var(--ink);background:#FFF4CC;border:2px solid var(--ink);border-radius:12px;padding:12px 14px;outline:none;box-shadow:3px 3px 0 var(--ink);transition:box-shadow .15s,transform .15s}
+.rc input::placeholder{color:#A39C8C;font-weight:500}
+.rc input:focus{border-color:var(--orange);background:#fff;box-shadow:3px 3px 0 var(--orange);transform:translate(-1px,-1px)}
+.fill-hint{display:flex;align-items:center;gap:8px;background:var(--orange);color:#fff;font:800 14px var(--body);padding:9px 12px;border-radius:10px;margin-bottom:4px;animation:hint 1.6s ease-in-out infinite}
+@keyframes hint{50%{transform:translateY(3px)}}
 .agree{display:flex;gap:10px;align-items:flex-start;font:500 12.5px/1.45 var(--body);color:var(--mute);margin-top:14px;cursor:pointer}
 .agree input{width:20px;height:20px;flex:none;accent-color:var(--orange);margin-top:1px}
 .agree a{color:var(--ink)}
 .err{color:var(--redd);font:600 14px var(--body);min-height:20px;margin-top:8px}
 .rc .btn{width:100%;margin-top:10px}
-.bar{display:flex;align-items:flex-end;justify-content:center;gap:2px;height:54px;margin:18px 0 6px}
+.bar{display:flex;align-items:flex-end;justify-content:center;gap:2px;height:30px;margin:14px 0 4px}
 .bar i{display:block;background:var(--ink);height:100%}
 .rc .thx{text-align:center;font-weight:700;letter-spacing:.3em}
 .stamp{position:absolute;right:18px;top:120px;border:4px solid var(--orange);color:var(--orange);font:700 20px/1.1 var(--mono);padding:10px 14px;border-radius:10px;transform:rotate(-14deg) scale(2.4);opacity:0;text-align:center;letter-spacing:.06em;pointer-events:none;background:rgba(255,253,248,.7)}
@@ -117,7 +119,7 @@ header.scrolled{background:rgba(244,241,234,.86);backdrop-filter:blur(14px);-web
 .done{display:none;text-align:center}
 .done.on{display:block}
 .done p{font-family:var(--body);font-size:15px;color:#3A3733;margin:10px 0 14px}
-.tag-note{position:absolute;right:8px;top:-22px;z-index:4;font:700 30px/1 var(--hand);color:var(--orange);transform:rotate(-10deg)}
+.tag-note{display:none;font:700 30px/1 var(--hand);color:var(--orange);transform:rotate(-10deg)}
 @media(max-width:1100px){.tag-note{display:none}}
 /* marquee */
 .marq{border-block:1.5px solid var(--ink);background:var(--butter);overflow:hidden;padding:14px 0;transform:rotate(-1.2deg);margin:10px -20px}
@@ -133,7 +135,7 @@ header.scrolled{background:rgba(244,241,234,.86);backdrop-filter:blur(14px);-web
 .fold .body{background:var(--c);border:1.5px solid var(--ink);border-radius:0 22px 22px 22px;padding:26px 24px 28px;min-height:100%;box-shadow:6px 6px 0 var(--ink)}
 .fold .num{font:400 76px/1 var(--disp)}
 .fold .num small{font:600 15px var(--mono);margin-left:6px;vertical-align:top}
-.fold h3{font-family:var(--serif);font-style:italic;font-weight:700;font-size:30px;line-height:1.05;margin:12px 0 12px}
+.fold h3{font-family:var(--body);font-weight:800;letter-spacing:-.01em;font-size:24px;line-height:1.05;margin:12px 0 12px}
 .fold ul{list-style:none;display:grid;gap:8px}
 .fold li{padding-left:22px;position:relative;font-size:15.5px;font-weight:500}
 .fold li::before{content:"✓";position:absolute;left:0;font-weight:900}
@@ -232,7 +234,7 @@ header.scrolled{background:rgba(244,241,234,.86);backdrop-filter:blur(14px);-web
 .confetti i{position:absolute;top:-10px;width:9px;height:14px;border-radius:2px;animation:fall 1.8s ease-in forwards}
 @keyframes fall{to{transform:translateY(700px) rotate(720deg);opacity:0}}
 @media(max-width:600px){.duo-top{gap:8px;padding:14px 12px}.stat{font-size:14px;gap:3px}.duo-x{min-width:36px}.duo-body{padding:20px 16px}.sheet{position:fixed;z-index:70;padding-bottom:calc(18px + env(safe-area-inset-bottom));box-shadow:0 -6px 20px rgba(0,0,0,.1)}.duo-foot{position:sticky;bottom:0}.node .lbl{white-space:normal;max-width:120px;left:84px}.node.flip .lbl{right:84px}}
-.duo-side h3{font-family:var(--serif);font-style:italic;font-size:34px;line-height:1.05;margin:4px 0 14px}
+.duo-side h3{font-family:var(--body);font-weight:800;letter-spacing:-.01em;font-size:34px;line-height:1.05;margin:4px 0 14px}
 .duo-side ul{list-style:none;display:grid;gap:12px;margin:20px 0}
 .duo-side li{display:flex;gap:12px;align-items:flex-start;font-weight:500}
 .duo-side li b{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;background:var(--paper);border:1.5px solid var(--ink);font-size:17px}
@@ -247,7 +249,7 @@ header.scrolled{background:rgba(244,241,234,.86);backdrop-filter:blur(14px);-web
 .layer.a .pr{background:#D9D5CC}
 .layer.b .pr{background:#24221F}
 .layer.b .pr b{color:var(--orange)}
-.layer .an{font-family:var(--serif);font-style:italic;font-weight:600;font-size:clamp(22px,2.6vw,32px);line-height:1.2;max-width:780px}
+.layer .an{font-family:var(--body);font-weight:600;letter-spacing:-.01em;font-size:clamp(22px,2.6vw,32px);line-height:1.2;max-width:780px}
 .layer.a .an{filter:blur(.3px)}
 .layer .verdict{margin-top:auto;font:700 14px var(--mono)}
 .scan{position:absolute;top:0;bottom:0;left:var(--x,50%);width:3px;background:var(--orange);box-shadow:0 0 24px 6px rgba(255,90,31,.55);transform:translateX(-50%);z-index:3}
@@ -275,7 +277,7 @@ header.scrolled{background:rgba(244,241,234,.86);backdrop-filter:blur(14px);-web
 .daily>*{min-width:0}
 @media(max-width:760px){.daily{grid-template-columns:minmax(0,1fr)}}
 .daily .kicker{color:rgba(255,255,255,.85)}
-.daily h3{font-family:var(--serif);font-style:italic;font-size:clamp(26px,3vw,36px);line-height:1.05;margin:6px 0}
+.daily h3{font-family:var(--body);font-weight:800;letter-spacing:-.01em;font-size:clamp(26px,3vw,36px);line-height:1.05;margin:6px 0}
 .daily .cmd{font:700 20px var(--mono)}
 .daily .how{font:14px/1.6 var(--mono);margin-top:8px;white-space:pre-wrap;overflow-wrap:anywhere;background:rgba(0,0,0,.12);padding:12px;border-radius:12px}
 .streak{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
@@ -302,7 +304,7 @@ header.scrolled{background:rgba(244,241,234,.86);backdrop-filter:blur(14px);-web
 .about{display:grid;grid-template-columns:.75fr 1.25fr;gap:56px;align-items:center}
 .about>*{min-width:0}
 .polaroid{background:#fff;padding:14px 14px 60px;border:1.5px solid var(--ink);box-shadow:8px 8px 0 var(--ink);transform:rotate(-3deg);position:relative;max-width:420px}
-.polaroid .ph{aspect-ratio:4/5;background:radial-gradient(80% 60% at 30% 25%,var(--pink),transparent 70%),radial-gradient(70% 60% at 80% 85%,var(--sky),transparent 70%),var(--butter);position:relative;overflow:hidden}
+.polaroid .ph{aspect-ratio:1/1;background:radial-gradient(80% 60% at 30% 25%,var(--pink),transparent 70%),radial-gradient(70% 60% at 80% 85%,var(--sky),transparent 70%),var(--butter);position:relative;overflow:hidden}
 .polaroid .ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .polaroid .cap{position:absolute;left:0;right:0;bottom:14px;text-align:center;font:700 30px var(--hand)}
 .polaroid .tape{position:absolute;top:-14px;left:50%;width:110px;height:30px;background:rgba(255,224,122,.85);transform:translateX(-50%) rotate(4deg);border:1px solid rgba(0,0,0,.08)}
@@ -329,9 +331,10 @@ header.scrolled{background:rgba(244,241,234,.86);backdrop-filter:blur(14px);-web
 .qa summary::after{content:"+";font:700 24px/1 var(--mono);color:var(--orange);transition:transform .3s}
 .qa[open] summary::after{transform:rotate(45deg)}
 .qa p{padding:0 24px 20px;color:var(--mute)}
-.final{text-align:center}
-.final h2{font-size:clamp(40px,7vw,96px)}
-.final .lead{margin:0 auto 30px}
+.final-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center}.final-grid>*{min-width:0}
+.paper-out.static .rc{transform:none;animation:none}
+@media(max-width:960px){.final-grid{grid-template-columns:minmax(0,1fr)}}
+.final h2{font-size:clamp(38px,5.6vw,76px)}
 footer{border-top:1.5px solid var(--ink);padding:36px 0 110px;color:var(--mute);font-size:14px}
 .foot{display:flex;flex-wrap:wrap;gap:20px;justify-content:space-between}
 .foot a{color:var(--mute)}
@@ -391,34 +394,35 @@ footer{border-top:1.5px solid var(--ink);padding:36px 0 110px;color:var(--mute);
       <span class="tag-note" aria-hidden="true">это бесплатно ↓</span>
       <div class="slot"></div>
       <div class="paper-out">
-        <form class="rc" id="form" novalidate>
+        <form class="rc lead-form" id="form" novalidate>
           <div class="c t">НЕЙРОКОДЫ</div>
-          <div class="c" style="color:var(--mute);font-size:12px;margin-top:4px">ПРОПУСК НА ИНТЕНСИВ · ЧЕК № <span id="ticketNo">0001</span></div>
+          <div class="c" style="color:var(--mute);font-size:12px;margin-top:4px">ПРОПУСК НА ИНТЕНСИВ · ЧЕК № <span class="ticketNo">0001</span></div>
           <div class="dash"></div>
           <div class="row ri"><span>15.12 Коды, чтобы ИИ слушался</span><span>0 ₽</span></div>
           <div class="row ri"><span>16.12 Ролики и мультики нейросетями</span><span>0 ₽</span></div>
           <div class="row ri"><span>17.12 Работа за час вместо дня</span><span>0 ₽</span></div>
           <div class="row ri"><span>Библиотека нейрокодов</span><span>0 ₽</span></div>
-          <div class="row mrow"><span>3 эфира + коды + тренажёр</span><span>0 ₽</span></div>
+          <div class="row"><span>3 эфира + коды + тренажёр</span><span>0 ₽</span></div>
           <div class="dash"></div>
           <div class="row tot"><span>ИТОГО</span><span>0 ₽</span></div>
           <div class="dash"></div>
-          <div id="fields">
-            <div class="fld"><label for="fName">Имя</label><input id="fName" type="text" name="name" autocomplete="given-name" placeholder="Ольга" required></div>
+<div class="fields">
+            <div class="fill-hint">✍️ Заполни 3 поля и забери пропуск</div>
+            <div class="fld"><label for="fName">Имя</label><input id="fName" type="text" name="name" autocomplete="given-name" placeholder="Как тебя зовут" required></div>
             <div class="fld"><label for="fPhone">Телефон</label><input id="fPhone" type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+7 900 000-00-00" required></div>
             <div class="fld"><label for="fMail">Почта</label><input id="fMail" type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@mail.ru" required></div>
-            <label class="agree"><input type="checkbox" id="fAgree"><span>Даю <a href="#" data-modal="consent">согласие на обработку персональных данных</a> и принимаю <a href="#" data-modal="policy">политику конфиденциальности</a></span></label>
-            <label class="agree" style="margin-top:8px"><input type="checkbox" id="fAds"><span>Хочу получать полезные материалы и предложения (по желанию)</span></label>
-            <div class="err" id="err" role="alert"></div>
-            <button class="btn or" type="submit" id="send">Получить пропуск →</button>
+            <label class="agree"><input type="checkbox" class="f-agree"><span>Даю <a href="#" data-modal="consent">согласие на обработку персональных данных</a> и принимаю <a href="#" data-modal="policy">политику конфиденциальности</a></span></label>
+            <label class="agree" style="margin-top:6px"><input type="checkbox" class="f-ads"><span>Хочу получать полезные материалы и предложения (по желанию)</span></label>
+            <div class="err" role="alert"></div>
+            <button class="btn or send" type="submit">Получить пропуск →</button>
           </div>
-          <div class="done" id="done">
+          <div class="done">
             <p>Ты в списке! Пропуск и библиотека кодов уже открыты. Ссылку на эфир и подарки забирай в Telegram:</p>
-            <a class="btn" id="tgBtn" target="_blank" rel="noopener" href="https://t.me/puzanovateam?text=%D0%9D%D0%95%D0%99%D0%A0%D0%9E%D0%9A%D0%9E%D0%94%D0%AB">✅ Забрать подарки ✅</a>
+            <a class="btn tg" target="_blank" rel="noopener" href="https://t.me/puzanovateam?text=%D0%9D%D0%95%D0%99%D0%A0%D0%9E%D0%9A%D0%9E%D0%94%D0%AB">✅ Забрать подарки ✅</a>
           </div>
-          <div class="bar" id="barcode" aria-hidden="true"></div>
+          <div class="bar barcode" aria-hidden="true"></div>
           <div class="thx">СПАСИБО!</div>
-          <div class="stamp" id="stamp" aria-hidden="true">ТЫ<br>В СПИСКЕ</div>
+          <div class="stamp" aria-hidden="true">ТЫ<br>В СПИСКЕ</div>
         </form>
       </div>
     </div>
@@ -438,6 +442,19 @@ footer{border-top:1.5px solid var(--ink);padding:36px 0 110px;color:var(--mute);
       <article class="fold reveal" style="--c:var(--mint)"><div class="paper-peek"></div><div class="tab">ЧТ · ДЕНЬ 3</div><div class="body"><div class="num">17<small>.12</small></div><h3>Делай за час то, на что у коллег уходит день</h3><ul><li>Таблицы, отчёты и аналитика за минуты</li><li>Простые программы и сайты без программиста</li><li>Как ИИ-навык превращается в доход и рост</li><li>Подарки и спецусловия для участников эфира</li></ul></div></article>
     </div>
     <div class="prog-cta reveal"><a href="#reg" class="btn or">Получить пропуск бесплатно →</a><span>15, 16 и 17 декабря в 18:00</span></div>
+  </div>
+</section>
+
+<!-- 8. GIFTS -->
+<section id="gifts">
+  <div class="wrap">
+    <span class="kicker reveal">🎁 всех, кто получит пропуск, ждёт</span>
+    <h2 class="reveal">Набор подарков <em>сразу после регистрации</em></h2>
+    <div class="gifts">
+      <div class="gift reveal"><div class="ic">🔓</div><h3>«Полная библиотека нейрокодов»</h3><p>Все 12 кодов открываются сразу. Копируй и пользуйся с сегодняшнего дня.</p></div>
+      <div class="gift reveal"><div class="ic">🎯</div><h3>«Все уроки тренажёра»</h3><p>Уроки 3 и 4 с финальным боссом и бесконечные сердечки.</p></div>
+      <div class="gift reveal"><div class="ic">🎬</div><h3>«Промпт для ИИ-мультика»</h3><p>Формат ИИ-мультиков, который сейчас в трендах. Пришлём в Telegram.</p></div>
+    </div>
   </div>
 </section>
 
@@ -537,18 +554,6 @@ footer{border-top:1.5px solid var(--ink);padding:36px 0 110px;color:var(--mute);
   </div>
 </section>
 
-<!-- 8. GIFTS -->
-<section id="gifts">
-  <div class="wrap">
-    <span class="kicker reveal">🎁 всех, кто получит пропуск, ждёт</span>
-    <h2 class="reveal">Набор подарков <em>сразу после регистрации</em></h2>
-    <div class="gifts">
-      <div class="gift reveal"><div class="ic">🔓</div><h3>«Полная библиотека нейрокодов»</h3><p>Все 12 кодов открываются сразу. Копируй и пользуйся с сегодняшнего дня.</p></div>
-      <div class="gift reveal"><div class="ic">🎯</div><h3>«Все уроки тренажёра»</h3><p>Уроки 3 и 4 с финальным боссом и бесконечные сердечки.</p></div>
-      <div class="gift reveal"><div class="ic">🎬</div><h3>«Промпт для ИИ-мультика»</h3><p>Формат ИИ-мультиков, который сейчас в трендах. Пришлём в Telegram.</p></div>
-    </div>
-  </div>
-</section>
 
 <!-- 9. FAQ -->
 <section id="faq">
@@ -565,18 +570,43 @@ footer{border-top:1.5px solid var(--ink);padding:36px 0 110px;color:var(--mute);
   </div>
 </section>
 
-<section class="final">
-  <div class="wrap">
-    <h2 class="reveal">Хватит психовать <em>на нейросети</em></h2>
-    <p class="lead reveal">15-17 декабря, 18:00 МСК. Бесплатно, онлайн, с подарками.</p>
-    <a href="#reg" class="btn or reveal">Получить пропуск →</a>
+<section class="final" id="reg2">
+  <div class="wrap final-grid">
+    <div>
+      <h2 class="reveal">Хватит психовать <em>на нейросети</em></h2>
+      <p class="lead reveal">15, 16 и 17 декабря в 18:00 по Москве. Бесплатно, онлайн, с подарками. Заполни пропуск, и библиотека кодов с уроками тренажёра откроются сразу.</p>
+    </div>
+    <div class="paper-out static"><form class="rc lead-form" novalidate>
+          <div class="c t">НЕЙРОКОДЫ</div>
+          <div class="c" style="color:var(--mute);font-size:12px;margin-top:4px">ПРОПУСК НА ИНТЕНСИВ · ЧЕК № <span class="ticketNo">0001</span></div>
+          <div class="dash"></div>
+          <div class="row"><span>3 эфира + коды + тренажёр</span><span>0 ₽</span></div>
+          <div class="dash"></div>
+          <div class="fields">
+            <div class="fill-hint">✍️ Заполни 3 поля и забери пропуск</div>
+            <div class="fld"><label for="fName2">Имя</label><input id="fName2" type="text" name="name" autocomplete="given-name" placeholder="Как тебя зовут" required></div>
+            <div class="fld"><label for="fPhone2">Телефон</label><input id="fPhone2" type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+7 900 000-00-00" required></div>
+            <div class="fld"><label for="fMail2">Почта</label><input id="fMail2" type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@mail.ru" required></div>
+            <label class="agree"><input type="checkbox" class="f-agree"><span>Даю <a href="#" data-modal="consent">согласие на обработку персональных данных</a> и принимаю <a href="#" data-modal="policy">политику конфиденциальности</a></span></label>
+            <label class="agree" style="margin-top:6px"><input type="checkbox" class="f-ads"><span>Хочу получать полезные материалы и предложения (по желанию)</span></label>
+            <div class="err" role="alert"></div>
+            <button class="btn or send" type="submit">Получить пропуск →</button>
+          </div>
+          <div class="done">
+            <p>Ты в списке! Пропуск и библиотека кодов уже открыты. Ссылку на эфир и подарки забирай в Telegram:</p>
+            <a class="btn tg" target="_blank" rel="noopener" href="https://t.me/puzanovateam?text=%D0%9D%D0%95%D0%99%D0%A0%D0%9E%D0%9A%D0%9E%D0%94%D0%AB">✅ Забрать подарки ✅</a>
+          </div>
+          <div class="bar barcode" aria-hidden="true"></div>
+          <div class="thx">СПАСИБО!</div>
+          <div class="stamp" aria-hidden="true">ТЫ<br>В СПИСКЕ</div>
+    </form></div>
   </div>
 </section>
 </main>
 
 <footer>
   <div class="wrap foot">
-    <div>© 2026 ИП Пузанова Ольга Валерьевна<br>Бесплатный онлайн-интенсив «НЕЙРОКОДЫ»</div>
+    <div>© 2026 ИП Пузанова Ольга Валерьевна<br>ИНН 781904985995 · ОГРНИП 322784700002658<br>Бесплатный онлайн-интенсив «НЕЙРОКОДЫ»</div>
     <div><a href="#" data-modal="policy">Политика конфиденциальности</a><br><a href="#" data-modal="consent">Согласие на обработку персональных данных</a><br><a href="https://t.me/puzanovateam" target="_blank" rel="noopener">Связаться с командой в Telegram</a></div>
   </div>
 </footer>
@@ -612,15 +642,15 @@ $$('[data-split]').forEach((el,k)=>{el.innerHTML=[...el.dataset.split].map((c,i)
 
 /* header & mobile cta */
 const hdr=$('#hdr');
-function onScroll(){hdr.classList.toggle('scrolled',scrollY>10);const f=$('#form').getBoundingClientRect();const d=$('#duo').getBoundingClientRect();$('#mob').classList.toggle('hide',reg||(f.bottom>0&&f.top<innerHeight)||(d.top<innerHeight&&d.bottom>0))}
+function onScroll(){hdr.classList.toggle('scrolled',scrollY>10);const vis=el=>{const r=el.getBoundingClientRect();return r.bottom>0&&r.top<innerHeight};$('#mob').classList.toggle('hide',reg||$$('.lead-form').some(vis)||vis($('#duo')))}
 addEventListener('scroll',onScroll,{passive:true});onScroll();
 
 /* countdown */
 function cd(){const now=Date.now();if(now>=START){$('#cd .lbl').textContent=now<START+2*DAY+3*36e5?'интенсив идёт, эфиры в 18:00 МСК':'интенсив прошёл'}let s=Math.max(0,START-now)/1000|0;const p=n=>String(n).padStart(2,'0');$('#cdD').textContent=p(s/86400|0);s%=86400;$('#cdH').textContent=p(s/3600|0);$('#cdM').textContent=p((s%3600)/60|0);$('#cdS').textContent=p(s%60)}cd();setInterval(cd,1000);
 
 /* barcode + ticket */
-(()=>{let h='';let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;for(let i=0;i<54;i++){const w=1+Math.floor(rnd()*4);h+=`<i style="width:${w}px;${rnd()>.55?'opacity:0':''}"></i>`}$('#barcode').innerHTML=h;
- let no=LS.get('ticket',null);if(!no){no=String(1000+Math.floor(Math.random()*9000));LS.set('ticket',no)}$('#ticketNo').textContent=no})();
+(()=>{let h='';let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;for(let i=0;i<54;i++){const w=1+Math.floor(rnd()*4);h+=`<i style="width:${w}px;${rnd()>.55?'opacity:0':''}"></i>`}$$('.barcode').forEach(b=>b.innerHTML=h);
+ let no=LS.get('ticket',null);if(!no){no=String(1000+Math.floor(Math.random()*9000));LS.set('ticket',no)}$$('.ticketNo').forEach(t=>t.textContent=no)})();
 
 /* marquee */
 const mq=['/РОЛЬ дай ИИ профессию','/КОНТЕКСТ расскажи, кто ты','/СПРОСИ пусть ИИ задаст вопросы','/ФОРМАТ закажи вид ответа','/ПРИМЕР покажи образец','/КРИТИК пусть разнесёт свой ответ','/ШАГИ думай по шагам','/ЧЕЛОВЕК убери нейросетевость'];
@@ -817,23 +847,26 @@ addEventListener('keydown',e=>{if(e.key==='Escape')$$('.modal.show').forEach(clo
 const ENDPOINT='https://formsubmit.co/ajax/olgapuzanova003@yandex.ru';
 async function sendLead(data){try{const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});const j=await r.json();if(String(j.success)!=='true')throw 0;LS.set('pending',null)}catch(_){LS.set('pending',data)}}
 const pend=LS.get('pending',null);if(pend)sendLead(pend);
-function showDone(){$('#fields').style.display='none';$('#done').classList.add('on');$('#stamp').classList.add('on')}
+const FORMS=$$('.lead-form');
+function showDone(msgName){FORMS.forEach(f=>{f.querySelector('.fields').style.display='none';f.querySelector('.done').classList.add('on');f.querySelector('.stamp').classList.add('on');if(msgName)f.querySelector('.tg').href='https://t.me/puzanovateam?text='+encodeURIComponent(`НЕЙРОКОДЫ. Хочу ссылку на эфир и подарки. Пропуск №${$('.ticketNo').textContent}, ${msgName}`)})}
 if(reg)showDone();
-$('#send').disabled=true;$('#send').style.opacity=.5;$('#fAgree').onchange=e=>{$('#send').disabled=!e.target.checked;$('#send').style.opacity=e.target.checked?1:.5};
-$('#fPhone').addEventListener('input',e=>{let v=e.target.value;if(/^\+(?!7)/.test(v))return;let d=v.replace(/\D/g,'');if(d.startsWith('8'))d='7'+d.slice(1);if(d&&!d.startsWith('7'))d='7'+d;d=d.slice(0,11);let o='+7';if(d.length>1)o+=' '+d.slice(1,4);if(d.length>4)o+=' '+d.slice(4,7);if(d.length>7)o+='-'+d.slice(7,9);if(d.length>9)o+='-'+d.slice(9,11);e.target.value=d?o:''});
-$('#form').onsubmit=async e=>{e.preventDefault();const err=$('#err');err.textContent='';
- const name=$('#fName').value.trim(),phone=$('#fPhone').value.trim(),mail=$('#fMail').value.trim();
- if(name.length<2){err.textContent='Напиши, как к тебе обращаться';$('#fName').focus();return}
- if(phone.replace(/\D/g,'').length<10){err.textContent='Проверь номер телефона';$('#fPhone').focus();return}
- if(!/^\S+@\S+\.\S{2,}$/.test(mail)){err.textContent='Проверь почту, туда пришлём ссылку на эфир';$('#fMail').focus();return}
- if(!$('#fAgree').checked){err.textContent='Отметь согласие на обработку данных, иначе не сможем прислать ссылку';return}
- const btn=$('#send');btn.disabled=true;btn.textContent='Печатаем пропуск…';
- const data={name,phone,email:mail,ads_consent:$('#fAds').checked?'да':'нет',ticket:$('#ticketNo').textContent,source:location.search||'direct',_subject:'НЕЙРОКОДЫ: новая регистрация',_template:'table',_captcha:'false'};
- await sendLead(data);
- reg=true;LS.set('reg',true);renderCodes();stats();if(mode==='map')render();onScroll();
- $('#tgBtn').href='https://t.me/puzanovateam?text='+encodeURIComponent(`НЕЙРОКОДЫ. Хочу ссылку на эфир и подарки. Пропуск №${data.ticket}, ${name}`);
- showDone();toast('Пропуск готов! Коды и уроки открыты 🔓');
-};
+FORMS.forEach(f=>{
+ const q=s=>f.querySelector(s),send=q('.send'),agree=q('.f-agree');
+ send.disabled=true;send.style.opacity=.5;agree.onchange=()=>{send.disabled=!agree.checked;send.style.opacity=agree.checked?1:.5};
+ q('input[type=tel]').addEventListener('input',e=>{let v=e.target.value;if(/^\+(?!7)/.test(v))return;let d=v.replace(/\D/g,'');if(d.startsWith('8'))d='7'+d.slice(1);if(d&&!d.startsWith('7'))d='7'+d;d=d.slice(0,11);let o='+7';if(d.length>1)o+=' '+d.slice(1,4);if(d.length>4)o+=' '+d.slice(4,7);if(d.length>7)o+='-'+d.slice(7,9);if(d.length>9)o+='-'+d.slice(9,11);e.target.value=d?o:''});
+ f.onsubmit=async e=>{e.preventDefault();const err=q('.err');err.textContent='';
+  const name=q('[name=name]').value.trim(),phone=q('[name=phone]').value.trim(),mail=q('[name=email]').value.trim();
+  if(name.length<2){err.textContent='Напиши, как к тебе обращаться';q('[name=name]').focus();return}
+  if(phone.replace(/\D/g,'').length<10){err.textContent='Проверь номер телефона';q('[name=phone]').focus();return}
+  if(!/^\S+@\S+\.\S{2,}$/.test(mail)){err.textContent='Проверь почту, туда пришлём ссылку на эфир';q('[name=email]').focus();return}
+  if(!agree.checked){err.textContent='Отметь согласие на обработку данных, иначе не сможем прислать ссылку';return}
+  send.disabled=true;send.textContent='Печатаем пропуск…';
+  const data={name,phone,email:mail,ads_consent:q('.f-ads').checked?'да':'нет',ticket:$('.ticketNo').textContent,form:f.id||'final',source:location.search||'direct',_subject:'НЕЙРОКОДЫ: новая регистрация',_template:'table',_captcha:'false'};
+  await sendLead(data);
+  reg=true;LS.set('reg',true);renderCodes();stats();if(mode==='map')render();onScroll();
+  showDone(name);toast('Пропуск готов! Коды и уроки открыты 🔓');
+ };
+});
 })();
 </script>
 </body>
