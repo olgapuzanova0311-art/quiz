@@ -95,7 +95,8 @@ header.scrolled{background:rgba(244,241,234,.86);backdrop-filter:blur(14px);-web
 .rc .row{display:flex;justify-content:space-between;gap:14px;padding:4px 0}
 .rc .row span:first-child{color:#3A3733}.rc .row span:last-child{white-space:nowrap}
 .rc .agree{text-transform:none;letter-spacing:0;font-size:12.5px;color:var(--mute)}
-.rc .row.ri{display:none}
+.rc-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;font-size:13px;color:var(--mute)}.rc-head .t{font-weight:700;font-size:16px;letter-spacing:.14em;color:var(--ink)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.two>*{min-width:0}@media(max-width:420px){.two{grid-template-columns:minmax(0,1fr)}}
 .rc .tot{font-weight:700;font-size:15px}
 .rc .tot s{color:var(--mute);font-weight:400;font-size:14px;margin-right:8px}
 .rc .fld{display:grid;gap:5px;margin:10px 0 0}
@@ -113,7 +114,7 @@ header.scrolled{background:rgba(244,241,234,.86);backdrop-filter:blur(14px);-web
 .bar{display:flex;align-items:flex-end;justify-content:center;gap:2px;height:30px;margin:14px 0 4px}
 .bar i{display:block;background:var(--ink);height:100%}
 .rc .thx{text-align:center;font-weight:700;letter-spacing:.3em}
-.stamp{position:absolute;right:18px;top:120px;border:4px solid var(--orange);color:var(--orange);font:700 20px/1.1 var(--mono);padding:10px 14px;border-radius:10px;transform:rotate(-14deg) scale(2.4);opacity:0;text-align:center;letter-spacing:.06em;pointer-events:none;background:rgba(255,253,248,.7)}
+.stamp{position:absolute;right:18px;top:60px;border:4px solid var(--orange);color:var(--orange);font:700 20px/1.1 var(--mono);padding:10px 14px;border-radius:10px;transform:rotate(-14deg) scale(2.4);opacity:0;text-align:center;letter-spacing:.06em;pointer-events:none;background:rgba(255,253,248,.7)}
 .stamp.on{animation:stamp .5s cubic-bezier(.3,1.6,.5,1) forwards}
 @keyframes stamp{to{transform:rotate(-14deg) scale(1);opacity:1}}
 .done{display:none;text-align:center}
@@ -383,11 +384,6 @@ footer{border-top:1.5px solid var(--ink);padding:36px 0 110px;color:var(--mute);
         <span class="chip-d">💻&nbsp; онлайн, <b>0 ₽</b></span>
       </div>
       <div class="cd" id="cd"><span class="lbl">до старта</span><div><b id="cdD">00</b><small>дн</small></div><div><b id="cdH">00</b><small>час</small></div><div><b id="cdM">00</b><small>мин</small></div><div><b id="cdS">00</b><small>сек</small></div></div>
-      <div class="floats" aria-hidden="true">
-        <span class="fl" style="left:4%;top:34px;--r:-4deg">/РОЛЬ</span>
-        <span class="fl" style="left:34%;top:70px;--r:3deg;animation-delay:-1.4s;background:var(--lilac)">/СПРОСИ</span>
-        <span class="fl" style="left:62%;top:22px;--r:-2deg;animation-delay:-2.6s;background:var(--mint)">/КРИТИК</span>
-      </div>
     </div>
 
     <div class="printer">
@@ -395,19 +391,12 @@ footer{border-top:1.5px solid var(--ink);padding:36px 0 110px;color:var(--mute);
       <div class="slot"></div>
       <div class="paper-out">
         <form class="rc lead-form" id="form" novalidate>
-          <div class="c t">НЕЙРОКОДЫ</div>
-          <div class="c" style="color:var(--mute);font-size:12px;margin-top:4px">ПРОПУСК НА ИНТЕНСИВ · ЧЕК № <span class="ticketNo">0001</span></div>
-          <div class="dash"></div>
-          <div class="row ri"><span>15.12 Коды, чтобы ИИ слушался</span><span>0 ₽</span></div>
-          <div class="row ri"><span>16.12 Ролики и мультики нейросетями</span><span>0 ₽</span></div>
-          <div class="row ri"><span>17.12 Работа за час вместо дня</span><span>0 ₽</span></div>
-          <div class="row ri"><span>Библиотека нейрокодов</span><span>0 ₽</span></div>
-          <div class="row tot"><span>3 эфира + коды + тренажёр</span><span>0 ₽</span></div>
+          <div class="rc-head"><span class="t">ПРОПУСК</span><span>№ <span class="ticketNo">0001</span> · 0 ₽</span></div>
           <div class="dash"></div>
 <div class="fields">
             <div class="fill-hint">✍️ Заполни 3 поля и забери пропуск</div>
-            <div class="fld"><label for="fName">Имя</label><input id="fName" type="text" name="name" autocomplete="given-name" placeholder="Как тебя зовут" required></div>
-            <div class="fld"><label for="fPhone">Телефон</label><input id="fPhone" type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+7 900 000-00-00" required></div>
+            <div class="two"><div class="fld"><label for="fName">Имя</label><input id="fName" type="text" name="name" autocomplete="given-name" placeholder="Как тебя зовут" required></div>
+            <div class="fld"><label for="fPhone">Телефон</label><input id="fPhone" type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+7 900 000-00-00" required></div></div>
             <div class="fld"><label for="fMail">Почта</label><input id="fMail" type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@mail.ru" required></div>
             <label class="agree"><input type="checkbox" class="f-agree"><span>Даю <a href="#" data-modal="consent">согласие на обработку персональных данных</a> и принимаю <a href="#" data-modal="policy">политику конфиденциальности</a></span></label>
             <label class="agree" style="margin-top:6px"><input type="checkbox" class="f-ads"><span>Хочу получать полезные материалы и предложения (по желанию)</span></label>
@@ -418,8 +407,6 @@ footer{border-top:1.5px solid var(--ink);padding:36px 0 110px;color:var(--mute);
             <p>Ты в списке! Пропуск и библиотека кодов уже открыты. Ссылку на эфир и подарки забирай в Telegram:</p>
             <a class="btn tg" target="_blank" rel="noopener" href="https://t.me/puzanovateam?text=%D0%9D%D0%95%D0%99%D0%A0%D0%9E%D0%9A%D0%9E%D0%94%D0%AB">✅ Забрать подарки ✅</a>
           </div>
-          <div class="bar barcode" aria-hidden="true"></div>
-          <div class="thx">СПАСИБО!</div>
           <div class="stamp" aria-hidden="true">ТЫ<br>В СПИСКЕ</div>
         </form>
       </div>
@@ -575,15 +562,12 @@ footer{border-top:1.5px solid var(--ink);padding:36px 0 110px;color:var(--mute);
       <p class="lead reveal">15, 16 и 17 декабря в 18:00 по Москве. Бесплатно, онлайн, с подарками. Заполни пропуск, и библиотека кодов с уроками тренажёра откроются сразу.</p>
     </div>
     <div class="paper-out static"><form class="rc lead-form" novalidate>
-          <div class="c t">НЕЙРОКОДЫ</div>
-          <div class="c" style="color:var(--mute);font-size:12px;margin-top:4px">ПРОПУСК НА ИНТЕНСИВ · ЧЕК № <span class="ticketNo">0001</span></div>
-          <div class="dash"></div>
-          <div class="row tot"><span>3 эфира + коды + тренажёр</span><span>0 ₽</span></div>
+          <div class="rc-head"><span class="t">ПРОПУСК</span><span>№ <span class="ticketNo">0001</span> · 0 ₽</span></div>
           <div class="dash"></div>
           <div class="fields">
             <div class="fill-hint">✍️ Заполни 3 поля и забери пропуск</div>
-            <div class="fld"><label for="fName2">Имя</label><input id="fName2" type="text" name="name" autocomplete="given-name" placeholder="Как тебя зовут" required></div>
-            <div class="fld"><label for="fPhone2">Телефон</label><input id="fPhone2" type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+7 900 000-00-00" required></div>
+            <div class="two"><div class="fld"><label for="fName2">Имя</label><input id="fName2" type="text" name="name" autocomplete="given-name" placeholder="Как тебя зовут" required></div>
+            <div class="fld"><label for="fPhone2">Телефон</label><input id="fPhone2" type="tel" name="phone" autocomplete="tel" inputmode="tel" placeholder="+7 900 000-00-00" required></div></div>
             <div class="fld"><label for="fMail2">Почта</label><input id="fMail2" type="email" name="email" autocomplete="email" inputmode="email" placeholder="you@mail.ru" required></div>
             <label class="agree"><input type="checkbox" class="f-agree"><span>Даю <a href="#" data-modal="consent">согласие на обработку персональных данных</a> и принимаю <a href="#" data-modal="policy">политику конфиденциальности</a></span></label>
             <label class="agree" style="margin-top:6px"><input type="checkbox" class="f-ads"><span>Хочу получать полезные материалы и предложения (по желанию)</span></label>
@@ -594,8 +578,6 @@ footer{border-top:1.5px solid var(--ink);padding:36px 0 110px;color:var(--mute);
             <p>Ты в списке! Пропуск и библиотека кодов уже открыты. Ссылку на эфир и подарки забирай в Telegram:</p>
             <a class="btn tg" target="_blank" rel="noopener" href="https://t.me/puzanovateam?text=%D0%9D%D0%95%D0%99%D0%A0%D0%9E%D0%9A%D0%9E%D0%94%D0%AB">✅ Забрать подарки ✅</a>
           </div>
-          <div class="bar barcode" aria-hidden="true"></div>
-          <div class="thx">СПАСИБО!</div>
           <div class="stamp" aria-hidden="true">ТЫ<br>В СПИСКЕ</div>
     </form></div>
   </div>
@@ -647,7 +629,7 @@ addEventListener('scroll',onScroll,{passive:true});onScroll();
 function cd(){const now=Date.now();if(now>=START){$('#cd .lbl').textContent=now<START+2*DAY+3*36e5?'интенсив идёт, эфиры в 18:00 МСК':'интенсив прошёл'}let s=Math.max(0,START-now)/1000|0;const p=n=>String(n).padStart(2,'0');$('#cdD').textContent=p(s/86400|0);s%=86400;$('#cdH').textContent=p(s/3600|0);$('#cdM').textContent=p((s%3600)/60|0);$('#cdS').textContent=p(s%60)}cd();setInterval(cd,1000);
 
 /* barcode + ticket */
-(()=>{let h='';let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;for(let i=0;i<54;i++){const w=1+Math.floor(rnd()*4);h+=`<i style="width:${w}px;${rnd()>.55?'opacity:0':''}"></i>`}$$('.barcode').forEach(b=>b.innerHTML=h);
+(()=>{let h='';let seed=7;const rnd=()=>(seed=(seed*9301+49297)%233280)/233280;for(let i=0;i<54;i++){const w=1+Math.floor(rnd()*4);h+=`<i style="width:${w}px;${rnd()>.55?'opacity:0':''}"></i>`}
  let no=LS.get('ticket',null);if(!no){no=String(1000+Math.floor(Math.random()*9000));LS.set('ticket',no)}$$('.ticketNo').forEach(t=>t.textContent=no)})();
 
 /* marquee */
