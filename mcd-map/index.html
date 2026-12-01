@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Контент-завод БФЛ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: спокойная рабочая карта, чистая и читабельная
+IDEA: светящаяся схема завода, ветки как линии подачи
+PICTURE: сама карта на весь экран, крупные узлы, тонкие изогнутые связи
+COLOUR and TYPE: белый фон, синий основной, голубой и тёмно-синий для веток; Inter Tight + Inter
+LAYOUT: панель сверху, карта ниже, клик раскрывает ветку
+*/
+:root{color-scheme:light;--bg:#f4f7fd;--ink:#0f1b3d;--mute:#5b6785;--card:#fff;--card2:#fff;--line:#d6def0;--rose:#2f5bea;--dusk:#0ea5e9;--mint:#1e40af;--gold:#f5b400}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 Inter,system-ui,sans-serif;overflow:hidden}
+header{position:fixed;inset:0 0 auto 0;z-index:5;display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:14px max(2vw,14px);background:linear-gradient(#f4f7fd 70%,rgba(244,247,253,0))}
+h1{font:300 clamp(22px,3vw,34px)/1.05 'Inter Tight',sans-serif;margin:0 auto 0 0;letter-spacing:-.01em}
+h1 b{font-weight:700}
+.tools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+button,input{font:500 14px Inter,sans-serif;color:var(--ink);background:var(--card2);border:1px solid var(--line);border-radius:999px;height:40px;padding:0 16px;cursor:pointer}
+button:hover{border-color:var(--rose)}
+button:focus-visible,input:focus-visible,.card:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+input{width:210px;cursor:text;font-size:16px}
+input::placeholder{color:var(--mute)}button{background:#fff}
+#vp{position:absolute;inset:0;cursor:grab;touch-action:none}
+#vp.drag{cursor:grabbing}
+#world{position:absolute;left:0;top:0;transform-origin:0 0;padding:40px 60px}
+svg#links{position:absolute;left:0;top:0;overflow:visible;pointer-events:none}
+.n{display:flex;align-items:center;gap:56px;flex-shrink:0}.card,.kids{flex-shrink:0}
+.kids{display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.kids.row{flex-direction:row;align-items:flex-start;gap:40px}
+.kids.row>.n{flex-direction:column;align-items:flex-start;gap:22px}
+.kids.row>.n>.kids{gap:12px}
+.n.closed>.kids{display:none}
+.card{position:relative;background:var(--card);border:1px solid var(--line);box-shadow:0 2px 10px rgba(15,27,61,.06);border-radius:16px;padding:12px 16px;max-width:320px;cursor:default;transition:border-color .2s,box-shadow .2s,opacity .2s}
+.card.has{cursor:pointer}
+.card.has::after{content:attr(data-c);position:absolute;right:-13px;top:50%;transform:translateY(-50%);width:24px;height:24px;border-radius:50%;background:var(--c);color:#fff;font:700 12px/24px Inter;text-align:center}
+.n:not(.closed)>.card.has::after{content:'−'}
+.card:hover{border-color:var(--c)}
+.t{font-weight:600}
+.card ol,.card ul{margin:6px 0 0;padding-left:20px}
+.card li{margin:3px 0}
+.card p{margin:6px 0 0;color:#26324f}
+.card .sub{color:var(--mute);font-size:13px;margin-top:4px}
+.root{background:var(--rose);color:#fff;border:0;font:700 22px/1.1 'Inter Tight',Inter,sans-serif;padding:22px 26px;max-width:220px;box-shadow:0 12px 40px rgba(47,91,234,.35)}
+.root::after{background:#fff!important;color:var(--rose)!important}
+.l1{background:color-mix(in srgb,var(--c) 10%,#fff);border:1.5px solid var(--c);font:700 18px/1.2 'Inter Tight',Inter,sans-serif;padding:14px 20px;box-shadow:0 0 30px color-mix(in srgb,var(--c) 22%,transparent)}
+.step{border-top:3px solid var(--c);min-width:180px}
+.step .num{font:700 26px/1 'Inter Tight',Inter,sans-serif;color:var(--c);margin-bottom:4px}
+.big{font:700 22px/1.15 'Inter Tight',Inter,sans-serif;color:var(--c)}
+.wide{max-width:430px}
+.media{display:flex;gap:8px;margin-top:8px}
+.media img{width:92px;border-radius:10px;display:block}
+.shot{width:380px;border-radius:10px;margin-top:8px;display:block}
+a{color:var(--c)}
+table{border-collapse:collapse;margin-top:8px;font-size:13px;width:100%}
+th,td{padding:6px 10px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}
+tr.hl td{color:var(--rose);font-weight:700}
+.dim .card{opacity:.25}
+.dim .card.hit{opacity:1;border-color:var(--gold);box-shadow:0 0 0 2px var(--gold)}
+.hint{position:fixed;left:max(2vw,14px);bottom:14px;color:var(--mute);font-size:13px;z-index:5;background:rgba(244,247,253,.85);padding:4px 8px;border-radius:8px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mute)}
+.legend span::before{content:'';display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--c);margin-right:6px}
+@media(max-width:600px){header{padding:10px 12px;gap:8px}h1{width:100%;font-size:20px}.tools{width:100%;gap:6px}input{width:100%;height:36px}button{height:34px;padding:0 12px;font-size:13px}.hint{display:none}}
+.vid{position:relative;padding:0;border:0;height:auto;border-radius:10px;overflow:hidden;background:#000;cursor:pointer}
+.vid span{position:absolute;inset:0;display:grid;place-items:center;font-size:26px;color:#fff;background:rgba(15,27,61,.25)}
+.vid:hover span{background:rgba(47,91,234,.45)}
+#lb{position:fixed;inset:0;z-index:20;background:rgba(15,27,61,.82);display:none;place-items:center}
+#lb.on{display:grid}#lb video{max-height:88vh;max-width:92vw;border-radius:14px;background:#000}
+#lbx{position:absolute;top:16px;right:16px;background:#fff;color:#0f1b3d}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header>
+  <h1><b>Контент-завод</b> · Магия казино Deluxe</h1>
+  <div class="tools">
+    <input id="q" type="search" placeholder="Поиск по карте" aria-label="Поиск по карте">
+    <button id="open">Развернуть всё</button>
+    <button id="close">Только ветки</button>
+    <button id="fit">По размеру</button>
+    <button id="zin" aria-label="Приблизить">+</button>
+    <button id="zout" aria-label="Отдалить">−</button>
+    <button id="edit">✏️ Редактировать</button>
+    
+  </div>
+</header>
+<div id="vp"><div id="world"><svg id="links"></svg><div id="tree"></div></div></div>
+<div id="lb" role="dialog" aria-label="Ролик"><button id="lbx">Закрыть</button><video id="lbv" controls playsinline></video></div>
+<div class="hint">Кликните по блоку, чтобы раскрыть или свернуть. Тащите карту мышкой, колесо приближает</div>
+<script>
+{
+const SHEET='https://docs.google.com/spreadsheets/d/1JRoAOw7mxmQShsLS7YxHH3VDWStVeT5Hb3f7LalcIfM/edit?gid=1539076990#gid=1539076990';
+const C=['#2f5bea','#0ea5e9','#1e40af'];
+const T=(t,o={})=>Object.assign({t},o);
+const data=T('Контент-завод · Магия казино Deluxe',{cls:'root',kids:[
+T('Где вы сейчас',{cls:'l1',kids:[T('≈10 900 активных игроков в день'),T('Трафик: фичеринг раз в месяц + органика'),T('Удержание 30-го дня на ВК и ОК 4-5%')]}),
+T('Задача',{cls:'l1',kids:[T('Свой поток игроков, который не зависит от фичеринга'),T('Возвращать ушедших игроков')]}),
+T('Что делаем',{cls:'l1',kids:[T('20 единиц контента в день, 600 в месяц'),T('10 площадок',{kids:[T('Сообщества: ВК, ОК, Мой Мир, VK Play, Яндекс Игры'),T('Ролики: VK Клипы, Клипы ОК, Rutube, Дзен, Telegram')]}),
+T('Лица бренда',{kids:[T('Виктор и Виктория в ИИ-анимации'),T('Сериал из жизни казино'),T('Мартышка Tricky Monkey и дельфин Dolphin Jewel')]}),
+T('Форматы для 45+',{kids:[T('Открытки и поздравления'),T('Выигрыш дня в игровой валюте'),T('Турниры и лидеры'),T('Угадай слот и загадки'),T('Скетчи и мемы')]})]}),
+T('Как приходят игроки',{cls:'l1',row:1,kids:[T('Ролик',{num:1,cls:'step'}),T('Кодовое слово',{num:2,cls:'step'}),T('Бонус монет в боте',{num:3,cls:'step'}),T('Игра',{num:4,cls:'step'}),T('Турниры и друзья',{num:5,cls:'step'}),T('Возврат рассылкой',{num:6,cls:'step'})]}),
+T('План на 3 месяца',{cls:'l1',kids:[T('Месяц 1: аналитика, паспорт бренда, маскоты, бот, первые 200 единиц'),T('Месяц 2: 600 единиц, тесты форматов'),T('Месяц 3: масштабируем лучшее')]}),
+T('Окупаемость',{cls:'l1',row:1,kids:[T('+815 игроков в день',{cls:'step',sub:'на ОК, ARPU 10,23 ₽',big:1}),T('+555 игроков в день',{cls:'step',sub:'на ВК, ARPU 15,05 ₽',big:1}),T('≈7%',{cls:'step',sub:'от текущей аудитории',big:1})]}),
+T('Стоимость',{cls:'l1',kids:[T('250 000 ₽ в месяц'),T('Минимум 3 месяца')]}),
+T('Что нужно от вас',{cls:'l1',kids:[T('Доступы к сообществам'),T('Маскоты, слоты, брендбук'),T('Механика бонус-кодов'),T('Ответственный за согласование')]})]});
+
+const tree=document.getElementById('tree'),svg=document.getElementById('links'),world=document.getElementById('world'),vp=document.getElementById('vp');
+let id=0;const nodes=[];
+function build(d,color,depth,parentEl){
+  const n=document.createElement('div');n.className='n';
+  const c=document.createElement('div');c.className='card '+(d.cls||'');c.style.setProperty('--c',color);
+  c.innerHTML=(d.num?`<div class="num">${d.num}</div>`:'')+(d.t?`<div class="${d.big?'big':'t'}">${d.t}</div>`:'')+(d.sub?`<div class="sub">${d.sub}</div>`:'')+(d.html||'');
+  n.appendChild(c);d.el=n;d.card=c;d.color=color;nodes.push(d);
+  if(d.kids&&d.kids.length){
+    c.classList.add('has');c.tabIndex=0;c.dataset.c=d.kids.length;
+    const k=document.createElement('div');k.className='kids'+(d.row?' row':'');n.appendChild(k);
+    d.kids.forEach((ch,i)=>{ch.parent=d;ch.prevSib=d.row&&i?d.kids[i-1]:null;build(ch,depth===0?C[i%C.length]:color,depth+1,k)});
+    const tog=e=>{if(e.target.closest('a'))return;n.classList.toggle('closed');draw()};
+    c.addEventListener('click',tog);c.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();tog(e)}});
+  }
+  parentEl.appendChild(n);
+}
+build(data,'#2f5bea',0,tree);
+let s=1,x=0,y=0;
+const apply=()=>{world.style.transform=`translate(${x}px,${y}px) scale(${s})`};
+function vis(d){let p=d.parent;while(p){if(p.el.classList.contains('closed'))return false;p=p.parent}return true}
+function draw(){
+  const wr=world.getBoundingClientRect();let paths='';
+  const R=el=>{const r=el.getBoundingClientRect();return{l:(r.left-wr.left)/s,t:(r.top-wr.top)/s,w:r.width/s,h:r.height/s}};
+  for(const d of nodes){
+    if(!d.parent||!vis(d))continue;
+    const a=R(d.parent.card),b=R(d.card);let x1,y1,x2,y2;
+    if(d.parent.row){
+      if(d.prevSib){const p=R(d.prevSib.card);x1=p.l+p.w;y1=p.t+p.h/2;x2=b.l;y2=b.t+b.h/2;paths+=`<path d="M${x1} ${y1}C${(x1+x2)/2} ${y1} ${(x1+x2)/2} ${y2} ${x2} ${y2}" stroke="${d.color}" stroke-width="2" fill="none" marker-end="url(#ar)" opacity=".9"/>`;continue}
+      x1=a.l+a.w;y1=a.t+a.h/2;x2=b.l;y2=b.t+b.h/2;
+    }else if(d.parent.parent&&d.parent.parent.row){
+      x1=a.l+24;y1=a.t+a.h;x2=b.l;y2=b.t+Math.min(22,b.h/2);
+      paths+=`<path d="M${x1} ${y1}V${y2-10}Q${x1} ${y2} ${x1+10} ${y2}H${x2}" stroke="${d.color}" stroke-width="1.5" fill="none" opacity=".5"/>`;continue;
+    }else{x1=a.l+a.w+(d.parent.card.classList.contains('has')?11:0);y1=a.t+a.h/2;x2=b.l;y2=b.t+b.h/2}
+    const mx=(x1+x2)/2;paths+=`<path d="M${x1} ${y1}C${mx} ${y1} ${mx} ${y2} ${x2} ${y2}" stroke="${d.color}" stroke-width="1.6" fill="none" opacity=".55"/>`;
+  }
+  svg.setAttribute('width',world.scrollWidth);svg.setAttribute('height',world.scrollHeight);
+  svg.innerHTML=`<defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#2f5bea"/></marker></defs>`+paths;
+}
+function fit(){const hh=document.querySelector('header').offsetHeight,W=world.scrollWidth,H=world.scrollHeight,vw=vp.clientWidth,vh=vp.clientHeight-hh-40;s=Math.min(1.1,Math.max(.12,Math.min(vw/W,vh/H)));x=(vw-W*s)/2;y=hh+Math.max(0,(vh-H*s)/2);apply();draw()}
+const setAll=(open,lvl)=>{for(const d of nodes){if(!d.kids)continue;let dep=0,p=d.parent;while(p){dep++;p=p.parent}d.el.classList.toggle('closed',!open&&dep>=lvl)}requestAnimationFrame(fit)};
+document.getElementById('open').onclick=()=>setAll(true);
+document.getElementById('close').onclick=()=>setAll(false,1);
+document.getElementById('fit').onclick=fit;
+const zoom=(k,cx=vp.clientWidth/2,cy=vp.clientHeight/2)=>{const ns=Math.min(2.5,Math.max(.12,s*k));x=cx-(cx-x)*ns/s;y=cy-(cy-y)*ns/s;s=ns;apply();draw()};
+document.getElementById('zin').onclick=()=>zoom(1.2);document.getElementById('zout').onclick=()=>zoom(1/1.2);
+vp.addEventListener('wheel',e=>{e.preventDefault();zoom(e.deltaY<0?1.1:1/1.1,e.clientX,e.clientY)},{passive:false});
+let drag=null;
+vp.addEventListener('pointerdown',e=>{if(e.target.closest('.card'))return;drag={sx:e.clientX,sy:e.clientY,x,y};vp.classList.add('drag');vp.setPointerCapture(e.pointerId)});
+vp.addEventListener('pointermove',e=>{if(!drag)return;x=drag.x+e.clientX-drag.sx;y=drag.y+e.clientY-drag.sy;apply()});
+vp.addEventListener('pointerup',()=>{drag=null;vp.classList.remove('drag')});
+document.getElementById('q').addEventListener('input',e=>{
+  const q=e.target.value.trim().toLowerCase();tree.classList.toggle('dim',!!q);
+  for(const d of nodes){const hit=q&&d.card.textContent.toLowerCase().includes(q);d.card.classList.toggle('hit',!!hit);if(hit){let p=d.parent;while(p){p.el.classList.remove('closed');p=p.parent}}}
+  draw();
+});
+new ResizeObserver(draw).observe(tree);
+const lb=document.getElementById('lb'),lbv=document.getElementById('lbv');
+tree.addEventListener('click',e=>{const b=e.target.closest('.vid');if(!b)return;e.stopPropagation();lbv.src=b.dataset.v;lb.classList.add('on');lbv.play().catch(()=>{})},true);
+const closeLb=()=>{lbv.pause();lbv.removeAttribute('src');lbv.load();lb.classList.remove('on')};
+document.getElementById('lbx').onclick=closeLb;lb.addEventListener('click',e=>{if(e.target===lb)closeLb()});document.addEventListener('keydown',e=>{if(e.key==='Escape')closeLb()});
+setAll(false,2);
+window.addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
+}
+</script>
+<style>.editing .card .t,.editing .card .big,.editing .card .sub{outline:1.5px dashed #2f5bea;outline-offset:2px;border-radius:4px;cursor:text}#edit.on{background:#2f5bea;color:#fff}</style>
+<script>(()=>{const K='mcdmap-edits';const sel='.card .t,.card .big,.card .sub';const els=()=>[...document.querySelectorAll(sel)];
+let E={};try{E=window.PRESET||JSON.parse(localStorage.getItem(K)||'{}')}catch(e){E=window.PRESET||{}}
+const apply=()=>{els().forEach((el,i)=>{if(E[i]!=null)el.innerHTML=E[i]});window.dispatchEvent(new Event('resize'))};
+const save=()=>{els().forEach((el,i)=>{E[i]=el.innerHTML});try{localStorage.setItem(K,JSON.stringify(E))}catch(e){}};
+let on=false;const b=document.getElementById('edit');
+b.onclick=()=>{on=!on;b.classList.toggle('on',on);b.textContent=on?'✓ Готово':'✏️ Редактировать';document.body.classList.toggle('editing',on);
+els().forEach(el=>{el.contentEditable=on;});if(!on){save();window.dispatchEvent(new Event('resize'))}};
+['click','mousedown','pointerdown','dblclick'].forEach(ev=>document.addEventListener(ev,e=>{if(on&&e.target.closest(sel)){e.stopPropagation()}},true));
+document.addEventListener('input',e=>{if(on&&e.target.closest(sel))save()});
+setTimeout(apply,50);})();</script>
+</body>
+</html>
