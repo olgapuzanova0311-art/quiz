@@ -53,13 +53,14 @@ header.scrolled{background:rgba(244,241,234,.86);backdrop-filter:blur(14px);-web
 @media(max-width:900px){.nav nav a:not(.btn){display:none}}
 /* HERO */
 .hero{padding:30px 0 70px}
-.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:start}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;grid-template-areas:"intro form" "meta form";column-gap:48px;align-items:start}
+.h-intro{grid-area:intro}.h-meta{grid-area:meta}.printer{grid-area:form}
 .hero-grid>*{min-width:0}
 .stk{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;background:#fff;border:1.5px solid var(--ink);font-weight:700;font-size:14px;box-shadow:3px 3px 0 var(--ink)}
 .stk .dot{width:8px;height:8px;border-radius:50%;background:var(--g);animation:pulse 1.4s infinite}
 @keyframes pulse{50%{opacity:.3}}
 .h1{font-family:var(--disp);font-weight:400;text-transform:uppercase;line-height:.86;font-size:clamp(64px,11.5vw,168px);letter-spacing:-.02em;margin:26px 0 8px;position:relative}
-.h1 span{display:block}
+.h1>span{display:block;white-space:nowrap}
 .h1 .l2{color:var(--orange);-webkit-text-stroke:0}
 .h1 .ch{display:inline-block;transform:translateY(110%);opacity:0;animation:up .9s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes up{to{transform:none;opacity:1}}
@@ -77,7 +78,8 @@ header.scrolled{background:rgba(244,241,234,.86);backdrop-filter:blur(14px);-web
 .fl{position:absolute;font:700 14px var(--mono);padding:8px 12px;border-radius:10px;border:1.5px solid var(--ink);background:#fff;box-shadow:3px 3px 0 var(--ink);animation:bob 5s ease-in-out infinite;white-space:nowrap}
 @keyframes bob{50%{transform:translateY(-10px) rotate(var(--r,0deg))}}
 .note{position:absolute;font:700 26px/1 var(--hand);color:var(--orange);transform:rotate(-6deg);white-space:nowrap}
-@media(max-width:960px){.hero-grid{grid-template-columns:minmax(0,1fr);gap:30px}.floats{display:none}}
+@media(max-width:960px){.hero-grid{grid-template-columns:minmax(0,1fr);grid-template-areas:"intro" "form" "meta";row-gap:22px}.floats{display:none}}
+@media(max-width:600px){.h1{font-size:clamp(48px,16vw,90px);margin:18px 0 6px}.chip-d{padding:9px 12px;font-size:14px}.chips{margin:4px 0 18px;gap:8px}.logo i{display:none}.nav .btn{font-size:13px;padding:0 14px}.paper-out{margin:-10px 8px 0}.rc{padding-left:18px;padding-right:18px;font-size:13px}.hero{padding-top:16px}}
 /* receipt */
 .printer{position:relative;padding-top:18px}
 .slot{height:22px;border-radius:12px;background:linear-gradient(#2A2826,#141312);position:relative;z-index:3;box-shadow:0 8px 20px rgba(0,0,0,.25)}
@@ -337,8 +339,8 @@ footer{border-top:1.5px solid var(--ink);padding:36px 0 110px;color:var(--mute);
 .modal h3{font-size:22px;margin-bottom:14px}
 .modal p{color:#4A4640;font-size:15px;margin-bottom:10px}
 .x{float:right;background:none;border:0;font-size:30px;cursor:pointer;min-width:44px;min-height:44px;line-height:1}
-.toast{position:fixed;left:50%;bottom:30px;transform:translateX(-50%) translateY(140px);background:var(--ink);color:#fff;font-weight:700;padding:14px 22px;border-radius:999px;z-index:120;transition:transform .35s}
-.toast.show{transform:translateX(-50%) translateY(0)}
+.toast{position:fixed;left:50%;bottom:30px;opacity:0;transform:translateX(-50%) translateY(200%);background:var(--ink);color:#fff;font-weight:700;padding:14px 22px;border-radius:999px;z-index:120;transition:transform .35s}
+.toast.show{transform:translateX(-50%) translateY(0);opacity:1}
 @media(max-width:760px){.toast{bottom:96px}}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}.rc{transform:none}.h1 .ch{transform:none;opacity:1}}
 </style>
@@ -361,14 +363,16 @@ footer{border-top:1.5px solid var(--ink);padding:36px 0 110px;color:var(--mute);
 <!-- 1. HERO + FORM -->
 <section class="hero" id="reg">
   <div class="wrap hero-grid">
-    <div>
+    <div class="h-intro">
       <span class="stk"><span class="dot"></span> Бесплатный онлайн-интенсив</span>
       <h1 class="h1" aria-label="Нейрокоды"><span class="l1" data-split="НЕЙРО"></span><span class="l2" data-split="КОДЫ"></span></h1>
       <p class="sub">3 вечера, после которых ИИ перестанет выдавать <mark>фигню</mark></p>
+    </div>
+    <div class="h-meta">
       <div class="chips">
-        <span class="chip-d">📅 <b>15 · 16 · 17</b> декабря</span>
-        <span class="chip-d">⏰ <b>18:00</b> МСК</span>
-        <span class="chip-d">💻 онлайн, <b>0 ₽</b></span>
+        <span class="chip-d">📅&nbsp; <b>15 · 16 · 17</b> декабря</span>
+        <span class="chip-d">⏰&nbsp; <b>18:00</b> МСК</span>
+        <span class="chip-d">💻&nbsp; онлайн, <b>0 ₽</b></span>
       </div>
       <div class="cd" id="cd"><span class="lbl">до старта</span><div><b id="cdD">00</b><small>дн</small></div><div><b id="cdH">00</b><small>час</small></div><div><b id="cdM">00</b><small>мин</small></div><div><b id="cdS">00</b><small>сек</small></div></div>
       <div class="floats" aria-hidden="true">
