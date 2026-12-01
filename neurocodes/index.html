@@ -150,10 +150,11 @@ header.scrolled{background:rgba(244,241,234,.86);backdrop-filter:blur(14px);-web
 .prog-cta span{font:700 26px var(--hand);color:var(--orange);transform:rotate(-3deg)}
 /* DUO TRAINER */
 .duo-sec{background:#fff;border-block:1.5px solid var(--ink)}
-.duo-wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:44px;align-items:start;margin-top:40px}
+.duo-wrap{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:start;margin-top:40px}
+.duo-side{position:sticky;top:96px}
 .duo-wrap>*{min-width:0}
-@media(max-width:960px){.duo-wrap{grid-template-columns:minmax(0,1fr)}}
-.duo{border:2px solid #E5E5E5;border-radius:24px;background:#fff;overflow:clip;position:relative;min-height:600px;display:flex;flex-direction:column;font-family:var(--body)}
+@media(max-width:960px){.duo-wrap{grid-template-columns:minmax(0,1fr)}.duo-side{position:static}}
+.duo{border:2px solid #E5E5E5;border-radius:24px;background:#fff;overflow:clip;position:relative;display:flex;flex-direction:column;font-family:var(--body);max-width:560px;width:100%;justify-self:center}
 .duo-top{display:flex;align-items:center;gap:14px;padding:18px 20px;border-bottom:2px solid #F0F0F0}
 .duo-x{background:none;border:0;font-size:24px;color:#AFAFAF;cursor:pointer;min-width:44px;min-height:44px}
 .pbar{flex:1;min-width:60px;height:16px;border-radius:999px;background:#E5E5E5;overflow:hidden}
@@ -165,11 +166,11 @@ header.scrolled{background:rgba(244,241,234,.86);backdrop-filter:blur(14px);-web
 .tabs{display:flex;gap:8px;margin-bottom:18px}
 .tabs button{flex:1;min-height:46px;border-radius:14px;border:2px solid #E5E5E5;background:#fff;font:800 14px var(--body);text-transform:uppercase;letter-spacing:.04em;color:#AFAFAF;cursor:pointer;box-shadow:0 3px 0 #E5E5E5}
 .tabs button.on{border-color:#84D8FF;background:#DDF4FF;color:var(--blue);box-shadow:0 3px 0 #84D8FF}
-.path{display:flex;flex-direction:column;align-items:center;gap:22px;padding:14px 0 10px;position:relative}
+.path{display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px 0 6px;position:relative}
 .unit{width:100%;background:var(--g);color:#fff;border-radius:16px;padding:16px 18px;box-shadow:0 4px 0 var(--gd);margin-bottom:6px}
 .unit b{display:block;font-size:13px;opacity:.85;text-transform:uppercase;letter-spacing:.08em}
 .unit span{font-weight:800;font-size:19px}
-.node{width:78px;height:72px;border-radius:50%;border:0;cursor:pointer;background:var(--g);box-shadow:0 7px 0 var(--gd);font-size:30px;display:grid;place-items:center;position:relative;transition:transform .1s}
+.node{width:64px;height:58px;border-radius:50%;border:0;cursor:pointer;background:var(--g);box-shadow:0 6px 0 var(--gd);font-size:26px;display:grid;place-items:center;position:relative;transition:transform .1s}
 .node:active{transform:translateY(5px);box-shadow:0 2px 0 var(--gd)}
 .node.done{background:var(--gold);box-shadow:0 7px 0 var(--goldd)}
 .node.lock{background:#E5E5E5;box-shadow:0 7px 0 #CECECE;filter:grayscale(1)}
@@ -337,11 +338,11 @@ header.scrolled{background:rgba(244,241,234,.86);backdrop-filter:blur(14px);-web
 .tk{display:flex;gap:16px;padding-right:16px;width:max-content;animation:mq 60s linear infinite}
 .ticker.rev .tk{animation-direction:reverse;animation-duration:70s}
 .ticker:hover .tk{animation-play-state:paused}
- .case{width:400px;flex:none;background:#fff;border:1.5px solid var(--ink);border-radius:18px;padding:0;overflow:hidden;box-shadow:4px 4px 0 var(--ink);cursor:zoom-in;text-align:left;font:inherit;color:inherit}
-.case img{display:block;width:100%;aspect-ratio:750/422;object-fit:cover;background:#111}
+.case{width:440px;flex:none;background:#fff;border:1.5px solid var(--ink);border-radius:18px;padding:0;overflow:hidden;box-shadow:4px 4px 0 var(--ink);cursor:zoom-in;text-align:left;font:inherit;color:inherit}
+.case img{display:block;width:100%;height:auto;aspect-ratio:750/422;object-fit:cover;background:#111}
 .case .cap{display:block;padding:12px 14px;font-weight:600;font-size:14.5px;line-height:1.3}
 .case .cap b{font:700 12px var(--tag);display:block;margin-bottom:3px;color:var(--orange)}
-@media(max-width:600px){.case{width:300px}}
+@media(max-width:600px){.case{width:310px}}
 .lightbox{position:fixed;inset:0;z-index:110;background:rgba(10,10,10,.85);display:none;align-items:center;justify-content:center;padding:16px;cursor:zoom-out}
 .lightbox.show{display:flex}.lightbox img{max-width:min(1100px,100%);max-height:90vh;border-radius:12px}
 .cases-note{color:var(--mute);font-size:13px;margin-top:18px}
