@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Ёлка НЕЙРОКОДЫ</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Onest:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#141312;--card:#FFFDF8;--orange:#FF5A1F;--butter:#FFE07A;--mute:#6E6A62;--g:#1F7A4D;--gd:#145737}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Onest',system-ui,sans-serif;background:#FFF6E3;color:var(--ink);min-height:100vh;padding:18px 16px 40px;-webkit-tap-highlight-color:transparent}
+h1{font-family:'Dela Gothic One',system-ui;font-weight:400;font-size:26px;line-height:1.05;text-transform:uppercase;text-align:center}
+.sub{text-align:center;color:var(--mute);font-size:14px;margin:6px 0 10px}
+.treebox{position:relative;width:100%;max-width:340px;margin:0 auto}
+.treebox svg{width:100%;height:auto;display:block}
+.orn{transform-box:fill-box;transform-origin:center;opacity:0;transform:scale(0)}
+.orn.on{animation:pop .6s cubic-bezier(.2,1.6,.4,1) forwards}
+@keyframes pop{to{opacity:1;transform:scale(1)}}
+.star{transform-box:fill-box;transform-origin:center}
+.star.on{animation:spin 1.2s ease-out forwards}
+@keyframes spin{from{transform:scale(0) rotate(-180deg)}to{transform:scale(1) rotate(0)}}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+.snow i{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;box-shadow:0 0 4px rgba(0,0,0,.08);animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(105vh)}}
+main{position:relative;z-index:1;max-width:420px;margin:0 auto}
+.count{display:flex;justify-content:center;align-items:baseline;gap:8px;margin:4px 0 12px}
+.count b{font-family:'Dela Gothic One';font-size:46px;color:var(--orange);line-height:1}
+.count span{font-weight:700}
+.bar{background:#fff;border:2px solid var(--ink);border-radius:999px;height:20px;overflow:hidden;box-shadow:3px 3px 0 var(--ink)}
+.bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--orange),#FF8A3D);transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.next{font-size:14px;text-align:center;margin:8px 0 18px;font-weight:600}
+.btn{display:flex;align-items:center;justify-content:center;width:100%;min-height:54px;border:0;border-radius:16px;background:var(--orange);color:#fff;font:800 16px 'Onest';box-shadow:0 5px 0 #B8360A;cursor:pointer;margin-bottom:10px;text-decoration:none}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 #B8360A}
+.btn.light{background:#fff;color:var(--ink);border:2px solid var(--ink);box-shadow:0 4px 0 var(--ink)}
+.card{background:var(--card);border:2px solid var(--ink);border-radius:18px;padding:14px;box-shadow:4px 4px 0 var(--ink);margin-top:18px}
+.card h2{font-family:'Dela Gothic One';font-weight:400;font-size:17px;text-transform:uppercase;margin-bottom:10px}
+.gift{display:flex;gap:12px;align-items:center;padding:10px 0;border-top:1.5px dashed #D9D2C3}
+.gift:first-of-type{border-top:0}
+.gift .ic{flex:0 0 44px;height:44px;border-radius:12px;display:grid;place-items:center;font-size:22px;background:#F1ECE1}
+.gift.open .ic{background:var(--butter)}
+.gift p{font-weight:700;font-size:14px;line-height:1.3}
+.gift small{display:block;color:var(--mute);font-weight:600;font-size:12px;margin-top:2px}
+.gift a{margin-left:auto;flex:0 0 auto;background:var(--g);color:#fff;text-decoration:none;font-weight:800;font-size:13px;padding:9px 12px;border-radius:12px;box-shadow:0 3px 0 var(--gd)}
+.top li{display:flex;justify-content:space-between;padding:6px 0;font-weight:600;list-style:none;font-size:14px}
+.top3{font-size:13px;color:var(--mute);margin-top:8px;font-weight:600}
+.copy{font-size:12px;color:var(--mute);text-align:center;word-break:break-all;margin-top:4px}
+.err{text-align:center;color:#B8360A;font-weight:700;margin:20px 0}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:12px 18px;border-radius:14px;font-weight:700;font-size:14px;transition:transform .3s;z-index:5}
+.toast.on{transform:translateX(-50%) translateY(0)}
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div>
+<main>
+  <h1>Ёлка<br>«Нейрокоды»</h1>
+  <p class="sub" id="hello">Зови друзей на интенсив и наряжай ёлку подарками</p>
+
+  <div class="treebox">
+    <svg viewBox="0 0 300 330" aria-hidden="true">
+      <rect x="132" y="282" width="36" height="34" rx="4" fill="#7A4A2A"/>
+      <polygon points="150,40 70,140 230,140" fill="#2E9E63"/>
+      <polygon points="150,90 50,200 250,200" fill="#26895A"/>
+      <polygon points="150,150 30,285 270,285" fill="#1F7A4D"/>
+      <path d="M95 128 Q150 150 205 126" stroke="#FFE07A" stroke-width="3" fill="none" stroke-dasharray="2 7" stroke-linecap="round"/>
+      <path d="M78 190 Q150 222 222 188" stroke="#FFE07A" stroke-width="3" fill="none" stroke-dasharray="2 7" stroke-linecap="round"/>
+      <path d="M60 268 Q150 302 240 266" stroke="#FFE07A" stroke-width="3" fill="none" stroke-dasharray="2 7" stroke-linecap="round"/>
+      <g id="orns"></g>
+      <polygon class="star" id="star" opacity=".25" points="150,12 158,32 180,32 162,45 169,66 150,53 131,66 138,45 120,32 142,32" fill="#FFC21A" stroke="#B8860B" stroke-width="1.5"/>
+    </svg>
+  </div>
+
+  <div class="count"><b id="cnt">0</b><span id="cntl">друзей на ёлке</span></div>
+  <div class="bar"><i id="bar"></i></div>
+  <p class="next" id="next">Загружаю…</p>
+
+  <button class="btn" id="share">📨 Позвать друга</button>
+  <button class="btn light" id="copy">Скопировать мою ссылку</button>
+  <p class="copy" id="link"></p>
+
+  <div class="card"><h2>🎁 Подарки за друзей</h2><div id="gifts"></div></div>
+  <div class="card"><h2>🏆 Кто зовёт больше всех</h2><ul class="top" id="top"></ul><p class="top3" id="top3"></p></div>
+  <p class="err" id="err" hidden></p>
+</main>
+<div class="toast" id="toast"></div>
+<script>
+const API='https://script.google.com/macros/s/AKfycbzEQdcxxzbK2ub7ToBinVj41E74lJWeIPzbJSSKjEclk8fCiXZMSbhhcIZHp_1Mg0S2cg/exec';
+const tgw=window.Telegram&&Telegram.WebApp;if(tgw){tgw.ready();tgw.expand();try{tgw.setHeaderColor('#FFF6E3');tgw.setBackgroundColor('#FFF6E3')}catch(e){}}
+const $=id=>document.getElementById(id);
+// снег
+for(let i=0;i<28;i++){const s=document.createElement('i');s.style.left=Math.random()*100+'%';s.style.animationDuration=(6+Math.random()*8)+'s';s.style.animationDelay=(-Math.random()*10)+'s';s.style.opacity=.5+Math.random()*.5;$('snow').appendChild(s)}
+// места для игрушек: первые 10 по порядку, дальше по кругу
+const SPOTS=[[150,118],[112,132],[188,134],[130,172],[176,176],[95,188],[205,186],[150,205],[118,240],[184,244],[80,262],[220,262],[150,262],[100,226],[200,228],[150,150]];
+const COLORS=['#FF5A1F','#FFC21A','#E83F6F','#3D7DFF','#FFFFFF','#9B5DE5'];
+function plural(n){n=Math.abs(n)%100;const n1=n%10;if(n>10&&n<20)return 'друзей';if(n1===1)return 'друг';if(n1>=2&&n1<=4)return 'друга';return 'друзей'}
+function toast(t){$('toast').textContent=t;$('toast').classList.add('on');setTimeout(()=>$('toast').classList.remove('on'),2200)}
+function drawOrns(n){
+  const g=$('orns');g.innerHTML='';
+  for(let i=0;i<Math.min(n,40);i++){
+    const [x,y]=SPOTS[i%SPOTS.length];const dx=i>=SPOTS.length?((i*13)%17-8):0,dy=i>=SPOTS.length?((i*7)%11-5):0;
+    const c=document.createElementNS('http://www.w3.org/2000/svg','circle');
+    c.setAttribute('cx',x+dx);c.setAttribute('cy',y+dy);c.setAttribute('r',9);c.setAttribute('fill',COLORS[i%COLORS.length]);c.setAttribute('stroke','#141312');c.setAttribute('stroke-width','1.5');c.setAttribute('class','orn');
+    g.appendChild(c);setTimeout(()=>c.classList.add('on'),250+i*180);
+  }
+}
+let REF='';
+function render(d){
+  $('hello').textContent=(d.name?d.name+', з':'З')+'ови друзей на интенсив и наряжай ёлку подарками';
+  $('cnt').textContent=d.count;$('cntl').textContent=plural(d.count)+' на ёлке';
+  drawOrns(d.count);
+  const lv=d.levels;const nx=lv.find(l=>d.count<l.n);const prev=[...lv].reverse().find(l=>d.count>=l.n);
+  const from=prev?prev.n:0,to=nx?nx.n:lv[lv.length-1].n;
+  setTimeout(()=>$('bar').style.width=(nx?Math.round((d.count-from)/(to-from)*100):100)+'%',200);
+  $('next').textContent=nx?'До подарка «'+nx.title+'»: ещё '+(nx.n-d.count)+' '+plural(nx.n-d.count):'Все подарки открыты! Теперь борись за топ-3 🏆';
+  if(!nx){$('star').setAttribute('opacity','1');$('star').classList.add('on')}
+  $('gifts').innerHTML=lv.map(l=>'<div class="gift'+(l.url?' open':'')+'"><div class="ic">'+(l.url?'🎁':'🔒')+'</div><div><p>'+l.title+'</p><small>'+l.n+' '+plural(l.n)+'</small></div>'+(l.url?'<a href="'+l.url+'" target="_blank" rel="noopener">Забрать</a>':'')+'</div>').join('');
+  $('top').innerHTML=(d.leaders&&d.leaders.length?d.leaders:[]).map((p,i)=>'<li><span>'+['🥇','🥈','🥉','4.','5.'][i]+' '+p.name+'</span><span>'+p.count+' '+plural(p.count)+'</span></li>').join('')||'<li><span>Пока никого, займи первое место 🙂</span></li>';
+  $('top3').textContent=d.top3||'';
+  REF=d.ref;$('link').textContent=REF;
+}
+$('share').onclick=()=>{if(!REF)return;const u='https://t.me/share/url?url='+encodeURIComponent(REF)+'&text='+encodeURIComponent('Иду на бесплатный интенсив по нейросетям «НЕЙРОКОДЫ» 15-17 декабря, пошли со мной 🙌');if(tgw&&tgw.openTelegramLink)tgw.openTelegramLink(u);else location.href=u};
+$('copy').onclick=async()=>{if(!REF)return;try{await navigator.clipboard.writeText(REF);toast('Ссылка скопирована ✅')}catch(e){toast('Зажми ссылку ниже, чтобы скопировать')}};
+(async()=>{
+  const init=tgw&&tgw.initData;
+  if(!init){$('next').textContent='';$('err').hidden=false;$('err').textContent='Откройте ёлку из бота интенсива, кнопкой «🎄 Моя ёлка»';return}
+  try{const r=await fetch(API+'?action=me&init='+encodeURIComponent(init));const d=await r.json();if(!d.ok)throw 0;render(d)}
+  catch(e){$('next').textContent='';$('err').hidden=false;$('err').textContent='Не получилось загрузить ёлку. Закройте и откройте ещё раз 🙏'}
+})();
+</script>
+</body>
+</html>
