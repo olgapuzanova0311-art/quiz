@@ -850,7 +850,7 @@ const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const LS={get:(k,d)=>{try{const v=localStorage.getItem('nk2_'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem('nk2_'+k,JSON.stringify(v))}catch(e){}}};
 const DAY=864e5,START=Date.parse('2026-12-15T18:00:00+03:00');
 const today=()=>new Date(Date.now()+3*36e5).toISOString().slice(0,10);
-let reg=LS.get('reg',false);
+let reg=LS.get('reg',false)||/[?&]unlock=1/.test(location.search);if(reg)LS.set('reg',true);
 
 /* split title */
 $$('[data-split]').forEach((el,k)=>{if(el.classList.contains('l2'))return;el.innerHTML=[...el.dataset.split].map((c,i)=>`<span class="ch" style="animation-delay:${.08+k*.25+i*.05}s">${c}</span>`).join('')});
@@ -1104,7 +1104,7 @@ const FORMS=$$('.lead-form');
 function showDone(msgName){FORMS.forEach(f=>{f.querySelector('.fields').style.display='none';f.querySelector('.done').classList.add('on');f.querySelector('.stamp').classList.add('on')})}
 FORMS.forEach(f=>{
  const q=s=>f.querySelector(s),sends=[...f.querySelectorAll('.send')],send=sends[0],agree=q('.f-agree');let tmode='free';sends.forEach(b=>b.addEventListener('click',()=>{tmode=b.dataset.mode}));
- const setDis=()=>sends.forEach(b=>{b.disabled=!agree.checked;b.style.opacity=agree.checked?1:.5});setDis();agree.onchange=setDis;
+ const setDis=()=>sends.forEach(b=>{b.disabled=false;b.style.opacity=1});setDis();
  q('input[type=tel]').addEventListener('input',e=>{let v=e.target.value;if(/^\+(?!7)/.test(v))return;let d=v.replace(/\D/g,'');if(d.startsWith('8'))d='7'+d.slice(1);if(d&&!d.startsWith('7'))d='7'+d;d=d.slice(0,11);let o='+7';if(d.length>1)o+=' '+d.slice(1,4);if(d.length>4)o+=' '+d.slice(4,7);if(d.length>7)o+='-'+d.slice(7,9);if(d.length>9)o+='-'+d.slice(9,11);e.target.value=d?o:''});
  f.onsubmit=async e=>{e.preventDefault();const err=q('.err');err.textContent='';
   const name=q('[name=name]').value.trim(),phone=q('[name=phone]').value.trim(),mail=q('[name=email]').value.trim();
@@ -1114,9 +1114,9 @@ FORMS.forEach(f=>{
   if(!agree.checked){err.textContent='Отметь согласие на обработку данных, иначе не сможем прислать ссылку';return}
   sends.forEach(b=>b.disabled=true);(tmode==='vip'?sends[1]:send).textContent=tmode==='vip'?'Переходим к оплате…':'Печатаем пропуск…';
   const data={name,phone,email:mail,ads_consent:q('.f-ads').checked?'да':'нет',ticket:$('.ticketNo').textContent,form:f.id||'final',tariff:tmode==='vip'?'VIP 490':'free',source:location.search||'direct',_subject:'НЕЙРОКОДЫ: новая регистрация',_template:'table',_captcha:'false'};
-  await sendLead(data);
+  sendLead(data);
   reg=true;LS.set('reg',true);renderCodes();stats();if(mode==='map')render();onScroll();
-  cheatBtn();showDone(name);if(tmode==='vip'){toast('Место за тобой! Переходим к оплате VIP…');setTimeout(()=>{location.href='https://olgapuzanova.getcourse.ru/sales/shop/offer?id=8982777'},1200)}else{toast('Готово! Переходим в бот интенсива…');setTimeout(()=>{location.href='https://t.me/neurocodes_bot?start=reg'},2500)}
+  try{cheatBtn();showDone(name)}catch(_){}if(tmode==='vip'){toast('Место за тобой! Переходим к оплате VIP…');setTimeout(()=>{location.href='https://olgapuzanova.getcourse.ru/sales/shop/offer?id=8982777'},400)}else{toast('Готово! Открываем бот интенсива с подарками…');setTimeout(()=>{location.href='https://t.me/neurocodes_bot?start=reg'},400)}
  };
 });
 })();
