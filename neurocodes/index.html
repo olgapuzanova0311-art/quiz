@@ -540,8 +540,8 @@ footer{border-top:1.5px solid var(--ink);padding:32px 0 40px;color:var(--mute);f
             <p class="why-free">В конце расскажу про обучение. Покупать необязательно</p>
           </div>
           <div class="done">
-            <p>Ты в списке! Шпаргалка, библиотека и все уроки тренажёра уже открыты на этой странице. Ссылку на эфир опубликуем в канале интенсива, подпишись:</p>
-            <a class="btn tg" target="_blank" rel="noopener" href="https://t.me/+3SXwY0KL4w1mNTAy">✅ Перейти в канал интенсива ✅</a>
+            <p>Ты в списке! Шпаргалка, библиотека и все уроки тренажёра уже открыты на этой странице. Ссылку на эфир пришлём в бот интенсива, там же канал и подарки. Запусти его:</p>
+            <a class="btn tg" target="_blank" rel="noopener" href="https://t.me/neurocodes_bot?start=reg">✅ Запустить бот интенсива ✅</a>
             <button type="button" class="btn light open-cheat" style="margin-top:10px;width:100%">Открыть шпаргалку</button>
             <a class="btn or" href="https://olgapuzanova.getcourse.ru/sales/shop/offer?id=8982777" target="_blank" rel="noopener" style="margin-top:10px;width:100%">⭐ Записи + VIP за 490 ₽</a>
           </div>
@@ -805,8 +805,8 @@ footer{border-top:1.5px solid var(--ink);padding:32px 0 40px;color:var(--mute);f
             <p class="why-free">В конце расскажу про обучение. Покупать необязательно</p>
           </div>
           <div class="done">
-            <p>Ты в списке! Шпаргалка, библиотека и все уроки тренажёра уже открыты на этой странице. Ссылку на эфир опубликуем в канале интенсива, подпишись:</p>
-            <a class="btn tg" target="_blank" rel="noopener" href="https://t.me/+3SXwY0KL4w1mNTAy">✅ Перейти в канал интенсива ✅</a>
+            <p>Ты в списке! Шпаргалка, библиотека и все уроки тренажёра уже открыты на этой странице. Ссылку на эфир пришлём в бот интенсива, там же канал и подарки. Запусти его:</p>
+            <a class="btn tg" target="_blank" rel="noopener" href="https://t.me/neurocodes_bot?start=reg">✅ Запустить бот интенсива ✅</a>
             <button type="button" class="btn light open-cheat" style="margin-top:10px;width:100%">Открыть шпаргалку</button>
             <a class="btn or" href="https://olgapuzanova.getcourse.ru/sales/shop/offer?id=8982777" target="_blank" rel="noopener" style="margin-top:10px;width:100%">⭐ Записи + VIP за 490 ₽</a>
           </div>
@@ -1116,7 +1116,7 @@ FORMS.forEach(f=>{
   const data={name,phone,email:mail,ads_consent:q('.f-ads').checked?'да':'нет',ticket:$('.ticketNo').textContent,form:f.id||'final',tariff:tmode==='vip'?'VIP 490':'free',source:location.search||'direct',_subject:'НЕЙРОКОДЫ: новая регистрация',_template:'table',_captcha:'false'};
   await sendLead(data);
   reg=true;LS.set('reg',true);renderCodes();stats();if(mode==='map')render();onScroll();
-  cheatBtn();showDone(name);if(tmode==='vip'){toast('Место за тобой! Переходим к оплате VIP…');setTimeout(()=>{location.href='https://olgapuzanova.getcourse.ru/sales/shop/offer?id=8982777'},1200)}else{toast('Готово! Переходим в канал интенсива…');setTimeout(()=>{location.href='https://t.me/+3SXwY0KL4w1mNTAy'},2500)}
+  cheatBtn();showDone(name);if(tmode==='vip'){toast('Место за тобой! Переходим к оплате VIP…');setTimeout(()=>{location.href='https://olgapuzanova.getcourse.ru/sales/shop/offer?id=8982777'},1200)}else{toast('Готово! Переходим в бот интенсива…');setTimeout(()=>{location.href='https://t.me/neurocodes_bot?start=reg'},2500)}
  };
 });
 })();
