@@ -1096,7 +1096,9 @@ addEventListener('keydown',e=>{if(e.key==='Escape')$$('.modal.show').forEach(clo
 
 /* ===== FORM ===== */
 const ENDPOINT='https://formsubmit.co/ajax/olgapuzanova003@yandex.ru';
-async function sendLead(data){try{const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});const j=await r.json();if(String(j.success)!=='true')throw 0;LS.set('pending',null)}catch(_){LS.set('pending',data)}}
+const GS='https://script.google.com/macros/s/AKfycbz-GE8prq26sAKRgQHdGbC-AH7O52wro3ZWKfFQpqwqCm_sYdcsbDO8IS_V-iLxuu-n/exec';
+function sendGS(data){try{fetch(GS,{method:'POST',mode:'no-cors',keepalive:true,body:JSON.stringify(data)})}catch(_){}}
+async function sendLead(data){sendGS(data);try{const r=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(data)});const j=await r.json();if(String(j.success)!=='true')throw 0;LS.set('pending',null)}catch(_){LS.set('pending',data)}}
 const pend=LS.get('pending',null);if(pend)sendLead(pend);
 const FORMS=$$('.lead-form');
 function showDone(msgName){FORMS.forEach(f=>{f.querySelector('.fields').style.display='none';f.querySelector('.done').classList.add('on');f.querySelector('.stamp').classList.add('on')})}
